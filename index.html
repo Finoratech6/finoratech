@@ -6,8 +6,7 @@
 <meta name="theme-color" content="#070b16">
 
 <title>FINORATECH — Future Digital Ecosystem</title>
-
-<meta name="description" content="FINORATECH adalah ekosistem teknologi digital yang berfokus pada inovasi, pengembangan teknologi, dan solusi digital masa depan.">
+<meta name="description" content="FINORATECH adalah ekosistem teknologi digital yang berfokus pada inovasi, kreativitas, pengembangan teknologi, dan solusi digital masa depan.">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -17,25 +16,25 @@
 :root {
     --bg: #070b16;
     --bg2: #0b1222;
-    --card: rgba(17, 27, 47, .78);
+    --card: rgba(17,27,47,.82);
     --text: #f4f7ff;
     --muted: #9aa8c0;
     --blue: #3985ff;
     --cyan: #39d8f2;
     --border: rgba(255,255,255,.09);
-    --nav: rgba(7,11,22,.82);
+    --nav: rgba(7,11,22,.88);
     --shadow: 0 20px 60px rgba(0,0,0,.25);
 }
 
 body.light {
     --bg: #f4f7fc;
     --bg2: #eaf0fa;
-    --card: rgba(255,255,255,.88);
+    --card: rgba(255,255,255,.9);
     --text: #101b30;
     --muted: #61718a;
     --border: rgba(20,40,80,.12);
-    --nav: rgba(244,247,252,.88);
-    --shadow: 0 20px 60px rgba(30,50,90,.10);
+    --nav: rgba(244,247,252,.9);
+    --shadow: 0 20px 60px rgba(30,50,90,.1);
 }
 
 * {
@@ -54,11 +53,11 @@ body {
     background: var(--bg);
     color: var(--text);
     overflow-x: hidden;
-    transition: background .3s, color .3s;
+    transition: background .3s,color .3s;
 }
 
 h1,h2,h3,h4 {
-    font-family: 'Space Grotesk', sans-serif;
+    font-family: 'Space Grotesk',sans-serif;
 }
 
 a {
@@ -72,19 +71,19 @@ button {
 }
 
 .container {
-    width: min(1160px, 90%);
+    width: min(1160px,90%);
     margin: auto;
 }
 
 .gradient-text {
-    background: linear-gradient(100deg, var(--blue), var(--cyan));
+    background: linear-gradient(100deg,var(--blue),var(--cyan));
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
 }
 
 .section {
-    padding: 110px 0;
+    padding: 105px 0;
 }
 
 .section-label {
@@ -92,7 +91,7 @@ button {
     align-items: center;
     gap: 9px;
     color: var(--cyan);
-    font-size: 12px;
+    font-size: 11px;
     font-weight: 800;
     letter-spacing: 2px;
     text-transform: uppercase;
@@ -107,7 +106,7 @@ button {
 }
 
 .section-title {
-    font-size: clamp(32px, 5vw, 48px);
+    font-size: clamp(32px,5vw,48px);
     line-height: 1.15;
     letter-spacing: -1.5px;
     margin-bottom: 18px;
@@ -115,9 +114,126 @@ button {
 
 .section-desc {
     color: var(--muted);
-    line-height: 1.8;
+    line-height: 1.85;
     max-width: 650px;
-    font-size: 15px;
+    font-size: 14px;
+}
+
+/* =================================
+   FINORATECH LIVING DOLPHIN LOGO
+================================= */
+
+.logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 11px;
+    font-family: 'Space Grotesk',sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    white-space: nowrap;
+}
+
+.logo-symbol {
+    width: 47px;
+    height: 47px;
+    display: grid;
+    place-items: center;
+    position: relative;
+    overflow: hidden;
+    border-radius: 15px;
+
+    background: linear-gradient(
+        145deg,
+        #0755bd,
+        #087fc9,
+        #13bce4
+    );
+
+    border: 1px solid rgba(100,230,255,.4);
+
+    box-shadow:
+        0 0 15px rgba(35,145,255,.4),
+        0 0 30px rgba(35,210,255,.15);
+
+    animation: dolphinGlow 3s ease-in-out infinite;
+}
+
+.finora-dolphin {
+    width: 43px;
+    height: 43px;
+    overflow: visible;
+}
+
+.dolphin-body {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: dolphinSwim 2.4s ease-in-out infinite;
+}
+
+@keyframes dolphinSwim {
+    0% {
+        transform: translateY(2px) rotate(-5deg);
+    }
+    25% {
+        transform: translateY(-4px) rotate(3deg);
+    }
+    50% {
+        transform: translateY(2px) rotate(7deg);
+    }
+    75% {
+        transform: translateY(-3px) rotate(-2deg);
+    }
+    100% {
+        transform: translateY(2px) rotate(-5deg);
+    }
+}
+
+@keyframes dolphinGlow {
+    0%,100% {
+        box-shadow:
+            0 0 12px rgba(35,145,255,.35),
+            0 0 25px rgba(35,210,255,.15);
+    }
+    50% {
+        box-shadow:
+            0 0 22px rgba(35,145,255,.7),
+            0 0 38px rgba(35,210,255,.35);
+    }
+}
+
+.bubble {
+    fill: none;
+    stroke: #a9f5ff;
+    stroke-width: 2;
+    opacity: 0;
+    animation: bubbleRise 2.8s ease-in-out infinite;
+}
+
+.bubble-one { animation-delay: 0s; }
+.bubble-two { animation-delay: .7s; }
+.bubble-three { animation-delay: 1.4s; }
+
+@keyframes bubbleRise {
+    0% {
+        transform: translateY(12px);
+        opacity: 0;
+    }
+    30% { opacity: .9; }
+    100% {
+        transform: translateY(-15px);
+        opacity: 0;
+    }
+}
+
+.logo:hover .dolphin-body {
+    animation: dolphinJump .65s ease-in-out infinite;
+}
+
+@keyframes dolphinJump {
+    0% { transform: translateY(0) rotate(0); }
+    50% { transform: translateY(-9px) rotate(-12deg); }
+    100% { transform: translateY(0) rotate(0); }
 }
 
 /* NAVBAR */
@@ -139,37 +255,15 @@ button {
     align-items: center;
 }
 
-.logo {
-    display: flex;
-    align-items: center;
-    gap: 11px;
-    font-family: 'Space Grotesk', sans-serif;
-    font-size: 21px;
-    font-weight: 700;
-    letter-spacing: 1px;
-}
-
-.logo-symbol {
-    width: 39px;
-    height: 39px;
-    border-radius: 12px;
-    display: grid;
-    place-items: center;
-    color: white;
-    background: linear-gradient(135deg, var(--blue), var(--cyan));
-    box-shadow: 0 0 25px rgba(57,133,255,.35);
-    font-size: 18px;
-}
-
 .nav-links {
     display: flex;
     align-items: center;
-    gap: 27px;
+    gap: 23px;
 }
 
 .nav-links a {
     color: var(--muted);
-    font-size: 12px;
+    font-size: 11px;
     font-weight: 700;
     transition: .3s;
 }
@@ -180,7 +274,7 @@ button {
 
 .nav-actions {
     display: flex;
-    gap: 10px;
+    gap: 9px;
     align-items: center;
 }
 
@@ -195,12 +289,12 @@ button {
 }
 
 .account-btn {
-    padding: 11px 18px;
+    padding: 11px 16px;
     border: 0;
     border-radius: 10px;
     color: white;
-    background: linear-gradient(110deg, var(--blue), #1765d8);
-    font-size: 12px;
+    background: linear-gradient(110deg,var(--blue),#1765d8);
+    font-size: 11px;
     font-weight: 800;
 }
 
@@ -211,8 +305,8 @@ button {
 /* HERO */
 
 .hero {
-    min-height: 790px;
-    padding: 170px 0 100px;
+    min-height: 770px;
+    padding: 165px 0 95px;
     position: relative;
     overflow: hidden;
     display: flex;
@@ -225,29 +319,28 @@ button {
     width: 650px;
     height: 650px;
     border-radius: 50%;
-    background: radial-gradient(circle, rgba(34,111,255,.18), transparent 68%);
+    background: radial-gradient(circle,rgba(34,111,255,.18),transparent 68%);
     top: 20px;
     right: -100px;
-    pointer-events: none;
 }
 
 .hero::after {
     content: "";
     position: absolute;
     inset: 0;
-    opacity: .13;
+    opacity: .12;
     background-image:
-        linear-gradient(var(--muted) 1px, transparent 1px),
-        linear-gradient(90deg, var(--muted) 1px, transparent 1px);
+        linear-gradient(var(--muted) 1px,transparent 1px),
+        linear-gradient(90deg,var(--muted) 1px,transparent 1px);
     background-size: 65px 65px;
-    mask-image: linear-gradient(to bottom, black, transparent 85%);
+    mask-image: linear-gradient(to bottom,black,transparent 85%);
     pointer-events: none;
 }
 
 .hero-grid {
     display: grid;
     grid-template-columns: 1.1fr .9fr;
-    gap: 50px;
+    gap: 40px;
     align-items: center;
     position: relative;
     z-index: 2;
@@ -262,7 +355,7 @@ button {
     padding: 10px 15px;
     border-radius: 50px;
     color: var(--cyan);
-    font-size: 11px;
+    font-size: 10px;
     font-weight: 800;
     letter-spacing: 1.5px;
     margin-bottom: 28px;
@@ -277,7 +370,7 @@ button {
 }
 
 .hero h1 {
-    font-size: clamp(43px, 6vw, 76px);
+    font-size: clamp(43px,6vw,76px);
     line-height: 1.04;
     letter-spacing: -3px;
     margin-bottom: 25px;
@@ -285,7 +378,7 @@ button {
 
 .hero-desc {
     color: var(--muted);
-    font-size: 16px;
+    font-size: 15px;
     line-height: 1.9;
     max-width: 550px;
     margin-bottom: 35px;
@@ -297,21 +390,21 @@ button {
     flex-wrap: wrap;
 }
 
-.btn-primary, .btn-outline {
+.btn-primary,.btn-outline {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 10px;
-    padding: 15px 23px;
+    padding: 15px 22px;
     border-radius: 10px;
-    font-size: 13px;
+    font-size: 12px;
     font-weight: 800;
     transition: .3s;
 }
 
 .btn-primary {
     color: white;
-    background: linear-gradient(110deg, var(--blue), #1765d8);
+    background: linear-gradient(110deg,var(--blue),#1765d8);
     box-shadow: 0 10px 30px rgba(57,133,255,.22);
 }
 
@@ -346,7 +439,7 @@ button {
     border: 1px solid rgba(57,216,242,.25);
     border-radius: 50%;
     position: absolute;
-    animation: rotate 25s linear infinite;
+    animation: orbitRotate 25s linear infinite;
 }
 
 .orbit.two {
@@ -357,7 +450,7 @@ button {
     animation-duration: 18s;
 }
 
-.orbit::before, .orbit::after {
+.orbit::before,.orbit::after {
     content: "";
     position: absolute;
     width: 10px;
@@ -379,7 +472,7 @@ button {
     box-shadow: 0 0 20px var(--blue);
 }
 
-@keyframes rotate {
+@keyframes orbitRotate {
     to { transform: rotate(360deg); }
 }
 
@@ -387,20 +480,19 @@ button {
     width: 175px;
     height: 175px;
     border-radius: 38px;
-    background: linear-gradient(145deg, #102c58, #071629);
+    background: linear-gradient(145deg,#102c58,#071629);
     border: 1px solid rgba(57,216,242,.4);
     display: grid;
     place-items: center;
-    box-shadow: 0 0 80px rgba(57,133,255,.3), inset 0 0 35px rgba(57,216,242,.1);
+    box-shadow: 0 0 80px rgba(57,133,255,.3),inset 0 0 35px rgba(57,216,242,.1);
     transform: rotate(-8deg);
 }
 
 .core span {
-    font-family: 'Space Grotesk', sans-serif;
-    font-size: 42px;
+    font-family: 'Space Grotesk',sans-serif;
+    font-size: 60px;
     font-weight: 700;
     color: white;
-    transform: rotate(8deg);
     text-shadow: 0 0 25px var(--cyan);
 }
 
@@ -412,7 +504,7 @@ button {
     background: var(--card);
     backdrop-filter: blur(15px);
     box-shadow: var(--shadow);
-    font-size: 11px;
+    font-size: 10px;
     font-weight: 700;
 }
 
@@ -423,15 +515,8 @@ button {
     margin-top: 5px;
 }
 
-.card-one {
-    top: 45px;
-    right: 0;
-}
-
-.card-two {
-    bottom: 45px;
-    left: 0;
-}
+.card-one { top: 45px; right: 0; }
+.card-two { bottom: 45px; left: 0; }
 
 /* BRAND STRIP */
 
@@ -452,17 +537,17 @@ button {
 
 .brand-strip p {
     color: var(--muted);
-    font-size: 11px;
+    font-size: 10px;
     font-weight: 800;
     letter-spacing: 2px;
 }
 
 .brand-item {
     color: var(--text);
-    opacity: .65;
-    font-family: 'Space Grotesk', sans-serif;
+    opacity: .7;
+    font-family: 'Space Grotesk',sans-serif;
     font-weight: 700;
-    font-size: 13px;
+    font-size: 12px;
 }
 
 /* ABOUT */
@@ -470,7 +555,7 @@ button {
 .about-grid {
     display: grid;
     grid-template-columns: .9fr 1.1fr;
-    gap: 70px;
+    gap: 65px;
     align-items: center;
 }
 
@@ -479,8 +564,8 @@ button {
     border-radius: 24px;
     border: 1px solid var(--border);
     background:
-        radial-gradient(circle at 30% 30%, rgba(57,133,255,.2), transparent 50%),
-        linear-gradient(145deg, var(--bg2), var(--card));
+        radial-gradient(circle at 30% 30%,rgba(57,133,255,.2),transparent 50%),
+        linear-gradient(145deg,var(--bg2),var(--card));
     display: grid;
     place-items: center;
     position: relative;
@@ -489,7 +574,7 @@ button {
 
 .about-panel::before {
     content: "F";
-    font-family: 'Space Grotesk', sans-serif;
+    font-family: 'Space Grotesk',sans-serif;
     font-size: 250px;
     font-weight: 700;
     color: rgba(57,216,242,.08);
@@ -499,7 +584,7 @@ button {
     position: absolute;
     bottom: 25px;
     left: 25px;
-    font-size: 11px;
+    font-size: 10px;
     color: var(--cyan);
     letter-spacing: 2px;
     font-weight: 800;
@@ -507,7 +592,7 @@ button {
 
 .about-content p {
     color: var(--muted);
-    font-size: 14px;
+    font-size: 13px;
     line-height: 1.9;
     margin-bottom: 17px;
 }
@@ -539,13 +624,13 @@ button {
 
 /* CULTURE */
 
-.culture-section {
+.culture-section,.innovation-section,.contact-section {
     background: var(--bg2);
 }
 
 .center-heading {
     text-align: center;
-    margin-bottom: 55px;
+    margin-bottom: 50px;
 }
 
 .center-heading .section-desc {
@@ -554,19 +639,19 @@ button {
 
 .culture-grid {
     display: grid;
-    grid-template-columns: repeat(5, 1fr);
+    grid-template-columns: repeat(5,1fr);
     gap: 15px;
 }
 
 .culture-card {
-    padding: 28px 20px;
+    padding: 26px 19px;
     border-radius: 16px;
     background: var(--card);
     border: 1px solid var(--border);
     transition: .3s;
 }
 
-.culture-card:hover {
+.culture-card:hover,.product-card:hover {
     transform: translateY(-7px);
     border-color: rgba(57,216,242,.4);
 }
@@ -584,7 +669,7 @@ button {
 }
 
 .culture-card h3 {
-    font-size: 15px;
+    font-size: 14px;
     margin-bottom: 10px;
 }
 
@@ -594,13 +679,13 @@ button {
     line-height: 1.8;
 }
 
-/* ECOSYSTEM */
+/* PRODUCTS */
 
 .products-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3,1fr);
     gap: 20px;
-    margin-top: 48px;
+    margin-top: 45px;
 }
 
 .product-card {
@@ -611,12 +696,6 @@ button {
     position: relative;
     overflow: hidden;
     transition: .3s;
-}
-
-.product-card:hover {
-    transform: translateY(-7px);
-    border-color: rgba(57,216,242,.4);
-    box-shadow: var(--shadow);
 }
 
 .product-card::after {
@@ -636,7 +715,7 @@ button {
     border-radius: 15px;
     display: grid;
     place-items: center;
-    background: linear-gradient(135deg, rgba(57,133,255,.2), rgba(57,216,242,.12));
+    background: linear-gradient(135deg,rgba(57,133,255,.2),rgba(57,216,242,.12));
     border: 1px solid rgba(57,216,242,.2);
     color: var(--cyan);
     font-size: 22px;
@@ -644,13 +723,13 @@ button {
 }
 
 .product-card h3 {
-    font-size: 19px;
+    font-size: 18px;
     margin-bottom: 8px;
 }
 
 .product-version {
     color: var(--cyan);
-    font-size: 10px;
+    font-size: 9px;
     font-weight: 800;
     letter-spacing: 1px;
     margin-bottom: 15px;
@@ -658,7 +737,7 @@ button {
 
 .product-card p {
     color: var(--muted);
-    font-size: 12px;
+    font-size: 11px;
     line-height: 1.8;
     min-height: 65px;
 }
@@ -670,19 +749,15 @@ button {
     border-radius: 30px;
     background: rgba(57,216,242,.08);
     color: var(--cyan);
-    font-size: 10px;
+    font-size: 9px;
     font-weight: 800;
 }
 
 /* INNOVATION */
 
-.innovation-section {
-    background: var(--bg2);
-}
-
 .innovation-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3,1fr);
     gap: 20px;
     margin-top: 45px;
 }
@@ -696,33 +771,32 @@ button {
 
 .innovation-number {
     color: var(--cyan);
-    font-family: 'Space Grotesk', sans-serif;
+    font-family: 'Space Grotesk',sans-serif;
     font-size: 34px;
     font-weight: 700;
-    opacity: .8;
     margin-bottom: 20px;
 }
 
 .innovation-card h3 {
-    font-size: 17px;
+    font-size: 16px;
     margin-bottom: 12px;
 }
 
 .innovation-card p {
     color: var(--muted);
-    font-size: 12px;
+    font-size: 11px;
     line-height: 1.8;
 }
 
-/* LEARN BANNER */
+/* LEARN */
 
 .learn-banner {
     padding: 60px;
     border-radius: 25px;
     border: 1px solid rgba(57,216,242,.2);
     background:
-        radial-gradient(circle at 90% 20%, rgba(57,133,255,.25), transparent 35%),
-        linear-gradient(120deg, #0b1930, #102b50);
+        radial-gradient(circle at 90% 20%,rgba(57,133,255,.25),transparent 35%),
+        linear-gradient(120deg,#0b1930,#102b50);
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -731,13 +805,13 @@ button {
 
 .learn-banner h2 {
     color: white;
-    font-size: clamp(28px, 4vw, 42px);
+    font-size: clamp(28px,4vw,42px);
     margin-bottom: 15px;
 }
 
 .learn-banner p {
     color: #a9bdd9;
-    font-size: 13px;
+    font-size: 12px;
     line-height: 1.8;
     max-width: 570px;
 }
@@ -748,11 +822,11 @@ button {
     color: #0b1930;
 }
 
-/* NEWS */
+/* NEWSROOM */
 
 .news-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3,1fr);
     gap: 20px;
     margin-top: 45px;
 }
@@ -768,7 +842,7 @@ button {
     height: 170px;
     display: grid;
     place-items: center;
-    background: linear-gradient(135deg, #102b50, #071629);
+    background: linear-gradient(135deg,#102b50,#071629);
     color: var(--cyan);
     font-size: 45px;
 }
@@ -779,27 +853,23 @@ button {
 
 .news-content small {
     color: var(--cyan);
-    font-size: 10px;
+    font-size: 9px;
     font-weight: 800;
     letter-spacing: 1px;
 }
 
 .news-content h3 {
-    font-size: 16px;
+    font-size: 15px;
     margin: 12px 0;
 }
 
 .news-content p {
     color: var(--muted);
-    font-size: 12px;
+    font-size: 11px;
     line-height: 1.8;
 }
 
 /* CONTACT */
-
-.contact-section {
-    background: var(--bg2);
-}
 
 .contact-box {
     padding: 55px;
@@ -810,7 +880,7 @@ button {
 }
 
 .contact-box h2 {
-    font-size: clamp(30px, 5vw, 45px);
+    font-size: clamp(30px,5vw,45px);
     margin-bottom: 18px;
 }
 
@@ -819,7 +889,7 @@ button {
     max-width: 600px;
     margin: 0 auto 28px;
     line-height: 1.8;
-    font-size: 14px;
+    font-size: 13px;
 }
 
 /* FOOTER */
@@ -838,14 +908,14 @@ footer {
 
 .footer-brand p {
     color: var(--muted);
-    font-size: 12px;
+    font-size: 11px;
     line-height: 1.9;
     max-width: 280px;
     margin-top: 18px;
 }
 
 .footer-column h4 {
-    font-size: 12px;
+    font-size: 11px;
     margin-bottom: 20px;
     letter-spacing: 1px;
 }
@@ -853,7 +923,7 @@ footer {
 .footer-column a {
     display: block;
     color: var(--muted);
-    font-size: 12px;
+    font-size: 11px;
     margin-bottom: 13px;
     transition: .3s;
 }
@@ -870,10 +940,10 @@ footer {
     gap: 15px;
     flex-wrap: wrap;
     color: var(--muted);
-    font-size: 11px;
+    font-size: 10px;
 }
 
-/* MODAL */
+/* ACCOUNT MODAL */
 
 .modal {
     position: fixed;
@@ -892,7 +962,7 @@ footer {
 }
 
 .modal-content {
-    width: min(430px, 100%);
+    width: min(430px,100%);
     padding: 35px;
     border-radius: 20px;
     border: 1px solid var(--border);
@@ -903,8 +973,8 @@ footer {
 }
 
 @keyframes appear {
-    from { opacity: 0; transform: translateY(15px); }
-    to { opacity: 1; transform: translateY(0); }
+    from { opacity: 0;transform: translateY(15px); }
+    to { opacity: 1;transform: translateY(0); }
 }
 
 .modal-icon {
@@ -920,13 +990,13 @@ footer {
 }
 
 .modal-content h3 {
-    font-size: 23px;
+    font-size: 22px;
     margin-bottom: 12px;
 }
 
 .modal-content p {
     color: var(--muted);
-    font-size: 13px;
+    font-size: 12px;
     line-height: 1.8;
     margin-bottom: 25px;
 }
@@ -943,25 +1013,13 @@ footer {
 
 /* RESPONSIVE */
 
-@media(max-width: 1000px) {
-    .nav-links {
-        gap: 15px;
-    }
-
-    .nav-links a {
-        font-size: 11px;
-    }
-
-    .culture-grid {
-        grid-template-columns: repeat(3, 1fr);
-    }
-
-    .hero-grid {
-        gap: 20px;
-    }
+@media(max-width:1000px) {
+    .nav-links { gap: 13px; }
+    .nav-links a { font-size: 10px; }
+    .culture-grid { grid-template-columns: repeat(3,1fr); }
 }
 
-@media(max-width: 800px) {
+@media(max-width:800px) {
     .menu-btn {
         display: grid;
         place-items: center;
@@ -981,32 +1039,24 @@ footer {
         gap: 22px;
     }
 
-    .nav-links.open {
-        display: flex;
-    }
+    .nav-links.open { display: flex; }
 
-    .hero {
-        padding-top: 140px;
-    }
+    .hero { padding-top: 140px; }
 
-    .hero-grid, .about-grid {
+    .hero-grid,.about-grid {
         grid-template-columns: 1fr;
     }
 
-    .hero-visual {
-        min-height: 380px;
-    }
+    .hero-visual { min-height: 380px; }
 
-    .about-grid {
-        gap: 35px;
-    }
+    .about-grid { gap: 35px; }
 
-    .products-grid, .innovation-grid, .news-grid {
-        grid-template-columns: repeat(2, 1fr);
+    .products-grid,.innovation-grid,.news-grid {
+        grid-template-columns: repeat(2,1fr);
     }
 
     .footer-grid {
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: repeat(2,1fr);
     }
 
     .learn-banner {
@@ -1016,59 +1066,59 @@ footer {
     }
 }
 
-@media(max-width: 550px) {
-    .section {
-        padding: 80px 0;
-    }
+@media(max-width:550px) {
+    .section { padding: 78px 0; }
 
-    .hero h1 {
-        letter-spacing: -2px;
-    }
+    .hero h1 { letter-spacing: -2px; }
 
     .hero-visual {
         transform: scale(.85);
         margin: -20px -30px;
     }
 
-    .culture-grid, .products-grid,
-    .innovation-grid, .news-grid {
+    .culture-grid,.products-grid,
+    .innovation-grid,.news-grid {
         grid-template-columns: 1fr;
     }
 
-    .about-points {
-        grid-template-columns: 1fr;
-    }
+    .about-points { grid-template-columns: 1fr; }
 
-    .brand-strip-inner {
-        justify-content: center;
-    }
+    .brand-strip-inner { justify-content: center; }
 
     .brand-strip p {
         width: 100%;
         text-align: center;
     }
 
-    .contact-box {
-        padding: 35px 22px;
-    }
+    .contact-box { padding: 35px 22px; }
 
     .footer-grid {
         grid-template-columns: 1fr 1fr;
         gap: 30px 20px;
     }
 
-    .footer-brand {
-        grid-column: 1 / -1;
-    }
+    .footer-brand { grid-column: 1/-1; }
 
     .account-btn {
         padding: 10px 12px;
-        font-size: 10px;
+        font-size: 9px;
     }
+
+    .logo-symbol {
+        width: 43px;
+        height: 43px;
+    }
+
+    .finora-dolphin {
+        width: 39px;
+        height: 39px;
+    }
+
+    .logo { font-size: 17px; }
 }
 
-@media(prefers-reduced-motion: reduce) {
-    *, *::before, *::after {
+@media(prefers-reduced-motion:reduce) {
+    *,*::before,*::after {
         animation-duration: .01ms !important;
         animation-iteration-count: 1 !important;
         scroll-behavior: auto !important;
@@ -1085,8 +1135,43 @@ footer {
     <div class="container nav-inner">
 
         <a href="#home" class="logo">
-            <span class="logo-symbol">F</span>
-            FINORA<span class="gradient-text">TECH</span>
+            <span class="logo-symbol">
+                <svg class="finora-dolphin" viewBox="0 0 120 100"
+                     xmlns="http://www.w3.org/2000/svg">
+
+                    <defs>
+                        <linearGradient id="dolphinGradient" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0%" stop-color="#ffffff"/>
+                            <stop offset="45%" stop-color="#62eaff"/>
+                            <stop offset="100%" stop-color="#1685ff"/>
+                        </linearGradient>
+                    </defs>
+
+                    <circle class="bubble bubble-one" cx="19" cy="26" r="4"/>
+                    <circle class="bubble bubble-two" cx="32" cy="15" r="2.5"/>
+                    <circle class="bubble bubble-three" cx="12" cy="43" r="2"/>
+
+                    <g class="dolphin-body">
+                        <path d="M48 38 C53 19 68 13 78 17 C69 25 67 34 67 41Z"
+                              fill="url(#dolphinGradient)"/>
+
+                        <path d="M10 58 C22 39 40 29 60 33 C74 36 82 45 92 44 L106 37 L101 51 L110 59 L86 57 C77 72 59 77 42 72 C27 68 17 63 10 58Z"
+                              fill="url(#dolphinGradient)"/>
+
+                        <path d="M47 65 C51 78 64 85 77 81 C66 74 62 67 59 62Z"
+                              fill="#36c9ed"/>
+
+                        <circle cx="84" cy="45" r="2.5" fill="#071629"/>
+
+                        <path d="M27 53 C42 40 57 39 71 44"
+                              stroke="white" stroke-width="2"
+                              opacity=".55" fill="none"
+                              stroke-linecap="round"/>
+                    </g>
+                </svg>
+            </span>
+
+            <span>FINORA<span class="gradient-text">TECH</span></span>
         </a>
 
         <nav class="nav-links" id="navLinks">
@@ -1108,13 +1193,13 @@ footer {
     </div>
 </header>
 
-<!-- HERO -->
 <main>
+
+<!-- HERO -->
 <section class="hero" id="home">
     <div class="container hero-grid">
 
-        <div class="hero-content">
-
+        <div>
             <div class="hero-tag">
                 <span class="pulse"></span>
                 FUTURE DIGITAL ECOSYSTEM
@@ -1133,19 +1218,12 @@ footer {
             </p>
 
             <div class="hero-buttons">
-                <a href="#ecosystem" class="btn-primary">
-                    Explore Ecosystem →
-                </a>
-
-                <a href="#about" class="btn-outline">
-                    Discover FINORATECH
-                </a>
+                <a href="#ecosystem" class="btn-primary">Explore Ecosystem →</a>
+                <a href="#about" class="btn-outline">Discover FINORATECH</a>
             </div>
-
         </div>
 
         <div class="hero-visual">
-
             <div class="orbit"></div>
             <div class="orbit two"></div>
 
@@ -1162,7 +1240,6 @@ footer {
                 TECHNOLOGY ECOSYSTEM
                 <small>One vision. Multiple solutions.</small>
             </div>
-
         </div>
 
     </div>
@@ -1188,7 +1265,6 @@ footer {
         </div>
 
         <div class="about-content">
-
             <span class="section-label">ABOUT FINORATECH</span>
 
             <h2 class="section-title">
@@ -1210,7 +1286,6 @@ footer {
             </p>
 
             <div class="about-points">
-
                 <div class="point">
                     <strong>Our Vision</strong>
                     <span>Membangun masa depan melalui inovasi digital.</span>
@@ -1220,10 +1295,9 @@ footer {
                     <strong>Our Mission</strong>
                     <span>Mengembangkan teknologi yang kreatif dan bermanfaat.</span>
                 </div>
-
             </div>
-
         </div>
+
     </div>
 </section>
 
@@ -1233,11 +1307,9 @@ footer {
 
         <div class="center-heading">
             <span class="section-label">OUR IDENTITY</span>
-
             <h2 class="section-title">
                 The <span class="gradient-text">FINORATECH Culture</span>
             </h2>
-
             <p class="section-desc">
                 Budaya yang menjadi fondasi dalam setiap proses berpikir,
                 berkarya, belajar, dan mengembangkan teknologi.
@@ -1301,10 +1373,7 @@ footer {
                 <div class="product-icon">▤</div>
                 <h3>Finora Keuangan Pro</h3>
                 <div class="product-version">VERSION 3</div>
-                <p>
-                    Solusi digital untuk membantu pencatatan dan pengelolaan
-                    keuangan secara lebih terstruktur.
-                </p>
+                <p>Solusi digital untuk membantu pencatatan dan pengelolaan keuangan secara lebih terstruktur.</p>
                 <span class="product-status">PRODUCT</span>
             </article>
 
@@ -1312,10 +1381,7 @@ footer {
                 <div class="product-icon">▧</div>
                 <h3>FinoraTech Catatan Pro</h3>
                 <div class="product-version">VERSION 3</div>
-                <p>
-                    Ruang digital untuk menyimpan catatan, informasi,
-                    dan berbagai kebutuhan dokumentasi.
-                </p>
+                <p>Ruang digital untuk menyimpan catatan, informasi, dan berbagai kebutuhan dokumentasi.</p>
                 <span class="product-status">PRODUCT</span>
             </article>
 
@@ -1323,10 +1389,7 @@ footer {
                 <div class="product-icon">◷</div>
                 <h3>FinoraTech ShiftKu</h3>
                 <div class="product-version">SHIFT MANAGEMENT</div>
-                <p>
-                    Pengembangan solusi digital untuk membantu pengelolaan
-                    jadwal dan aktivitas kerja.
-                </p>
+                <p>Solusi digital untuk membantu pengelolaan jadwal dan aktivitas kerja.</p>
                 <span class="product-status">PRODUCT</span>
             </article>
 
@@ -1334,10 +1397,7 @@ footer {
                 <div class="product-icon">⌘</div>
                 <h3>FINORA LEARN</h3>
                 <div class="product-version">DIGITAL KNOWLEDGE</div>
-                <p>
-                    Ruang belajar seputar budaya FINORATECH, teknologi digital,
-                    inovasi, dan pengembangan.
-                </p>
+                <p>Ruang belajar seputar budaya FINORATECH, teknologi digital, inovasi, dan pengembangan.</p>
                 <span class="product-status">LEARNING ECOSYSTEM</span>
             </article>
 
@@ -1345,10 +1405,7 @@ footer {
                 <div class="product-icon">✧</div>
                 <h3>FINORA AI</h3>
                 <div class="product-version">AI TECHNOLOGY</div>
-                <p>
-                    Area pengembangan ide dan eksplorasi teknologi
-                    kecerdasan buatan.
-                </p>
+                <p>Area pengembangan ide dan eksplorasi teknologi kecerdasan buatan.</p>
                 <span class="product-status">FUTURE DEVELOPMENT</span>
             </article>
 
@@ -1356,10 +1413,7 @@ footer {
                 <div class="product-icon">⌬</div>
                 <h3>FINORA Tools</h3>
                 <div class="product-version">DIGITAL UTILITIES</div>
-                <p>
-                    Konsep pengembangan berbagai alat digital
-                    untuk mendukung produktivitas.
-                </p>
+                <p>Konsep pengembangan berbagai alat digital untuk mendukung produktivitas.</p>
                 <span class="product-status">FUTURE DEVELOPMENT</span>
             </article>
 
@@ -1387,45 +1441,33 @@ footer {
             <div class="innovation-card">
                 <div class="innovation-number">01</div>
                 <h3>Digital Development</h3>
-                <p>
-                    Eksplorasi dan pengembangan aplikasi, platform,
-                    sistem, serta pengalaman digital.
-                </p>
+                <p>Eksplorasi dan pengembangan aplikasi, platform, sistem, serta pengalaman digital.</p>
             </div>
 
             <div class="innovation-card">
                 <div class="innovation-number">02</div>
                 <h3>Artificial Intelligence</h3>
-                <p>
-                    Mengenal dan mengeksplorasi pemanfaatan kecerdasan
-                    buatan dalam perkembangan teknologi.
-                </p>
+                <p>Mengenal dan mengeksplorasi pemanfaatan kecerdasan buatan dalam perkembangan teknologi.</p>
             </div>
 
             <div class="innovation-card">
                 <div class="innovation-number">03</div>
                 <h3>Future Technology</h3>
-                <p>
-                    Mempelajari tren, konsep, dan peluang teknologi
-                    yang berpotensi membentuk masa depan.
-                </p>
+                <p>Mempelajari tren, konsep, dan peluang teknologi yang berpotensi membentuk masa depan.</p>
             </div>
 
         </div>
     </div>
 </section>
 
-<!-- LEARN -->
+<!-- FINORA LEARN -->
 <section class="section">
     <div class="container">
 
         <div class="learn-banner">
-
             <div>
                 <span class="section-label">FINORA LEARN</span>
-
                 <h2>Learn Technology.<br>Build Innovation.</h2>
-
                 <p>
                     Kenali budaya FINORATECH, pelajari teknologi digital,
                     pahami proses pengembangan, dan temukan berbagai
@@ -1436,7 +1478,6 @@ footer {
             <a href="#contact" class="btn-primary">
                 Explore FINORA LEARN →
             </a>
-
         </div>
 
     </div>
@@ -1463,10 +1504,7 @@ footer {
                 <div class="news-content">
                     <small>FINORATECH CULTURE</small>
                     <h3>Building a Culture of Innovation</h3>
-                    <p>
-                        Mengenal nilai dan budaya yang menjadi fondasi
-                        pengembangan ekosistem FINORATECH.
-                    </p>
+                    <p>Mengenal nilai dan budaya yang menjadi fondasi pengembangan ekosistem FINORATECH.</p>
                 </div>
             </article>
 
@@ -1475,10 +1513,7 @@ footer {
                 <div class="news-content">
                     <small>DIGITAL TECHNOLOGY</small>
                     <h3>Exploring the Digital Future</h3>
-                    <p>
-                        Eksplorasi pengetahuan, perkembangan teknologi,
-                        dan peluang inovasi digital.
-                    </p>
+                    <p>Eksplorasi pengetahuan, perkembangan teknologi, dan peluang inovasi digital.</p>
                 </div>
             </article>
 
@@ -1487,10 +1522,7 @@ footer {
                 <div class="news-content">
                     <small>PRODUCT ECOSYSTEM</small>
                     <h3>One Ecosystem, Multiple Solutions</h3>
-                    <p>
-                        Mengenal berbagai produk dan konsep solusi digital
-                        dalam ekosistem FINORATECH.
-                    </p>
+                    <p>Mengenal berbagai produk dan konsep solusi digital dalam ekosistem FINORATECH.</p>
                 </div>
             </article>
 
@@ -1503,7 +1535,6 @@ footer {
     <div class="container">
 
         <div class="contact-box">
-
             <span class="section-label">CONNECT WITH US</span>
 
             <h2>
@@ -1516,10 +1547,7 @@ footer {
                 FINORATECH.
             </p>
 
-            <a href="#home" class="btn-primary">
-                Back to Top ↑
-            </a>
-
+            <a href="#home" class="btn-primary">Back to Top ↑</a>
         </div>
 
     </div>
@@ -1534,9 +1562,45 @@ footer {
         <div class="footer-grid">
 
             <div class="footer-brand">
+
                 <a href="#home" class="logo">
-                    <span class="logo-symbol">F</span>
-                    FINORA<span class="gradient-text">TECH</span>
+                    <span class="logo-symbol">
+                        <svg class="finora-dolphin" viewBox="0 0 120 100"
+                             xmlns="http://www.w3.org/2000/svg">
+
+                            <defs>
+                                <linearGradient id="footerDolphinGradient" x1="0" y1="0" x2="1" y2="1">
+                                    <stop offset="0%" stop-color="#ffffff"/>
+                                    <stop offset="45%" stop-color="#62eaff"/>
+                                    <stop offset="100%" stop-color="#1685ff"/>
+                                </linearGradient>
+                            </defs>
+
+                            <circle class="bubble bubble-one" cx="19" cy="26" r="4"/>
+                            <circle class="bubble bubble-two" cx="32" cy="15" r="2.5"/>
+                            <circle class="bubble bubble-three" cx="12" cy="43" r="2"/>
+
+                            <g class="dolphin-body">
+                                <path d="M48 38 C53 19 68 13 78 17 C69 25 67 34 67 41Z"
+                                      fill="url(#footerDolphinGradient)"/>
+
+                                <path d="M10 58 C22 39 40 29 60 33 C74 36 82 45 92 44 L106 37 L101 51 L110 59 L86 57 C77 72 59 77 42 72 C27 68 17 63 10 58Z"
+                                      fill="url(#footerDolphinGradient)"/>
+
+                                <path d="M47 65 C51 78 64 85 77 81 C66 74 62 67 59 62Z"
+                                      fill="#36c9ed"/>
+
+                                <circle cx="84" cy="45" r="2.5" fill="#071629"/>
+
+                                <path d="M27 53 C42 40 57 39 71 44"
+                                      stroke="white" stroke-width="2"
+                                      opacity=".55" fill="none"
+                                      stroke-linecap="round"/>
+                            </g>
+                        </svg>
+                    </span>
+
+                    <span>FINORA<span class="gradient-text">TECH</span></span>
                 </a>
 
                 <p>
@@ -1600,13 +1664,17 @@ footer {
 </div>
 
 <script>
-// MOBILE MENU
+
+/* MOBILE MENU */
+
 const menuBtn = document.getElementById("menuBtn");
 const navLinks = document.getElementById("navLinks");
 
 menuBtn.addEventListener("click", () => {
     navLinks.classList.toggle("open");
-    menuBtn.textContent = navLinks.classList.contains("open") ? "×" : "☰";
+
+    menuBtn.textContent =
+        navLinks.classList.contains("open") ? "×" : "☰";
 });
 
 document.querySelectorAll(".nav-links a").forEach(link => {
@@ -1616,7 +1684,8 @@ document.querySelectorAll(".nav-links a").forEach(link => {
     });
 });
 
-// DARK / LIGHT MODE
+/* DARK / LIGHT MODE */
+
 const themeBtn = document.getElementById("themeBtn");
 
 if (localStorage.getItem("finora-theme") === "light") {
@@ -1637,7 +1706,8 @@ themeBtn.addEventListener("click", () => {
     );
 });
 
-// ACCOUNT MODAL
+/* ACCOUNT MODAL */
+
 function openAccount() {
     document.getElementById("accountModal").classList.add("show");
 }
@@ -1658,8 +1728,11 @@ document.addEventListener("keydown", event => {
     }
 });
 
-// FOOTER YEAR
-document.getElementById("year").textContent = new Date().getFullYear();
+/* FOOTER YEAR */
+
+document.getElementById("year").textContent =
+    new Date().getFullYear();
+
 </script>
 
 </body>
