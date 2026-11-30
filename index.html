@@ -112,13 +112,11 @@
   .card .icon{font-size:1.6rem;margin-bottom:12px;display:inline-block}
   .card h3{font-size:1.05rem;margin-bottom:8px}
   .card p{color:var(--muted);font-size:.88rem}
-  .card .tag{display:inline-block;font-size:.7rem;font-weight:700;padding:4px 10px;border-radius:999px;background:rgba(79,140,255,.14);color:var(--accent-2);border:1px solid rgba(79,140,255,.3)}
+  .card .tag{display:inline-block;margin-top:12px;font-size:.7rem;font-weight:700;padding:4px 10px;border-radius:999px;background:rgba(79,140,255,.14);color:var(--accent-2);border:1px solid rgba(79,140,255,.3)}
   .card .tag.soon{background:rgba(168,85,247,.12);color:#c4a1ff;border-color:rgba(168,85,247,.3)}
   .card-actions{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:auto;padding-top:14px}
   .card-link{display:inline-flex;align-items:center;gap:6px;font-size:.84rem;font-weight:600;color:var(--accent-2);text-decoration:none;transition:.2s;background:none;border:0;padding:0;cursor:pointer;font-family:inherit}
   .card-link:hover{gap:10px}
-  .detail-btn{background:none;border:1px solid var(--line);color:var(--text);padding:6px 11px;border-radius:8px;font-family:inherit;font-size:.76rem;font-weight:600;cursor:pointer;transition:.2s}
-  .detail-btn:hover{border-color:var(--accent);color:var(--accent-2)}
   .card-thumb{height:120px;border-radius:12px;margin-bottom:14px;display:grid;place-items:center;font-size:2.4rem;position:relative;overflow:hidden;border:1px solid var(--line);background:linear-gradient(135deg,rgba(79,140,255,.16),rgba(168,85,247,.12))}
 
   .demo-panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;max-width:720px;margin:0 auto}
@@ -810,19 +808,23 @@ const detailBody = document.getElementById('detailBody');
 const detailHighlights = document.getElementById('detailHighlights');
 const detailActions = document.getElementById('detailActions');
 
-function closeDetailModal(){
+window.closeDetailModal = function(){
   detailModal?.classList.remove('show');
-}
-document.getElementById('detailCloseBtn')?.addEventListener('click', closeDetailModal);
+};
+document.getElementById('detailCloseBtn')?.addEventListener('click', window.closeDetailModal);
 detailModal?.addEventListener('click', e => {
-  if (e.target === detailModal) closeDetailModal();
+  if (e.target === detailModal) window.closeDetailModal();
 });
 
 window.openArticleDetail = function(articleId){
   const art = NEWS_ARTICLES.find(a => a.id === articleId);
   if (!art || !detailModal) return;
 
-  detailMeta.textContent = `${art.category} · ${art.date}`;
+  const metaText = art.date.toLowerCase().includes(art.category.toLowerCase())
+    ? art.date
+    : `${art.category} · ${art.date}`;
+
+  detailMeta.textContent = metaText;
   detailTitle.textContent = art.title;
   detailBody.textContent = art.summary;
   detailHighlights.innerHTML = art.content.map(par => `<li>${escapeHtml(par)}</li>`).join('');
