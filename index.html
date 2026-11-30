@@ -105,7 +105,6 @@
   .card p{color:var(--muted);font-size:.88rem}
   .card .tag{display:inline-block;margin-top:12px;font-size:.7rem;font-weight:700;padding:4px 10px;border-radius:999px;background:rgba(79,140,255,.14);color:var(--accent-2);border:1px solid rgba(79,140,255,.3)}
   .card .tag.soon{background:rgba(168,85,247,.12);color:#c4a1ff;border-color:rgba(168,85,247,.3)}
-  .card .tag.empty{background:rgba(148,163,184,.12);color:#94a3b8;border-color:rgba(148,163,184,.3)}
   .card-link{display:inline-flex;align-items:center;gap:6px;margin-top:14px;font-size:.84rem;font-weight:600;color:var(--accent-2);text-decoration:none;transition:.2s}
   .card-link:hover{gap:10px}
   .card-thumb{height:120px;border-radius:12px;margin-bottom:14px;display:grid;place-items:center;font-size:2.4rem;position:relative;overflow:hidden;border:1px solid var(--line);background:linear-gradient(135deg,rgba(79,140,255,.16),rgba(168,85,247,.12))}
@@ -155,19 +154,6 @@
   .price-card ul{list-style:none;margin:16px 0;display:grid;gap:8px}
   .price-card li{font-size:.83rem;color:var(--muted)}
   .price-card li::before{content:"•";color:var(--accent-2);margin-right:8px}
-
-  .roadmap{display:grid;gap:14px;max-width:780px;margin:0 auto;position:relative}
-  .roadmap::before{content:"";position:absolute;left:18px;top:10px;bottom:10px;width:2px;background:linear-gradient(var(--accent),var(--accent-3));opacity:.4}
-  .rm-item{display:flex;gap:16px;align-items:flex-start;padding-left:0}
-  .rm-dot{width:38px;height:38px;border-radius:50%;flex-shrink:0;display:grid;place-items:center;font-size:.9rem;background:var(--bg-2);border:2px solid var(--accent);z-index:1}
-  .rm-dot.done{background:linear-gradient(135deg,var(--accent),var(--accent-3));border-color:transparent;color:#fff}
-  .rm-body{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 18px;flex:1}
-  .rm-body b{font-size:.9rem}
-  .rm-body span{display:block;font-size:.78rem;color:var(--muted);margin-top:2px}
-  .rm-status{font-size:.7rem;font-weight:700;padding:3px 9px;border-radius:999px;margin-left:auto;white-space:nowrap}
-  .rm-status.done{background:rgba(34,197,94,.15);color:#4ade80}
-  .rm-status.now{background:rgba(79,140,255,.15);color:var(--accent-2)}
-  .rm-status.soon{background:rgba(168,85,247,.15);color:#c4a1ff}
 
   .news-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
   .news-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;transition:.3s;cursor:pointer}
@@ -545,19 +531,18 @@
 
 <script type="module">
 /* =========================================================
-   🔥 GANTI BAGIAN INI DENGAN firebaseConfig MILIK ANDA
-   (Ambil dari Firebase Console → Project Settings → Your Apps)
+   KONFIGURASI FIREBASE (SUDAH TERISI)
    ========================================================= */
 const firebaseConfig = {
-  apiKey: "GANTI_API_KEY_ANDA",
-  authDomain: "GANTI.firebaseapp.com",
-  databaseURL: "https://GANTI-default-rtdb.firebaseio.com",
-  projectId: "GANTI_PROJECT_ID",
-  storageBucket: "GANTI.appspot.com",
-  messagingSenderId: "GANTI_SENDER_ID",
-  appId: "GANTI_APP_ID"
+  apiKey: "AIzaSyD11WprQilt0Ybur45wcR2J-UU0U6fygQQ",
+  authDomain: "finoratech-b9a6d.firebaseapp.com",
+  databaseURL: "https://finoratech-b9a6d-default-rtdb.asia-southeast1.firebasedatabase.app/",
+  projectId: "finoratech-b9a6d",
+  storageBucket: "finoratech-b9a6d.firebasestorage.app",
+  messagingSenderId: "986988173143",
+  appId: "1:986988173143:web:71c1bfcfe04827ba065012",
+  measurementId: "G-6GDDGB2NC9"
 };
-/* ========================================================= */
 
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
 import { getDatabase, ref, onValue, set, get } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js";
@@ -649,7 +634,6 @@ function loadProductsRealtime(){
     if (snap.exists()) {
       productsCache = snap.val();
     } else {
-      // init dengan default (kosong)
       set(ref(db, PRODUCTS_KEY), DEFAULT_PRODUCTS);
       productsCache = JSON.parse(JSON.stringify(DEFAULT_PRODUCTS));
     }
