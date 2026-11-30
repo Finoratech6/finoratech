@@ -129,6 +129,25 @@
   .calc-result small{font-size:.72rem;color:var(--muted);display:block}
   .calc-result b{font-size:1.4rem;background:linear-gradient(135deg,var(--accent-2),var(--accent));-webkit-background-clip:text;background-clip:text;color:transparent}
 
+  .learn-panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-top:20px}
+  .learn-top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:18px}
+  .learn-tracks{display:flex;gap:8px;flex-wrap:wrap}
+  .track-btn{padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg-2);color:var(--muted);font-family:inherit;font-size:.8rem;font-weight:600;cursor:pointer;transition:.2s}
+  .track-btn:hover,.track-btn.active{border-color:var(--accent);color:var(--text);background:rgba(79,140,255,.16)}
+  .learn-progress-wrap{margin-bottom:18px}
+  .learn-progress-meta{display:flex;justify-content:space-between;font-size:.78rem;color:var(--muted);margin-bottom:6px}
+  .learn-bar{height:8px;border-radius:999px;background:var(--bg-2);border:1px solid var(--line);overflow:hidden}
+  .learn-bar-fill{height:100%;width:0;background:linear-gradient(90deg,var(--accent-2),var(--accent),var(--accent-3));transition:width .3s}
+  .quiz-box{background:var(--bg-2);border:1px solid var(--line);border-radius:14px;padding:20px}
+  .quiz-q{font-size:1rem;font-weight:700;margin-bottom:14px}
+  .quiz-options{display:grid;gap:10px}
+  .quiz-opt{width:100%;text-align:left;padding:12px 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--text);font-family:inherit;font-size:.86rem;cursor:pointer;transition:.2s}
+  .quiz-opt:hover:not(:disabled){border-color:var(--accent)}
+  .quiz-opt.correct{border-color:#22c55e;background:rgba(34,197,94,.16);color:#86efac}
+  .quiz-opt.wrong{border-color:#ef4444;background:rgba(239,68,68,.16);color:#fca5a5}
+  .quiz-feedback{margin-top:12px;font-size:.84rem;color:var(--muted);min-height:20px}
+  .quiz-footer{margin-top:16px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+
   .price-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px;position:relative}
   .price-card.featured{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent),0 20px 50px rgba(79,140,255,.2)}
   .price-card .plan{font-size:.82rem;color:var(--muted);font-weight:600}
@@ -337,7 +356,7 @@
   <div class="section-head reveal">
     <span class="eyebrow">Demo Interaktif</span>
     <h2>Coba Langsung — Tanpa Daftar</h2>
-    <p class="muted">Rasakan bagaimana produk Finora bekerja. Dua demo di bawah bisa Anda coba sekarang.</p>
+    <p class="muted">Rasakan bagaimana produk Finora bekerja. Demo di bawah bisa Anda coba sekarang.</p>
   </div>
   <div class="grid grid-2">
     <div class="calc reveal">
@@ -364,6 +383,32 @@
         <button type="submit">Kirim</button>
       </form>
     </div>
+  </div>
+</section>
+
+<section id="learn-demo" class="container" style="padding-top:0">
+  <div class="learn-panel reveal">
+    <div class="learn-top">
+      <div>
+        <span class="eyebrow" style="margin-bottom:8px">FinoraLearn · Demo Interaktif</span>
+        <h3 style="font-size:1.25rem">Latihan Kilat & Jalur Belajar Adaptif</h3>
+      </div>
+      <div class="learn-tracks" id="learnTracks">
+        <button type="button" class="track-btn active" data-track="finance">Keuangan</button>
+        <button type="button" class="track-btn" data-track="productivity">Produktivitas</button>
+        <button type="button" class="track-btn" data-track="ai">Dasar AI</button>
+      </div>
+    </div>
+
+    <div class="learn-progress-wrap">
+      <div class="learn-progress-meta">
+        <span id="learnStepText">Soal 1 dari 2</span>
+        <span id="learnScoreText">Skor: 0</span>
+      </div>
+      <div class="learn-bar"><div class="learn-bar-fill" id="learnBarFill"></div></div>
+    </div>
+
+    <div class="quiz-box" id="learnQuizBox"></div>
   </div>
 </section>
 
@@ -601,7 +646,7 @@ const DEFAULT_PRODUCTS = [
   { id:'keuangan', icon:'💰', name:'Finora Keuangan', desc:'Dashboard keuangan aman dengan proteksi sandi dan laporan otomatis.', apk:'', type:'soon' },
   { id:'catatan',  icon:'📒', name:'Catatan Pro',     desc:'Aplikasi catatan profesional dengan sinkronisasi real-time dan mode fokus.', apk:'', type:'soon' },
   { id:'shiftku',  icon:'📅', name:'ShiftKu',         desc:'Manajemen jadwal shift kerja — atur, pantau, dan kelola giliran.', apk:'', type:'soon' },
-  { id:'learn',    icon:'🎓', name:'FinoraLearn',     desc:'Platform pembelajaran adaptif dengan jalur belajar personal.', apk:'', type:'soon' },
+  { id:'learn',    icon:'🎓', name:'FinoraLearn',     desc:'Platform pembelajaran adaptif dengan jalur belajar personal.', apk:'#learn-demo', type:'demo' },
   { id:'ai',       icon:'🤖', name:'FinoraAI',        desc:'Asisten cerdas berbasis AI untuk menjawab pertanyaan dan otomatiskan tugas.', apk:'#demo', type:'demo' },
   { id:'tools',    icon:'🛠️', name:'FinoraTools',     desc:'Kumpulan alat digital produktivitas: konverter, generator, utilitas.', apk:'', type:'soon' },
   { id:'web',      icon:'🌐', name:'FinoraWeb',       desc:'Layanan pembuatan website cepat, modern, dan responsif.', apk:'#contact', type:'link' }
@@ -1014,6 +1059,149 @@ function addMsg(text, type){
   chatBox.appendChild(div);
   chatBox.scrollTop = chatBox.scrollHeight;
 }
+
+const LEARN_TRACKS = {
+  finance: [
+    {
+      q: 'Dalam aturan budgeting 50/30/20, berapa persen idealnya dialokasikan untuk tabungan atau investasi?',
+      opts: ['10%', '20%', '30%'],
+      ans: 1,
+      tip: 'Aturan 50/30/20 membagi penghasilan menjadi 50% kebutuhan, 30% keinginan, dan 20% tabungan/investasi.'
+    },
+    {
+      q: 'Langkah pertama yang paling tepat saat mulai mencatat arus kas bulanan adalah...',
+      opts: ['Memisahkan pemasukan dan pengeluaran rutin', 'Membeli aplikasi berbayar mahal', 'Mengabaikan pengeluaran kecil harian'],
+      ans: 0,
+      tip: 'Pengeluaran kecil berulang sering luput terpantau jika tidak dipisahkan sejak awal.'
+    }
+  ],
+  productivity: [
+    {
+      q: 'Manfaat utama mengatur jadwal shift kerja secara terstruktur adalah...',
+      opts: ['Mengurangi bentrok giliran dan kelelahan tim', 'Menghapus waktu istirahat', 'Memperpanjang jam kerja tanpa batas'],
+      ans: 0,
+      tip: 'Jadwal yang jelas membantu menjaga ritme kerja dan keseimbangan istirahat.'
+    },
+    {
+      q: 'Saat mengerjakan catatan penting dengan mode fokus, strategi terbaiknya adalah...',
+      opts: ['Membuka banyak tab sekaligus', 'Menyelesaikan satu tugas utama per sesi', 'Mengecek notifikasi tiap menit'],
+      ans: 1,
+      tip: 'Fokus pada satu prioritas per sesi mempercepat penyelesaian tanpa memecah konsentrasi.'
+    }
+  ],
+  ai: [
+    {
+      q: 'Bagaimana cara mendapatkan jawaban yang lebih relevan saat bertanya pada asisten AI?',
+      opts: ['Memberi konteks, tujuan, dan format yang jelas', 'Menulis satu kata tanpa konteks', 'Mengulang pertanyaan yang sama tanpa detail'],
+      ans: 0,
+      tip: 'Konteks yang spesifik membantu AI menyesuaikan jawaban sesuai kebutuhan Anda.'
+    },
+    {
+      q: 'Untuk tugas berulang seperti merangkum poin rapat, peran AI paling tepat sebagai...',
+      opts: ['Pengganti seluruh keputusan manusia', 'Asisten pendamping untuk mempercepat draf awal', 'Sumber data tanpa verifikasi'],
+      ans: 1,
+      tip: 'AI sangat efektif membuat draf atau rangkuman awal, lalu tetap ditinjau oleh pengguna.'
+    }
+  ]
+};
+
+let activeTrack = 'finance';
+let qIndex = 0;
+let score = 0;
+let answered = false;
+
+const learnQuizBox = document.getElementById('learnQuizBox');
+const learnStepText = document.getElementById('learnStepText');
+const learnScoreText = document.getElementById('learnScoreText');
+const learnBarFill = document.getElementById('learnBarFill');
+
+function renderLearnQuiz(){
+  if (!learnQuizBox) return;
+  const list = LEARN_TRACKS[activeTrack] || LEARN_TRACKS.finance;
+  const total = list.length;
+
+  if (qIndex >= total) {
+    if (learnStepText) learnStepText.textContent = 'Selesai';
+    if (learnScoreText) learnScoreText.textContent = `Skor akhir: ${score}/${total}`;
+    if (learnBarFill) learnBarFill.style.width = '100%';
+    learnQuizBox.innerHTML = `
+      <div class="quiz-q">🎉 Latihan Jalur Selesai!</div>
+      <p class="muted" style="font-size:.88rem">Anda menjawab benar <b>${score}</b> dari <b>${total}</b> pertanyaan pada jalur ini.</p>
+      <div class="quiz-footer">
+        <button type="button" class="btn btn-primary btn-sm" id="learnRestartBtn">Ulangi Latihan</button>
+      </div>
+    `;
+    document.getElementById('learnRestartBtn')?.addEventListener('click', () => {
+      qIndex = 0;
+      score = 0;
+      answered = false;
+      renderLearnQuiz();
+    });
+    return;
+  }
+
+  const item = list[qIndex];
+  answered = false;
+  if (learnStepText) learnStepText.textContent = `Soal ${qIndex + 1} dari ${total}`;
+  if (learnScoreText) learnScoreText.textContent = `Skor: ${score}`;
+  if (learnBarFill) learnBarFill.style.width = `${(qIndex / total) * 100}%`;
+
+  learnQuizBox.innerHTML = `
+    <div class="quiz-q">${item.q}</div>
+    <div class="quiz-options">
+      ${item.opts.map((opt, idx) => `<button type="button" class="quiz-opt" data-opt="${idx}">${opt}</button>`).join('')}
+    </div>
+    <div class="quiz-feedback" id="learnFeedback"></div>
+    <div class="quiz-footer">
+      <span class="muted" style="font-size:.76rem">Pilih salah satu jawaban</span>
+      <button type="button" class="btn btn-ghost btn-sm" id="learnNextBtn" disabled>Lanjut →</button>
+    </div>
+  `;
+
+  const fb = document.getElementById('learnFeedback');
+  const nextBtn = document.getElementById('learnNextBtn');
+  const optBtns = learnQuizBox.querySelectorAll('.quiz-opt');
+
+  optBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      if (answered) return;
+      answered = true;
+      const chosen = parseInt(btn.dataset.opt, 10);
+      optBtns.forEach(b => (b.disabled = true));
+
+      if (chosen === item.ans) {
+        score += 1;
+        btn.classList.add('correct');
+        if (learnScoreText) learnScoreText.textContent = `Skor: ${score}`;
+        if (fb) fb.innerHTML = `<span style="color:#4ade80">✓ Tepat!</span> ${item.tip}`;
+      } else {
+        btn.classList.add('wrong');
+        optBtns[item.ans]?.classList.add('correct');
+        if (fb) fb.innerHTML = `<span style="color:#ff8a8a">✗ Belum tepat.</span> ${item.tip}`;
+      }
+      if (nextBtn) nextBtn.disabled = false;
+    });
+  });
+
+  nextBtn?.addEventListener('click', () => {
+    qIndex += 1;
+    renderLearnQuiz();
+  });
+}
+
+document.querySelectorAll('#learnTracks .track-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#learnTracks .track-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    activeTrack = btn.dataset.track || 'finance';
+    qIndex = 0;
+    score = 0;
+    answered = false;
+    renderLearnQuiz();
+  });
+});
+
+renderLearnQuiz();
 
 loadProductsRealtime();
 if (location.hash === '#admin') {
