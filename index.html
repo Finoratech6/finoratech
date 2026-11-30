@@ -3,692 +3,524 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>FINORATECH — Ekosistem Teknologi Digital</title>
-<meta name="description" content="FINORATECH — ekosistem teknologi digital premium: keuangan, AI, pembelajaran, dan tools digital.">
+<title>FINORATECH — Ekosistem Teknologi Digital Masa Depan</title>
+<meta name="description" content="FINORATECH menyatukan keuangan, AI, pembelajaran, dan tools digital dalam satu ekosistem premium yang aman, cepat, dan futuristik.">
+<meta property="og:title" content="FINORATECH — Bangun Masa Depan Digital">
+<meta property="og:description" content="Ekosistem teknologi premium: Finora Keuangan, FinoraAI, FinoraLearn, dan lainnya.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://finoratech6.github.io/finoratech/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-/* ====== RESET & VARIABEL ====== */
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-:root{
-  --blue:#0a84ff; --blue-2:#3ea6ff; --blue-glow:rgba(10,132,255,.45);
-  --bg:#05070d; --bg-2:#0b1020; --card:#0f1526; --card-2:#131a2e;
-  --text:#eaf1ff; --muted:#9aa8c7; --line:rgba(120,150,220,.16);
-  --white:#ffffff; --radius:18px; --shadow:0 18px 50px rgba(0,0,0,.55);
-  --font:'Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;
-}
-body.light{
-  --bg:#f4f7ff; --bg-2:#eaf0ff; --card:#ffffff; --card-2:#f0f5ff;
-  --text:#0a1226; --muted:#4d5a7a; --line:rgba(10,40,100,.14); --shadow:0 18px 45px rgba(20,40,90,.12);
-}
-html{scroll-behavior:smooth}
-body{font-family:var(--font);background:var(--bg);color:var(--text);line-height:1.6;overflow-x:hidden;transition:background .4s,color .4s;}
-img{max-width:100%;display:block}
-a{color:inherit;text-decoration:none}
-button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
-ul{list-style:none}
+  :root{
+    --bg:#060913; --bg-2:#0b1020; --card:rgba(255,255,255,.04);
+    --line:rgba(255,255,255,.08); --text:#e8ecf8; --muted:#93a0bd;
+    --accent:#4f8cff; --accent-2:#22d3ee; --accent-3:#a855f7;
+    --radius:18px; --maxw:1180px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--text);
+    line-height:1.65;overflow-x:hidden;
+  }
+  body::before{
+    content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+    background:
+      radial-gradient(600px 400px at 10% -5%, rgba(79,140,255,.18), transparent 60%),
+      radial-gradient(600px 400px at 90% 0%, rgba(168,85,247,.15), transparent 60%),
+      radial-gradient(800px 500px at 50% 100%, rgba(34,211,238,.08), transparent 60%);
+  }
+  .container{max-width:var(--maxw);margin:0 auto;padding:0 22px}
+  section{padding:88px 0}
+  h1,h2,h3{line-height:1.2;letter-spacing:-.02em}
+  h2{font-size:clamp(1.6rem,3.2vw,2.4rem);margin-bottom:12px}
+  .section-head{max-width:720px;margin-bottom:44px}
+  .eyebrow{
+    display:inline-block;font-size:.75rem;font-weight:700;letter-spacing:.14em;
+    text-transform:uppercase;color:var(--accent-2);margin-bottom:14px;
+    padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:var(--card);
+  }
+  .muted{color:var(--muted)}
 
-/* ====== BACKGROUND GLOW ====== */
-.bg-glow{position:fixed;inset:0;z-index:-2;overflow:hidden;pointer-events:none}
-.bg-glow span{position:absolute;border-radius:50%;filter:blur(90px);opacity:.5}
-.bg-glow span:nth-child(1){width:520px;height:520px;background:var(--blue);top:-180px;left:-150px;opacity:.22}
-.bg-glow span:nth-child(2){width:420px;height:420px;background:#7a5cff;bottom:-160px;right:-120px;opacity:.14}
+  /* NAVBAR */
+  header{
+    position:sticky;top:0;z-index:100;
+    background:rgba(6,9,19,.72);backdrop-filter:blur(16px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{display:flex;align-items:center;justify-content:space-between;height:68px}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.04em;font-size:1.05rem}
+  .logo .dot{
+    width:26px;height:26px;border-radius:8px;
+    background:linear-gradient(135deg,var(--accent),var(--accent-3));
+    box-shadow:0 0 18px rgba(79,140,255,.6);
+  }
+  .nav-links{display:flex;gap:26px;list-style:none}
+  .nav-links a{color:var(--muted);text-decoration:none;font-size:.9rem;font-weight:500;transition:.2s}
+  .nav-links a:hover{color:var(--text)}
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:12px;
+    font-weight:600;font-size:.9rem;text-decoration:none;transition:.25s;border:1px solid transparent;
+  }
+  .btn-primary{
+    background:linear-gradient(135deg,var(--accent),var(--accent-3));color:#fff;
+    box-shadow:0 8px 28px rgba(79,140,255,.35);
+  }
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 34px rgba(79,140,255,.5)}
+  .btn-ghost{background:var(--card);border-color:var(--line);color:var(--text)}
+  .btn-ghost:hover{border-color:var(--accent);color:var(--accent-2)}
+  .menu-toggle{display:none;background:none;border:0;color:var(--text);font-size:1.5rem;cursor:pointer}
 
-/* ====== NAVBAR ====== */
-.navbar{position:fixed;top:0;left:0;right:0;z-index:1000;backdrop-filter:blur(14px);background:rgba(5,7,13,.72);border-bottom:1px solid var(--line);transition:background .4s;}
-body.light .navbar{background:rgba(244,247,255,.82)}
-.nav-inner{max-width:1200px;margin:auto;padding:14px 22px;display:flex;align-items:center;justify-content:space-between;gap:16px;}
-.logo{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.5px;font-size:1.15rem}
-.logo-mark{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,var(--blue),#7a5cff);display:grid;place-items:center;font-size:1.1rem;box-shadow:0 0 22px var(--blue-glow);}
-.logo b{color:var(--blue-2)}
-.nav-links{display:flex;align-items:center;gap:6px}
-.nav-links a{padding:8px 14px;border-radius:10px;font-size:.92rem;color:var(--muted);transition:.25s;font-weight:500;}
-.nav-links a:hover,.nav-links a.active{color:var(--white);background:rgba(10,132,255,.14)}
-body.light .nav-links a:hover,body.light .nav-links a.active{color:var(--blue);background:rgba(10,132,255,.1)}
-.nav-actions{display:flex;align-items:center;gap:8px}
-.icon-btn{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;border:1px solid var(--line);background:var(--card);font-size:1rem;transition:.25s;}
-.icon-btn:hover{border-color:var(--blue);box-shadow:0 0 18px var(--blue-glow);transform:translateY(-1px)}
-.burger{display:none}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 22px;border-radius:12px;font-weight:600;font-size:.92rem;transition:.28s;border:1px solid transparent;}
-.btn-primary{background:linear-gradient(135deg,var(--blue),#3ea6ff);color:#fff;box-shadow:0 8px 26px var(--blue-glow);}
-.btn-primary:hover{transform:translateY(-2px);box-shadow:0 14px 34px var(--blue-glow)}
-.btn-ghost{border-color:var(--line);background:var(--card);color:var(--text)}
-.btn-ghost:hover{border-color:var(--blue);transform:translateY(-2px)}
+  /* HERO */
+  .hero{padding:96px 0 72px;text-align:center}
+  .hero h1{font-size:clamp(2rem,5vw,3.4rem);font-weight:800;margin-bottom:18px}
+  .grad{background:linear-gradient(135deg,var(--accent-2),var(--accent),var(--accent-3));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero p{max-width:640px;margin:0 auto 32px;color:var(--muted);font-size:1.05rem}
+  .hero-actions{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-bottom:44px}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;max-width:680px;margin:0 auto}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px 16px}
+  .stat b{display:block;font-size:1.6rem;background:linear-gradient(135deg,var(--accent-2),var(--accent));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .stat span{font-size:.82rem;color:var(--muted)}
+  .live-pill{display:inline-flex;align-items:center;gap:8px;font-size:.8rem;color:var(--muted);margin-bottom:22px;padding:7px 14px;border:1px solid var(--line);border-radius:999px;background:var(--card)}
+  .pulse{width:8px;height:8px;border-radius:50%;background:#22c55e;animation:pulse 1.8s infinite}
+  @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(34,197,94,.6)}50%{box-shadow:0 0 0 8px rgba(34,197,94,0)}}
 
-/* Mobile nav */
-.mobile-menu{display:none;position:fixed;inset:64px 0 auto 0;z-index:999;background:var(--bg-2);border-bottom:1px solid var(--line);padding:14px 22px 24px;flex-direction:column;gap:6px;}
-.mobile-menu.open{display:flex}
-.mobile-menu a{padding:12px 14px;border-radius:10px;font-weight:500}
-.mobile-menu a:hover{background:rgba(10,132,255,.14)}
+  /* CARDS GRID */
+  .grid{display:grid;gap:18px}
+  .grid-3{grid-template-columns:repeat(3,1fr)}
+  .grid-2{grid-template-columns:repeat(2,1fr)}
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:26px;transition:.3s;position:relative;overflow:hidden;
+  }
+  .card:hover{transform:translateY(-4px);border-color:rgba(79,140,255,.4);box-shadow:0 16px 40px rgba(0,0,0,.35)}
+  .card .icon{font-size:1.6rem;margin-bottom:14px;display:inline-block}
+  .card h3{font-size:1.1rem;margin-bottom:8px}
+  .card p{color:var(--muted);font-size:.9rem}
+  .card .tag{
+    display:inline-block;margin-top:14px;font-size:.72rem;font-weight:700;
+    padding:4px 10px;border-radius:999px;background:rgba(79,140,255,.14);color:var(--accent-2);
+    border:1px solid rgba(79,140,255,.3);
+  }
+  .card .tag.soon{background:rgba(168,85,247,.12);color:#c4a1ff;border-color:rgba(168,85,247,.3)}
+  .card-link{
+    display:inline-flex;align-items:center;gap:6px;margin-top:16px;font-size:.85rem;
+    font-weight:600;color:var(--accent-2);text-decoration:none;
+  }
+  .card-link:hover{gap:10px}
 
-/* ====== HERO ====== */
-.hero{min-height:100vh;display:flex;align-items:center;padding:120px 22px 80px;position:relative;}
-.hero-inner{max-width:1200px;margin:auto;width:100%;display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center;}
-.badge{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:100px;font-size:.78rem;font-weight:600;border:1px solid rgba(10,132,255,.35);background:rgba(10,132,255,.1);color:var(--blue-2);margin-bottom:22px;letter-spacing:.4px;}
-.badge .dot{width:7px;height:7px;border-radius:50%;background:var(--blue-2);box-shadow:0 0 10px var(--blue-2);animation:pulse 1.8s infinite}
-@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
-.hero h1{font-size:clamp(2.1rem,4.6vw,3.6rem);line-height:1.12;font-weight:800;letter-spacing:-1px;margin-bottom:20px;}
-.hero h1 .grad{background:linear-gradient(110deg,var(--blue-2),#7a5cff 60%,var(--blue));-webkit-background-clip:text;background-clip:text;color:transparent;}
-.hero p.lead{color:var(--muted);font-size:1.05rem;max-width:520px;margin-bottom:30px}
-.hero-cta{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:36px}
-.hero-stats{display:flex;gap:32px;flex-wrap:wrap}
-.hero-stats div b{display:block;font-size:1.5rem;color:var(--text)}
-.hero-stats div span{font-size:.82rem;color:var(--muted)}
+  /* CHECKLIST */
+  .checklist{list-style:none;display:grid;gap:12px;margin-top:18px}
+  .checklist li{display:flex;gap:10px;align-items:flex-start;color:var(--muted);font-size:.92rem}
+  .checklist li::before{content:"✔";color:#22c55e;font-weight:800}
 
-/* ====== DOLPHIN ====== */
-.dolphin-stage{position:relative;display:grid;place-items:center;min-height:420px}
-.dolphin-ring{position:absolute;width:340px;height:340px;border-radius:50%;border:1px solid rgba(10,132,255,.25);box-shadow:0 0 80px rgba(10,132,255,.18) inset,0 0 80px rgba(10,132,255,.12);animation:spinSlow 26s linear infinite;}
-.dolphin-ring::after{content:'';position:absolute;top:-4px;left:50%;width:8px;height:8px;border-radius:50%;background:var(--blue-2);box-shadow:0 0 14px var(--blue-2);transform:translateX(-50%);}
-.dolphin-ring.r2{width:260px;height:260px;animation-duration:18s;animation-direction:reverse;border-style:dashed;opacity:.6}
-@keyframes spinSlow{to{transform:rotate(360deg)}}
-.dolphin{width:300px;height:300px;position:relative;z-index:2;animation:floatDolphin 5s ease-in-out infinite;filter:drop-shadow(0 0 26px rgba(10,132,255,.55));}
-@keyframes floatDolphin{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-22px) rotate(3deg)}}
-.dolphin svg{width:100%;height:100%}
-.dolphin .fin{animation:finWave 2.6s ease-in-out infinite;transform-origin:center}
-@keyframes finWave{0%,100%{transform:rotate(0)}50%{transform:rotate(-8deg)}}
-.chip{position:absolute;z-index:3;padding:8px 14px;border-radius:12px;background:var(--card);border:1px solid var(--line);font-size:.78rem;font-weight:600;color:var(--muted);box-shadow:var(--shadow);backdrop-filter:blur(8px);animation:floatChip 6s ease-in-out infinite;}
-.chip b{color:var(--blue-2)}
-.chip.c1{top:8%;left:0;animation-delay:.2s}
-.chip.c2{bottom:16%;right:-4px;animation-delay:1.4s}
-.chip.c3{bottom:2%;left:14%;animation-delay:2.6s}
-@keyframes floatChip{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+  /* AI STEPS */
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  .step{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+  .step .num{font-size:.78rem;font-weight:800;color:var(--accent);letter-spacing:.1em}
+  .step h4{font-size:.98rem;margin:8px 0 6px}
+  .step p{font-size:.82rem;color:var(--muted)}
 
-/* ====== SECTION ====== */
-section{padding:90px 22px;position:relative}
-.container{max-width:1200px;margin:auto}
-.sec-head{max-width:680px;margin-bottom:48px}
-.sec-head.center{margin-left:auto;margin-right:auto;text-align:center}
-.sec-tag{font-size:.78rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--blue-2);margin-bottom:12px;display:block;}
-.sec-head h2{font-size:clamp(1.7rem,3.4vw,2.5rem);font-weight:800;letter-spacing:-.6px;line-height:1.2}
-.sec-head p{color:var(--muted);margin-top:14px;font-size:1rem}
+  /* TESTIMONIALS */
+  .testi{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+  .testi p{font-size:.92rem;color:var(--text);margin-bottom:16px;font-style:italic}
+  .testi .who{display:flex;align-items:center;gap:10px}
+  .avatar{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent-3));display:grid;place-items:center;font-weight:700;font-size:.8rem;color:#fff}
+  .who b{font-size:.85rem;display:block}
+  .who span{font-size:.75rem;color:var(--muted)}
 
-/* ====== ABOUT ====== */
-.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
-.about-card{background:linear-gradient(160deg,var(--card),var(--card-2));border:1px solid var(--line);border-radius:var(--radius);padding:34px;box-shadow:var(--shadow);position:relative;overflow:hidden;}
-.about-card::before{content:'';position:absolute;top:-60px;right:-60px;width:180px;height:180px;background:radial-gradient(circle,var(--blue-glow),transparent 70%);}
-.about-list{display:grid;gap:16px;margin-top:8px}
-.about-item{display:flex;gap:14px;align-items:flex-start}
-.about-item .ic{min-width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:rgba(10,132,255,.12);border:1px solid rgba(10,132,255,.3);font-size:1.15rem;}
-.about-item h4{font-size:.98rem;margin-bottom:2px}
-.about-item p{font-size:.86rem;color:var(--muted)}
+  /* PRICING */
+  .price-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:28px;position:relative}
+  .price-card.featured{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent),0 20px 50px rgba(79,140,255,.2)}
+  .price-card .plan{font-size:.85rem;color:var(--muted);font-weight:600}
+  .price-card .price{font-size:2rem;font-weight:800;margin:8px 0 4px}
+  .price-card .price small{font-size:.9rem;color:var(--muted);font-weight:500}
+  .price-card ul{list-style:none;margin:18px 0;display:grid;gap:8px}
+  .price-card li{font-size:.85rem;color:var(--muted)}
+  .price-card li::before{content:"•";color:var(--accent-2);margin-right:8px}
 
-/* ====== PRODUCTS ====== */
-.products-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
-.product-card{background:linear-gradient(165deg,var(--card),var(--card-2));border:1px solid var(--line);border-radius:var(--radius);padding:28px 26px;position:relative;overflow:hidden;transition:transform .35s ease,box-shadow .35s ease,border-color .35s ease;display:flex;flex-direction:column;}
-.product-card:hover{transform:translateY(-8px);border-color:rgba(10,132,255,.55);box-shadow:0 22px 50px rgba(10,132,255,.22);}
-.product-icon{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;font-size:1.4rem;margin-bottom:18px;background:linear-gradient(135deg,rgba(10,132,255,.22),rgba(122,92,255,.16));border:1px solid rgba(10,132,255,.35);transition:transform .35s;}
-.product-card:hover .product-icon{transform:scale(1.08) rotate(-4deg)}
-.product-card h3{font-size:1.12rem;margin-bottom:8px}
-.product-card p{font-size:.88rem;color:var(--muted);margin-bottom:20px;flex:1}
-.product-card .btn{width:100%;padding:10px 16px;font-size:.85rem}
-.tag-mini{position:absolute;top:16px;right:16px;font-size:.66rem;font-weight:700;padding:4px 10px;border-radius:100px;letter-spacing:.6px;text-transform:uppercase;background:rgba(10,132,255,.14);color:var(--blue-2);border:1px solid rgba(10,132,255,.3);}
+  /* FAQ */
+  .faq-item{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:10px;overflow:hidden}
+  .faq-q{
+    width:100%;text-align:left;background:none;border:0;color:var(--text);
+    padding:18px 20px;font-size:.95rem;font-weight:600;cursor:pointer;
+    display:flex;justify-content:space-between;align-items:center;font-family:inherit;
+  }
+  .faq-q .plus{transition:.3s;color:var(--accent-2);font-size:1.2rem}
+  .faq-a{max-height:0;overflow:hidden;transition:max-height .35s ease;padding:0 20px}
+  .faq-a p{color:var(--muted);font-size:.88rem;padding-bottom:18px}
+  .faq-item.open .faq-a{max-height:200px}
+  .faq-item.open .plus{transform:rotate(45deg)}
 
-/* ====== AI & TOOLS SECTION ====== */
-.ai-wrap{background:linear-gradient(140deg,rgba(10,132,255,.12),rgba(122,92,255,.08));border:1px solid var(--line);border-radius:28px;padding:52px 40px;display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;position:relative;overflow:hidden;}
-.ai-steps{display:grid;gap:16px;position:relative;z-index:2}
-.ai-step{display:flex;gap:16px;padding:16px 18px;border-radius:14px;background:rgba(255,255,255,.03);border:1px solid var(--line);transition:.3s;}
-body.light .ai-step{background:rgba(255,255,255,.7)}
-.ai-step:hover{border-color:var(--blue);transform:translateX(6px)}
-.ai-step .num{min-width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-weight:800;font-size:.85rem;color:#fff;background:linear-gradient(135deg,var(--blue),#7a5cff);}
-.ai-step h4{font-size:.95rem;margin-bottom:2px}
-.ai-step p{font-size:.84rem;color:var(--muted)}
+  /* CONTACT */
+  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
+  .form{display:grid;gap:14px}
+  .form input,.form textarea{
+    width:100%;padding:13px 16px;border-radius:12px;border:1px solid var(--line);
+    background:var(--bg-2);color:var(--text);font-family:inherit;font-size:.9rem;
+  }
+  .form input:focus,.form textarea:focus{outline:none;border-color:var(--accent)}
+  .contact-info{display:grid;gap:14px}
+  .info-item{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+  .info-item b{display:block;font-size:.8rem;color:var(--muted);margin-bottom:4px}
+  .info-item span{font-size:.92rem}
 
-.tools-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
-.tool{padding:26px 22px;border-radius:16px;background:var(--card);border:1px solid var(--line);transition:.3s;text-align:center;cursor:pointer;}
-.tool:hover{border-color:var(--blue);transform:translateY(-6px);box-shadow:0 16px 38px rgba(10,132,255,.18)}
-.tool .em{font-size:1.7rem;margin-bottom:12px;display:block}
-.tool h4{font-size:.95rem;margin-bottom:4px}
-.tool p{font-size:.8rem;color:var(--muted)}
+  /* FOOTER */
+  footer{border-top:1px solid var(--line);padding:40px 0 28px;margin-top:40px}
+  .footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:28px;margin-bottom:28px}
+  footer h5{font-size:.8rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-bottom:12px}
+  footer a{display:block;color:var(--muted);text-decoration:none;font-size:.85rem;margin-bottom:8px;transition:.2s}
+  footer a:hover{color:var(--accent-2)}
+  .footer-bottom{border-top:1px solid var(--line);padding-top:20px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:.78rem;color:var(--muted)}
+  .badges{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+  .badge{font-size:.7rem;font-weight:600;padding:5px 10px;border-radius:999px;border:1px solid var(--line);color:var(--muted);background:var(--card)}
 
-/* ====== CONTACT ====== */
-.contact-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:40px;align-items:start}
-.contact-info{display:grid;gap:16px}
-.contact-line{display:flex;gap:14px;align-items:center;padding:16px;border-radius:14px;background:var(--card);border:1px solid var(--line);transition:.25s;}
-.contact-line:hover{border-color:var(--blue);transform:translateX(4px)}
-.contact-line .ic{width:42px;height:42px;border-radius:11px;display:grid;place-items:center;background:rgba(10,132,255,.12);border:1px solid rgba(10,132,255,.3);font-size:1.1rem}
-.contact-line b{display:block;font-size:.9rem}
-.contact-line span{font-size:.82rem;color:var(--muted)}
-.form{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:30px;box-shadow:var(--shadow);}
-.field{margin-bottom:16px}
-.field label{display:block;font-size:.82rem;font-weight:600;margin-bottom:7px;color:var(--muted)}
-.field input,.field textarea{width:100%;padding:12px 15px;border-radius:11px;font-family:inherit;font-size:.92rem;background:var(--bg-2);color:var(--text);border:1px solid var(--line);outline:none;transition:.25s;}
-.field input:focus,.field textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(10,132,255,.16)}
-.field textarea{resize:vertical;min-height:110px}
-.form .btn{width:100%}
-.form-msg{margin-top:14px;font-size:.86rem;font-weight:600;text-align:center;min-height:20px}
-.form-msg.ok{color:#39d98a}
-.form-msg.err{color:#ff6b81}
+  /* REVEAL */
+  .reveal{opacity:0;transform:translateY(24px);transition:.6s ease}
+  .reveal.visible{opacity:1;transform:none}
 
-/* ====== MODAL (POP-UP APLIKASI) ====== */
-.modal-overlay{position:fixed;inset:0;z-index:2000;background:rgba(0,0,0,.8);backdrop-filter:blur(5px);display:none;align-items:center;justify-content:center;padding:20px;}
-.modal-overlay.open{display:flex;animation:fadeIn .3s ease}
-@keyframes fadeIn{from{opacity:0}to{opacity:1}}
-.modal-content{background:var(--bg-2);border:1px solid var(--line);border-radius:20px;width:100%;max-width:500px;padding:30px;position:relative;box-shadow:var(--shadow);animation:slideUp .4s cubic-bezier(.2,.8,.2,1);}
-@keyframes slideUp{from{transform:translateY(40px);opacity:0}to{transform:translateY(0);opacity:1}}
-.modal-close{position:absolute;top:15px;right:15px;width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.1);display:grid;place-items:center;font-size:1.2rem;color:var(--text);}
-.modal-close:hover{background:#ff4757;color:#fff}
-.modal-content h3{font-size:1.3rem;margin-bottom:8px;color:var(--blue-2)}
-.modal-content p{font-size:.9rem;color:var(--muted);margin-bottom:20px}
-
-/* Simulasi AI Chat */
-.chat-box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:15px;height:200px;overflow-y:auto;margin-bottom:15px;display:flex;flex-direction:column;gap:10px;}
-.chat-bubble{padding:10px 14px;border-radius:12px;font-size:.85rem;max-width:80%;}
-.chat-bubble.ai{background:rgba(10,132,255,.15);color:var(--text);align-self:flex-start;border-bottom-left-radius:4px;}
-.chat-bubble.user{background:var(--blue);color:#fff;align-self:flex-end;border-bottom-right-radius:4px;}
-
-/* ====== FOOTER ====== */
-footer{border-top:1px solid var(--line);background:var(--bg-2);padding:60px 22px 26px;margin-top:40px;}
-.foot-grid{max-width:1200px;margin:auto;display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:34px}
-.foot-brand p{color:var(--muted);font-size:.88rem;margin-top:14px;max-width:300px}
-.foot-social{display:flex;gap:10px;margin-top:18px}
-.foot-social a{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;border:1px solid var(--line);background:var(--card);font-size:.9rem;transition:.25s;}
-.foot-social a:hover{border-color:var(--blue);transform:translateY(-3px);color:var(--blue-2)}
-.foot-col h5{font-size:.82rem;text-transform:uppercase;letter-spacing:1.4px;margin-bottom:16px;color:var(--blue-2)}
-.foot-col a{display:block;font-size:.88rem;color:var(--muted);padding:5px 0;transition:.2s}
-.foot-col a:hover{color:var(--text);transform:translateX(3px)}
-.foot-bottom{max-width:1200px;margin:44px auto 0;padding-top:22px;border-top:1px solid var(--line);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:.82rem;color:var(--muted);}
-
-/* ====== REVEAL ANIMATION ====== */
-.reveal{opacity:0;transform:translateY(34px);transition:opacity .8s cubic-bezier(.2,.7,.3,1),transform .8s cubic-bezier(.2,.7,.3,1)}
-.reveal.in{opacity:1;transform:none}
-.reveal.d1{transition-delay:.08s}.reveal.d2{transition-delay:.16s}.reveal.d3{transition-delay:.24s}
-
-/* ====== RESPONSIVE ====== */
-@media(max-width:1024px){
-  .products-grid{grid-template-columns:repeat(2,1fr)}
-  .tools-grid{grid-template-columns:repeat(2,1fr)}
-  .foot-grid{grid-template-columns:1fr 1fr}
-  .ai-wrap{grid-template-columns:1fr}
-}
-@media(max-width:860px){
-  .nav-links{display:none}.burger{display:grid}
-  .hero-inner{grid-template-columns:1fr;text-align:center}
-  .hero p.lead{margin-left:auto;margin-right:auto}
-  .hero-cta,.hero-stats{justify-content:center}
-  .about-grid,.contact-grid{grid-template-columns:1fr}
-  .dolphin-stage{min-height:360px}
-}
-@media(max-width:600px){
-  section{padding:70px 18px}
-  .hero{padding:110px 18px 60px}
-  .products-grid,.tools-grid{grid-template-columns:1fr}
-  .foot-grid{grid-template-columns:1fr}
-  .ai-wrap{padding:34px 22px}
-  .dolphin{width:230px;height:230px}
-  .dolphin-ring{width:270px;height:270px}
-  .dolphin-ring.r2{width:210px;height:210px}
-}
+  /* RESPONSIVE */
+  @media(max-width:900px){
+    .grid-3,.grid-2,.steps,.stats,.contact-grid{grid-template-columns:1fr}
+    .footer-grid{grid-template-columns:1fr 1fr}
+    .nav-links{
+      display:none;position:absolute;top:68px;left:0;right:0;
+      flex-direction:column;gap:0;background:var(--bg-2);
+      border-bottom:1px solid var(--line);padding:10px 0;
+    }
+    .nav-links.open{display:flex}
+    .nav-links a{display:block;padding:12px 22px}
+    .menu-toggle{display:block}
+    .nav .btn-primary{display:none}
+  }
+  @media(max-width:520px){
+    .footer-grid{grid-template-columns:1fr}
+    section{padding:64px 0}
+  }
 </style>
 </head>
 <body>
 
-<div class="bg-glow"><span></span><span></span></div>
-
-<!-- ====== NAVBAR ====== -->
-<header class="navbar">
-  <div class="nav-inner">
-    <a href="#home" class="logo"><span class="logo-mark">🐬</span><span>FINORA<b>TECH</b></span></a>
-    <nav class="nav-links" id="navLinks">
-      <a href="#home" class="active">Home</a>
-      <a href="#about">About Us</a>
-      <a href="#products">Products</a>
-      <a href="#ai">AI Technology</a>
-      <a href="#tools">Digital Tools</a>
-      <a href="#contact">Contact</a>
-    </nav>
-    <div class="nav-actions">
-      <button class="icon-btn" id="themeBtn" aria-label="Ubah tema">🌙</button>
-      <button class="icon-btn burger" id="burger" aria-label="Menu">☰</button>
-    </div>
+<!-- NAVBAR -->
+<header>
+  <div class="container nav">
+    <a href="#" class="logo" style="text-decoration:none;color:inherit">
+      <span class="dot"></span> FINORATECH
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#about">Tentang</a></li>
+      <li><a href="#products">Produk</a></li>
+      <li><a href="#ai">AI</a></li>
+      <li><a href="#tools">Tools</a></li>
+      <li><a href="#pricing">Harga</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#contact">Kontak</a></li>
+    </ul>
+    <a href="#contact" class="btn btn-primary">Mulai Sekarang</a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Menu">☰</button>
   </div>
 </header>
 
-<!-- Mobile menu -->
-<div class="mobile-menu" id="mobileMenu">
-  <a href="#home">Home</a><a href="#about">About Us</a><a href="#products">Products</a>
-  <a href="#ai">AI Technology</a><a href="#tools">Digital Tools</a><a href="#contact">Contact</a>
-</div>
+<!-- HERO -->
+<section class="hero container">
+  <div class="live-pill"><span class="pulse"></span> 🤖 FinoraAI aktif · ⚡ Sistem real-time</div>
+  <h1>Bangun Masa Depan Digital<br><span class="grad">Bersama FINORATECH</span></h1>
+  <p>Platform ekosistem teknologi premium yang menyatukan keuangan, kecerdasan artifisial, pembelajaran, dan tools digital dalam satu pengalaman yang mulus, aman, dan futuristik.</p>
+  <div class="hero-actions">
+    <a href="#products" class="btn btn-primary">Jelajahi Produk →</a>
+    <a href="#contact" class="btn btn-ghost">Konsultasi Gratis</a>
+  </div>
+  <div class="stats">
+    <div class="stat"><b>6+</b><span>Produk Unggulan</span></div>
+    <div class="stat"><b>24/7</b><span>Dukungan AI</span></div>
+    <div class="stat"><b>100%</b><span>Fokus Digital</span></div>
+  </div>
+</section>
 
-<!-- ====== HERO ====== -->
-<section class="hero" id="home">
-  <div class="hero-inner">
-    <div class="hero-text">
-      <!-- Kelas reveal dihapus dari elemen utama hero agar langsung tampil -->
-      <span class="badge"><span class="dot"></span> EKOSISTEM TEKNOLOGI DIGITAL</span>
-      <h1>Bangun Masa Depan Digital<br>Bersama <span class="grad">FINORATECH</span></h1>
-      <p class="lead">Platform ekosistem teknologi premium yang menyatukan keuangan, kecerdasan artifisial, pembelajaran, dan tools digital dalam satu pengalaman yang mulus, aman, dan futuristik.</p>
-      <div class="hero-cta">
-        <a href="#products" class="btn btn-primary">Jelajahi Produk →</a>
-        <a href="#about" class="btn btn-ghost">Tentang Kami</a>
-      </div>
-      <div class="hero-stats">
-        <div><b>6+</b><span>Produk Unggulan</span></div>
-        <div><b>24/7</b><span>Dukungan AI</span></div>
-        <div><b>100%</b><span>Fokus Digital</span></div>
-      </div>
+<!-- ABOUT -->
+<section id="about" class="container">
+  <div class="section-head reveal">
+    <span class="eyebrow">Tentang Kami</span>
+    <h2>Ekosistem Teknologi yang Dirancang untuk Masa Depan</h2>
+    <p class="muted">FINORATECH adalah rumah bagi inovasi digital. Kami membangun produk yang saling terhubung untuk membantu individu dan bisnis tumbuh di era digital.</p>
+  </div>
+  <div class="grid grid-3">
+    <div class="card reveal"><span class="icon">🎯</span><h3>Visi yang Jelas</h3><p>Menyederhanakan kompleksitas teknologi menjadi pengalaman yang intuitif dan menyenangkan.</p></div>
+    <div class="card reveal"><span class="icon">🚀</span><h3>Inovasi Berkelanjutan</h3><p>Setiap produk dikembangkan dengan standar premium, keamanan tinggi, dan performa ringan.</p></div>
+    <div class="card reveal"><span class="icon">🤝</span><h3>Berorientasi Pengguna</h3><p>Desain manusiawi, aksesibel, dan responsif di semua perangkat — dari Android hingga desktop.</p></div>
+  </div>
+  <div class="card reveal" style="margin-top:18px">
+    <h3>Mengapa FINORATECH?</h3>
+    <ul class="checklist">
+      <li>Produk terintegrasi dalam satu ekosistem yang mulus.</li>
+      <li>Antarmuka modern, futuristik, dan responsif di semua perangkat.</li>
+      <li>Didukung AI dan otomasi cerdas untuk produktivitas maksimal.</li>
+      <li>Keamanan data berlapis dengan enkripsi standar tinggi.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section id="products" class="container">
+  <div class="section-head reveal">
+    <span class="eyebrow">Produk</span>
+    <h2>Produk Unggulan FINORATECH</h2>
+    <p class="muted">Enam produk yang dirancang untuk mempercepat produktivitas, pembelajaran, dan pertumbuhan finansial Anda.</p>
+  </div>
+  <div class="grid grid-3">
+    <div class="card reveal">
+      <span class="icon">💰</span><h3>Finora Keuangan</h3>
+      <p>Dashboard keuangan aman dengan proteksi sandi dan laporan otomatis.</p>
+      <a href="#" class="card-link">Buka Aplikasi →</a>
     </div>
-    <div class="dolphin-stage">
-      <div class="dolphin-ring"></div><div class="dolphin-ring r2"></div>
-      <div class="dolphin">
-        <svg viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <linearGradient id="dGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#5fc0ff"/><stop offset="45%" stop-color="#0a84ff"/><stop offset="100%" stop-color="#1b3bff"/></linearGradient>
-            <linearGradient id="dGrad2" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#d6ecff"/><stop offset="100%" stop-color="#7db8ff"/></linearGradient>
-          </defs>
-          <ellipse cx="150" cy="150" rx="110" ry="100" fill="url(#dGrad)" opacity="0.07"/>
-          <path d="M62 168 C60 128 96 92 146 86 C196 80 236 104 246 142 C252 166 240 190 216 202 C196 212 176 208 158 214 C140 220 118 236 96 236 C76 236 64 216 62 190 Z" fill="url(#dGrad)" stroke="#9fd4ff" stroke-width="2"/>
-          <path d="M96 186 C112 166 140 158 166 160 C192 162 208 176 206 192 C190 202 168 204 148 202 C128 200 110 196 96 186 Z" fill="url(#dGrad2)" opacity="0.85"/>
-          <path class="fin" d="M150 88 C158 62 176 52 192 58 C184 78 168 90 150 92 Z" fill="#3ea6ff"/>
-          <path d="M62 176 C38 168 20 148 16 126 C40 130 56 146 64 164 Z" fill="#3ea6ff"/>
-          <path d="M62 190 C42 204 34 224 40 244 C58 232 66 214 68 198 Z" fill="#1b6bff"/>
-          <path class="fin" d="M150 186 C136 204 128 222 134 236 C150 226 160 210 162 196 Z" fill="#7db8ff"/>
-          <circle cx="206" cy="132" r="11" fill="#eaf6ff"/><circle cx="208" cy="133" r="5.5" fill="#062a5e"/><circle cx="210" cy="131" r="1.8" fill="#ffffff"/>
-        </svg>
-      </div>
-      <div class="chip c1">🤖 <b>FinoraAI</b> aktif</div>
-      <div class="chip c2">⚡ Sistem <b>real-time</b></div>
+    <div class="card reveal">
+      <span class="icon">📒</span><h3>Catatan Pro</h3>
+      <p>Aplikasi catatan profesional dengan sinkronisasi real-time dan mode fokus.</p>
+      <a href="#" class="card-link">Buka Aplikasi →</a>
+    </div>
+    <div class="card reveal">
+      <span class="icon">🎓</span><h3>FinoraLearn</h3>
+      <p>Platform pembelajaran adaptif dengan jalur belajar personal dan konten interaktif.</p>
+      <span class="tag soon">Segera Hadir</span>
+    </div>
+    <div class="card reveal">
+      <span class="icon">🤖</span><h3>FinoraAI</h3>
+      <p>Asisten cerdas berbasis AI untuk menjawab pertanyaan dan mengotomatiskan pekerjaan.</p>
+      <a href="#contact" class="card-link">Coba Demo →</a>
+    </div>
+    <div class="card reveal">
+      <span class="icon">🛠️</span><h3>FinoraTools</h3>
+      <p>Kumpulan alat digital produktivitas: konverter, generator, dan utilitas harian.</p>
+      <span class="tag soon">Segera Hadir</span>
+    </div>
+    <div class="card reveal">
+      <span class="icon">🌐</span><h3>FinoraWeb</h3>
+      <p>Layanan pembuatan website cepat, modern, dan responsif untuk bisnis Anda.</p>
+      <a href="#contact" class="card-link">Pelajari Lebih Lanjut →</a>
     </div>
   </div>
 </section>
 
-<!-- ====== ABOUT ====== -->
-<section id="about">
-  <div class="container">
-    <div class="sec-head reveal">
-      <span class="sec-tag">About Us</span>
-      <h2>Ekosistem Teknologi yang Dirancang untuk Masa Depan</h2>
-      <p>FINORATECH adalah rumah bagi inovasi digital. Kami membangun produk yang saling terhubung untuk membantu individu dan bisnis tumbuh di era digital.</p>
+<!-- AI -->
+<section id="ai" class="container">
+  <div class="section-head reveal">
+    <span class="eyebrow">AI Technology</span>
+    <h2>Kecerdasan Artifisial yang Bekerja untuk Anda</h2>
+    <p class="muted">Teknologi AI FINORATECH dirancang untuk memahami kebutuhan Anda, memberikan rekomendasi cerdas, dan mengotomatiskan tugas-tugas repetitif.</p>
+  </div>
+  <div class="steps">
+    <div class="step reveal"><span class="num">01</span><h4>Analisis Data Cerdas</h4><p>AI menganalisis pola data untuk insight relevan dan akurat.</p></div>
+    <div class="step reveal"><span class="num">02</span><h4>Otomasi Tugas</h4><p>Hemat waktu dengan alur kerja otomatis yang dapat disesuaikan.</p></div>
+    <div class="step reveal"><span class="num">03</span><h4>Personalisasi</h4><p>Setiap pengguna mendapat pengalaman yang disesuaikan dinamis.</p></div>
+    <div class="step reveal"><span class="num">04</span><h4>Keamanan Berlapis</h4><p>Data diproses dengan enkripsi dan standar privasi tinggi.</p></div>
+  </div>
+  <div style="text-align:center;margin-top:32px" class="reveal">
+    <a href="#contact" class="btn btn-primary">Coba Demo FinoraAI</a>
+  </div>
+</section>
+
+<!-- TOOLS -->
+<section id="tools" class="container">
+  <div class="section-head reveal">
+    <span class="eyebrow">Digital Tools</span>
+    <h2>Alat Digital Serbaguna</h2>
+    <p class="muted">Percepat pekerjaan harian Anda dengan tools ringan, cepat, dan siap pakai — terintegrasi dengan ekosistem FINORATECH.</p>
+  </div>
+  <div class="grid grid-2">
+    <div class="card reveal"><span class="icon">📊</span><h3>Dashboard</h3><p>Pantau metrik penting dari seluruh produk Finora dalam satu tampilan.</p></div>
+    <div class="card reveal"><span class="icon">🔐</span><h3>Secure Vault</h3><p>Simpan data sensitif dengan enkripsi end-to-end dan akses biometrik.</p></div>
+    <div class="card reveal"><span class="icon">⚙️</span><h3>Auto Workflow</h3><p>Otomasi proses berulang dengan alur kerja yang dapat dikustomisasi.</p></div>
+    <div class="card reveal"><span class="icon">📱</span><h3>Mobile Ready</h3><p>Responsif dan optimal di semua perangkat, dari ponsel hingga desktop.</p></div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="container">
+  <div class="section-head reveal">
+    <span class="eyebrow">Testimoni</span>
+    <h2>Apa Kata Pengguna Kami</h2>
+    <p class="muted">Cerita nyata dari mereka yang telah merasakan manfaat ekosistem FINORATECH.</p>
+  </div>
+  <div class="grid grid-3">
+    <div class="testi reveal">
+      <p>"Finora Keuangan sangat membantu saya mengatur cash flow bisnis kecil. Laporannya otomatis dan mudah dipahami."</p>
+      <div class="who"><div class="avatar">RA</div><div><b>Rina A.</b><span>Pemilik UMKM</span></div></div>
     </div>
-    <div class="about-grid">
-      <div class="reveal">
-        <div class="about-list">
-          <div class="about-item"><div class="ic">🎯</div><div><h4>Visi yang Jelas</h4><p>Menyederhanakan kompleksitas teknologi menjadi pengalaman yang intuitif dan menyenangkan.</p></div></div>
-          <div class="about-item"><div class="ic">🚀</div><div><h4>Inovasi Berkelanjutan</h4><p>Setiap produk kami dikembangkan dengan standar premium, keamanan tinggi, dan performa ringan.</p></div></div>
-          <div class="about-item"><div class="ic">🤝</div><div><h4>Berorientasi Pengguna</h4><p>Desain manusiawi, aksesibel, dan responsif di semua perangkat — dari Android hingga desktop.</p></div></div>
-        </div>
-      </div>
-      <div class="about-card reveal d2">
-        <h3 style="font-size:1.25rem;margin-bottom:10px">Mengapa FINORATECH?</h3>
-        <p style="color:var(--muted);font-size:.92rem;margin-bottom:20px">Kami menggabungkan desain premium dengan teknologi mutakhir untuk menciptakan ekosistem yang bukan hanya fungsional, tetapi juga inspiratif.</p>
-        <ul style="display:grid;gap:12px">
-          <li style="display:flex;gap:10px;font-size:.9rem"><span style="color:var(--blue-2)">✔</span> Produk terintegrasi dalam satu ekosistem</li>
-          <li style="display:flex;gap:10px;font-size:.9rem"><span style="color:var(--blue-2)">✔</span> Antarmuka modern, futuristik, dan responsif</li>
-          <li style="display:flex;gap:10px;font-size:.9rem"><span style="color:var(--blue-2)">✔</span> Didukung AI dan otomasi cerdas</li>
-        </ul>
+    <div class="testi reveal">
+      <p>"FinoraAI menghemat 2 jam kerja saya setiap hari. Otomasinya rapi dan rekomendasinya akurat."</p>
+      <div class="who"><div class="avatar">BS</div><div><b>Budi S.</b><span>Freelancer</span></div></div>
+    </div>
+    <div class="testi reveal">
+      <p>"Catatan Pro dengan sinkronisasi real-time membuat tim saya selalu update. Wajib coba!"</p>
+      <div class="who"><div class="avatar">DP</div><div><b>Dewi P.</b><span>Project Manager</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing" class="container">
+  <div class="section-head reveal">
+    <span class="eyebrow">Harga</span>
+    <h2>Pilih Paket Sesuai Kebutuhan</h2>
+    <p class="muted">Mulai gratis, upgrade kapan saja saat kebutuhan Anda berkembang.</p>
+  </div>
+  <div class="grid grid-3">
+    <div class="price-card reveal">
+      <span class="plan">Gratis</span>
+      <div class="price">Rp0 <small>/bulan</small></div>
+      <ul>
+        <li>Akses 2 produk dasar</li>
+        <li>Penyimpanan 1 GB</li>
+        <li>Dukungan komunitas</li>
+      </ul>
+      <a href="#contact" class="btn btn-ghost" style="width:100%;justify-content:center">Mulai Gratis</a>
+    </div>
+    <div class="price-card featured reveal">
+      <span class="plan">Pro</span>
+      <div class="price">Rp49rb <small>/bulan</small></div>
+      <ul>
+        <li>Akses semua produk</li>
+        <li>Penyimpanan 50 GB</li>
+        <li>FinoraAI tanpa batas</li>
+        <li>Dukungan prioritas</li>
+      </ul>
+      <a href="#contact" class="btn btn-primary" style="width:100%;justify-content:center">Pilih Pro</a>
+    </div>
+    <div class="price-card reveal">
+      <span class="plan">Bisnis</span>
+      <div class="price">Custom</div>
+      <ul>
+        <li>Semua fitur Pro</li>
+        <li>Penyimpanan tak terbatas</li>
+        <li>Integrasi API & SSO</li>
+        <li>Account manager khusus</li>
+      </ul>
+      <a href="#contact" class="btn btn-ghost" style="width:100%;justify-content:center">Hubungi Sales</a>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" class="container">
+  <div class="section-head reveal">
+    <span class="eyebrow">FAQ</span>
+    <h2>Pertanyaan yang Sering Diajukan</h2>
+  </div>
+  <div style="max-width:780px">
+    <div class="faq-item reveal">
+      <button class="faq-q">Apakah data saya aman? <span class="plus">+</span></button>
+      <div class="faq-a"><p>Ya. Semua data dienkripsi dengan standar AES-256, baik saat disimpan maupun dikirim. Kami tidak pernah menjual data pengguna.</p></div>
+    </div>
+    <div class="faq-item reveal">
+      <button class="faq-q">Apakah ada versi gratis? <span class="plus">+</span></button>
+      <div class="faq-a"><p>Tentu. Paket Gratis tersedia selamanya dengan akses ke 2 produk dasar dan penyimpanan 1 GB.</p></div>
+    </div>
+    <div class="faq-item reveal">
+      <button class="faq-q">Bagaimana cara mengintegrasikan produk? <span class="plus">+</span></button>
+      <div class="faq-a"><p>Semua produk Finora terhubung melalui satu akun. Cukup login sekali, dan data akan tersinkronisasi otomatis antar produk.</p></div>
+    </div>
+    <div class="faq-item reveal">
+      <button class="faq-q">Apakah tersedia aplikasi Android? <span class="plus">+</span></button>
+      <div class="faq-a"><p>Ya, aplikasi Android tersedia untuk Finora Keuangan dan Catatan Pro. Produk lain dapat diakses melalui browser mobile yang responsif.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="container">
+  <div class="section-head reveal">
+    <span class="eyebrow">Kontak</span>
+    <h2>Hubungi FINORATECH</h2>
+    <p class="muted">Kami siap membantu. Kirim pesan dan tim kami akan segera merespons.</p>
+  </div>
+  <div class="contact-grid">
+    <form class="form reveal" onsubmit="event.preventDefault(); alert('Pesan terkirim! Tim kami akan menghubungi Anda segera.'); this.reset();">
+      <input type="text" placeholder="Nama lengkap" required>
+      <input type="email" placeholder="Email" required>
+      <input type="text" placeholder="Subjek">
+      <textarea rows="5" placeholder="Pesan Anda..." required></textarea>
+      <button type="submit" class="btn btn-primary" style="justify-content:center">Kirim Pesan</button>
+    </form>
+    <div class="contact-info reveal">
+      <div class="info-item"><b>Email</b><span>hello@finoratech.com</span></div>
+      <div class="info-item"><b>Dukungan AI</b><span>24/7 melalui FinoraAI</span></div>
+      <div class="info-item"><b>Dukungan Manusia</b><span>Senin–Jumat, 09.00–18.00 WIB</span></div>
+      <div class="info-item"><b>Media Sosial</b><span>Instagram · LinkedIn · X</span></div>
+      <div class="badges">
+        <span class="badge">🔒 SSL Secured</span>
+        <span class="badge">🛡️ Data Terenkripsi</span>
+        <span class="badge">⚡ 99.9% Uptime</span>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ====== PRODUCTS ====== -->
-<section id="products">
-  <div class="container">
-    <div class="sec-head center reveal">
-      <span class="sec-tag">Products</span>
-      <h2>Produk Unggulan FINORATECH</h2>
-      <p>Enam produk yang dirancang untuk mempercepat produktivitas, pembelajaran, dan pertumbuhan finansial Anda.</p>
-    </div>
-    <div class="products-grid">
-      
-      <!-- 1. Keuangan (Langsung ke WA) -->
-      <article class="product-card reveal d1">
-        <span class="tag-mini">Finance</span>
-        <div class="product-icon">💰</div>
-        <h3>Finora Keuangan</h3>
-        <p>Dashboard keuangan aman dengan proteksi sandi dan laporan otomatis.</p>
-        <a href="https://wa.me/6289502639418?text=Halo%20saya%20tertarik%20dengan%20Finora%20Keuangan" target="_blank" class="btn btn-primary">Buka Aplikasi</a>
-      </article>
-
-      <!-- 2. Catatan Pro (Langsung ke WA) -->
-      <article class="product-card reveal d2">
-        <span class="tag-mini">Notes</span>
-        <div class="product-icon">📒</div>
-        <h3>Catatan Pro</h3>
-        <p>Aplikasi catatan profesional dengan sinkronisasi real-time dan mode fokus.</p>
-        <a href="https://wa.me/6289502639418?text=Halo%20saya%20tertarik%20dengan%20Catatan%20Pro" target="_blank" class="btn btn-primary">Buka Aplikasi</a>
-      </article>
-
-      <!-- 3. Learn (Pop-up) -->
-      <article class="product-card reveal d3">
-        <span class="tag-mini">Learning</span>
-        <div class="product-icon">🎓</div>
-        <h3>FinoraLearn</h3>
-        <p>Platform pembelajaran adaptif dengan jalur belajar personal dan konten interaktif.</p>
-        <button onclick="openModal('learn')" class="btn btn-primary">Mulai Belajar</button>
-      </article>
-
-      <!-- 4. AI (Pop-up) -->
-      <article class="product-card reveal d1">
-        <span class="tag-mini">AI</span>
-        <div class="product-icon">🤖</div>
-        <h3>FinoraAI</h3>
-        <p>Asisten cerdas berbasis AI untuk menjawab pertanyaan dan mengotomatiskan pekerjaan.</p>
-        <button onclick="openModal('ai')" class="btn btn-primary">Tanya AI</button>
-      </article>
-
-      <!-- 5. Tools (Pop-up) -->
-      <article class="product-card reveal d2">
-        <span class="tag-mini">Tools</span>
-        <div class="product-icon">🛠️</div>
-        <h3>FinoraTools</h3>
-        <p>Kumpulan alat digital produktivitas: konverter, generator, dan utilitas harian.</p>
-        <button onclick="openModal('tools')" class="btn btn-primary">Gunakan Tools</button>
-      </article>
-
-      <!-- 6. Web (Pop-up) -->
-      <article class="product-card reveal d3">
-        <span class="tag-mini">Web</span>
-        <div class="product-icon">🌐</div>
-        <h3>FinoraWeb</h3>
-        <p>Layanan pembuatan website cepat, modern, dan responsif untuk bisnis Anda.</p>
-        <button onclick="openModal('web')" class="btn btn-primary">Bangun Website</button>
-      </article>
-
-    </div>
-  </div>
-</section>
-
-<!-- ====== AI TECHNOLOGY ====== -->
-<section id="ai">
-  <div class="container">
-    <div class="ai-wrap">
-      <div class="reveal">
-        <span class="sec-tag">AI Technology</span>
-        <h2 style="font-size:clamp(1.6rem,3vw,2.3rem);font-weight:800;line-height:1.2;margin-bottom:14px">Kecerdasan Artifisial yang Bekerja untuk Anda</h2>
-        <p style="color:var(--muted);font-size:.95rem;margin-bottom:22px">Teknologi AI FINORATECH dirancang untuk memahami kebutuhan Anda, memberikan rekomendasi cerdas, dan mengotomatiskan tugas-tugas repetitif.</p>
-        <a href="#contact" class="btn btn-primary">Konsultasi AI</a>
-      </div>
-      <div class="ai-steps reveal d2">
-        <div class="ai-step"><span class="num">01</span><div><h4>Analisis Data Cerdas</h4><p>AI menganalisis pola data untuk memberikan insight yang relevan dan akurat.</p></div></div>
-        <div class="ai-step"><span class="num">02</span><div><h4>Otomasi Tugas</h4><p>Hemat waktu dengan alur kerja otomatis yang dapat disesuaikan.</p></div></div>
-        <div class="ai-step"><span class="num">03</span><div><h4>Personalisasi Pengalaman</h4><p>Setiap pengguna mendapatkan pengalaman yang disesuaikan secara dinamis.</p></div></div>
-        <div class="ai-step"><span class="num">04</span><div><h4>Keamanan Berlapis</h4><p>Data diproses dengan enkripsi dan standar privasi tinggi.</p></div></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ====== DIGITAL TOOLS ====== -->
-<section id="tools">
-  <div class="container">
-    <div class="sec-head center reveal">
-      <span class="sec-tag">Digital Tools</span>
-      <h2>Alat Digital Serbaguna</h2>
-      <p>Percepat pekerjaan harian Anda dengan tools ringan, cepat, dan siap pakai.</p>
-    </div>
-    <div class="tools-grid">
-      <!-- Dashboard (Pop-up Tools) -->
-      <div class="tool reveal d1" onclick="openModal('tools')"><span class="em">📊</span><h4>Dashboard</h4><p>Pantau metrik penting</p></div>
-      <!-- Secure Vault (Pop-up Tools) -->
-      <div class="tool reveal d2" onclick="openModal('tools')"><span class="em">🔐</span><h4>Secure Vault</h4><p>Simpan data aman</p></div>
-      <!-- Auto Workflow (Pop-up Tools) -->
-      <div class="tool reveal d3" onclick="openModal('tools')"><span class="em">⚙️</span><h4>Auto Workflow</h4><p>Otomasi proses</p></div>
-      <!-- Mobile Ready (Pop-up Web) -->
-      <div class="tool reveal d4" onclick="openModal('web')"><span class="em">📱</span><h4>Mobile Ready</h4><p>Responsif di semua alat</p></div>
-    </div>
-  </div>
-</section>
-
-<!-- ====== CONTACT ====== -->
-<section id="contact">
-  <div class="container">
-    <div class="sec-head center reveal">
-      <span class="sec-tag">Contact</span>
-      <h2>Hubungi FINORATECH</h2>
-      <p>Kami siap membantu. Kirim pesan dan tim kami akan segera merespons.</p>
-    </div>
-    <div class="contact-grid">
-      <div class="contact-info reveal">
-        <a href="mailto:finoratech6@gmail.com" class="contact-line"><div class="ic">📧</div><div><b>Email</b><span>finoratech6@gmail.com</span></div></a>
-        <a href="https://wa.me/6289502639418" target="_blank" class="contact-line"><div class="ic">📱</div><div><b>WhatsApp</b><span>+62 895 0263 9418</span></div></a>
-        <div class="contact-line"><div class="ic">📍</div><div><b>Lokasi</b><span>Jakarta, Indonesia</span></div></div>
-      </div>
-      <form class="form reveal d2" id="contactForm" novalidate>
-        <div class="field"><label>Nama Lengkap</label><input type="text" name="name" placeholder="Nama Anda" required></div>
-        <div class="field"><label>Email</label><input type="email" name="email" placeholder="email@contoh.com" required></div>
-        <div class="field"><label>Pesan</label><textarea name="message" placeholder="Tulis pesan Anda..." required></textarea></div>
-        <button type="submit" class="btn btn-primary">Kirim Pesan</button>
-        <div class="form-msg" id="formMsg"></div>
-      </form>
-    </div>
-  </div>
-</section>
-
-<!-- ====== FOOTER ====== -->
+<!-- FOOTER -->
 <footer>
-  <div class="foot-grid">
-    <div class="foot-brand">
-      <a href="#home" class="logo"><span class="logo-mark">🐬</span><span>FINORA<b>TECH</b></span></a>
-      <p>Ekosistem teknologi digital premium untuk masa depan yang lebih cerdas, aman, dan terhubung.</p>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="logo" style="margin-bottom:12px"><span class="dot"></span> FINORATECH</div>
+        <p class="muted" style="font-size:.85rem;max-width:280px">Ekosistem teknologi digital premium untuk masa depan yang lebih cerdas, aman, dan terhubung.</p>
+      </div>
+      <div>
+        <h5>Produk</h5>
+        <a href="#products">Finora Keuangan</a>
+        <a href="#products">Catatan Pro</a>
+        <a href="#products">FinoraLearn</a>
+        <a href="#products">FinoraAI</a>
+      </div>
+      <div>
+        <h5>Perusahaan</h5>
+        <a href="#about">Tentang</a>
+        <a href="#pricing">Harga</a>
+        <a href="#faq">FAQ</a>
+        <a href="#contact">Kontak</a>
+      </div>
+      <div>
+        <h5>Legal</h5>
+        <a href="#">Kebijakan Privasi</a>
+        <a href="#">Syarat & Ketentuan</a>
+        <a href="#">Keamanan</a>
+      </div>
     </div>
-    <div class="foot-col"><h5>Produk</h5><a href="#products">Finora Keuangan</a><a href="#products">Catatan Pro</a><a href="#products">FinoraLearn</a><a href="#products">FinoraAI</a><a href="#products">FinoraTools</a><a href="#products">FinoraWeb</a></div>
-    <div class="foot-col"><h5>Perusahaan</h5><a href="#about">About Us</a><a href="#ai">AI Technology</a><a href="#tools">Digital Tools</a><a href="#contact">Contact</a></div>
-    <div class="foot-col"><h5>Legal</h5><a href="#home">Privacy Policy</a><a href="#home">Terms of Service</a></div>
-  </div>
-  <div class="foot-bottom">
-    <span>© <span id="year"></span> FINORATECH. All rights reserved.</span>
-    <span>Dibangun dengan ❤️ untuk masa depan digital.</span>
+    <div class="footer-bottom">
+      <span>© 2025 FINORATECH. Hak cipta dilindungi.</span>
+      <span>Dibuat dengan 💙 untuk masa depan digital.</span>
+    </div>
   </div>
 </footer>
 
-<!-- ====== MODAL POP-UP APLIKASI (Learn, AI, Tools, Web) ====== -->
-<div class="modal-overlay" id="appModal">
-  <div class="modal-content">
-    <button class="modal-close" onclick="closeModal()">✕</button>
-    
-    <!-- 3. Learn -->
-    <div id="view-learn" style="display:none">
-      <h3>🎓 FinoraLearn</h3>
-      <p>Selamat datang di kelas interaktif!</p>
-      <div style="background:var(--card);padding:20px;border-radius:12px;border:1px solid var(--line);margin-bottom:15px;">
-        <h4 style="color:var(--blue-2)">Modul 1: Dasar Digital</h4>
-        <p style="font-size:.85rem;margin-top:5px;">Progres: <b>0%</b></p>
-        <div style="width:100%;height:6px;background:rgba(255,255,255,.1);border-radius:10px;margin-top:8px;"><div style="width:0%;height:100%;background:var(--blue);border-radius:10px;"></div></div>
-      </div>
-      <button class="btn btn-primary" style="width:100%" onclick="alert('Materi akan segera hadir!')">Mulai Modul</button>
-    </div>
-
-    <!-- 4. AI -->
-    <div id="view-ai" style="display:none">
-      <h3>🤖 FinoraAI</h3>
-      <p>Tanyakan apa saja pada asisten cerdas kami.</p>
-      <div class="chat-box" id="chatBox">
-        <div class="chat-bubble ai">Halo! Saya FinoraAI. Ada yang bisa saya bantu hari ini?</div>
-      </div>
-      <div style="display:flex;gap:8px;">
-        <input type="text" id="chatInput" placeholder="Ketik pesan..." style="flex:1;padding:12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--text);">
-        <button class="btn btn-primary" onclick="sendChat()">Kirim</button>
-      </div>
-    </div>
-
-    <!-- 5. Tools -->
-    <div id="view-tools" style="display:none">
-      <h3>🛠️ FinoraTools</h3>
-      <p>Kumpulan utilitas digital dalam satu tempat.</p>
-      <div class="field">
-        <label>Konverter Huruf (Kapital)</label>
-        <input type="text" id="toolInput" placeholder="Ketik teks..." oninput="document.getElementById('toolOutput').value = this.value.toUpperCase()">
-      </div>
-      <div class="field">
-        <label>Hasil:</label>
-        <input type="text" id="toolOutput" readonly style="background:rgba(10,132,255,.1);border-color:var(--blue);">
-      </div>
-    </div>
-
-    <!-- 6. Web -->
-    <div id="view-web" style="display:none">
-      <h3>🌐 FinoraWeb</h3>
-      <p>Simulasikan pembuatan website impian Anda.</p>
-      <div class="field"><label>Nama Bisnis</label><input type="text" id="webName" placeholder="Contoh: Kopi Senja" oninput="updateWebPreview()"></div>
-      <div class="field"><label>Warna Utama</label><input type="color" id="webColor" value="#0a84ff" style="height:40px;padding:2px;" oninput="updateWebPreview()"></div>
-      <div style="background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;text-align:center;margin-top:15px;">
-        <h3 id="previewTitle" style="font-size:1.2rem;margin-bottom:5px;">Nama Bisnis Anda</h3>
-        <p style="font-size:.8rem;color:var(--muted)">Website modern & responsif</p>
-        <button class="btn" id="previewBtn" style="margin-top:10px;padding:8px 16px;font-size:.8rem;color:#fff;">Hubungi Kami</button>
-      </div>
-    </div>
-
-  </div>
-</div>
-
 <script>
-(function(){
-  'use strict';
+  // Mobile menu
+  const menuToggle = document.getElementById('menuToggle');
+  const navLinks = document.getElementById('navLinks');
+  menuToggle.addEventListener('click', () => navLinks.classList.toggle('open'));
+  navLinks.querySelectorAll('a').forEach(a =>
+    a.addEventListener('click', () => navLinks.classList.remove('open'))
+  );
 
-  /* ====== TAHUN ====== */
-  document.getElementById('year').textContent = new Date().getFullYear();
-
-  /* ====== DARK / LIGHT MODE ====== */
-  var themeBtn = document.getElementById('themeBtn');
-  var saved = localStorage.getItem('finora-theme');
-  if(saved === 'light'){ document.body.classList.add('light'); themeBtn.textContent = '☀️'; }
-  themeBtn.addEventListener('click', function(){
-    document.body.classList.toggle('light');
-    var isLight = document.body.classList.contains('light');
-    themeBtn.textContent = isLight ? '☀️' : '🌙';
-    localStorage.setItem('finora-theme', isLight ? 'light' : 'dark');
-  });
-
-  /* ====== MOBILE MENU ====== */
-  var burger = document.getElementById('burger');
-  var mobileMenu = document.getElementById('mobileMenu');
-  burger.addEventListener('click', function(){
-    mobileMenu.classList.toggle('open');
-    burger.textContent = mobileMenu.classList.contains('open') ? '✕' : '☰';
-  });
-  mobileMenu.querySelectorAll('a').forEach(function(a){
-    a.addEventListener('click', function(){
-      mobileMenu.classList.remove('open');
-      burger.textContent = '☰';
+  // FAQ accordion
+  document.querySelectorAll('.faq-q').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const item = btn.parentElement;
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+      if (!isOpen) item.classList.add('open');
     });
   });
 
-  /* ====== ACTIVE NAV LINK ====== */
-  var sections = document.querySelectorAll('section[id]');
-  var navLinks = document.querySelectorAll('.nav-links a');
-  window.addEventListener('scroll', function(){
-    var pos = window.scrollY + 120;
-    sections.forEach(function(sec){
-      if(pos >= sec.offsetTop && pos < sec.offsetTop + sec.offsetHeight){
-        navLinks.forEach(function(l){
-          l.classList.toggle('active', l.getAttribute('href') === '#' + sec.id);
-        });
+  // Scroll reveal
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
       }
     });
-  });
-
-  /* ====== REVEAL ON SCROLL ====== */
-  var revealEls = document.querySelectorAll('.reveal');
-  if('IntersectionObserver' in window){
-    var io = new IntersectionObserver(function(entries){
-      entries.forEach(function(e){
-        if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
-      });
-    }, {threshold:0.12, rootMargin:'0px 0px -40px 0px'});
-    revealEls.forEach(function(el){ io.observe(el); });
-  } else {
-    revealEls.forEach(function(el){ el.classList.add('in'); });
-  }
-
-  /* ====== FORM CONTACT ====== */
-  var form = document.getElementById('contactForm');
-  var msg = document.getElementById('formMsg');
-  form.addEventListener('submit', function(e){
-    e.preventDefault();
-    var name = form.name.value.trim();
-    var email = form.email.value.trim();
-    var message = form.message.value.trim();
-    msg.className = 'form-msg';
-    
-    if(!name || !email || !message){
-      msg.textContent = '⚠️ Mohon lengkapi semua kolom.';
-      msg.classList.add('err');
-      return;
-    }
-    var emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
-    if(!emailOk){
-      msg.textContent = '⚠️ Format email tidak valid.';
-      msg.classList.add('err');
-      return;
-    }
-    var mailtoLink = "mailto:finoratech6@gmail.com?subject=Pesan dari " + encodeURIComponent(name) + " (" + encodeURIComponent(email) + ")&body=" + encodeURIComponent(message);
-    window.location.href = mailtoLink;
-    msg.textContent = '✅ Membuka aplikasi email Anda...';
-    msg.classList.add('ok');
-    form.reset();
-  });
-
-  /* ====== SMOOTH SCROLL ====== */
-  document.querySelectorAll('a[href^="#"]').forEach(function(a){
-    a.addEventListener('click', function(e){
-      var id = a.getAttribute('href');
-      if(id.length > 1){
-        var target = document.querySelector(id);
-        if(target){
-          e.preventDefault();
-          var top = target.getBoundingClientRect().top + window.scrollY - 70;
-          window.scrollTo({top: top, behavior:'smooth'});
-        }
-      }
-    });
-  });
-
-})();
-
-/* ====== LOGIKA MODAL APLIKASI ====== */
-var modal = document.getElementById('appModal');
-var views = ['learn', 'ai', 'tools', 'web'];
-
-function openModal(appName) {
-  modal.classList.add('open');
-  views.forEach(function(v) {
-    document.getElementById('view-' + v).style.display = 'none';
-  });
-  var targetView = document.getElementById('view-' + appName);
-  if(targetView) targetView.style.display = 'block';
-  
-  if(appName === 'ai') {
-    document.getElementById('chatInput').focus();
-  }
-}
-
-function closeModal() {
-  modal.classList.remove('open');
-}
-
-modal.addEventListener('click', function(e) {
-  if(e.target === modal) closeModal();
-});
-
-/* 4. Logika AI Chat */
-function sendChat() {
-  var input = document.getElementById('chatInput');
-  var chatBox = document.getElementById('chatBox');
-  var text = input.value.trim();
-  if(!text) return;
-
-  var userBubble = document.createElement('div');
-  userBubble.className = 'chat-bubble user';
-  userBubble.textContent = text;
-  chatBox.appendChild(userBubble);
-  
-  input.value = '';
-  chatBox.scrollTop = chatBox.scrollHeight;
-
-  setTimeout(function() {
-    var aiBubble = document.createElement('div');
-    aiBubble.className = 'chat-bubble ai';
-    aiBubble.textContent = 'Menarik! Saat ini saya masih simulasi. Di versi asli, saya akan menjawab menggunakan kecerdasan artifisial penuh.';
-    chatBox.appendChild(aiBubble);
-    chatBox.scrollTop = chatBox.scrollHeight;
-  }, 1000);
-}
-
-/* 6. Logika Web Preview */
-function updateWebPreview() {
-  var name = document.getElementById('webName').value || 'Nama Bisnis Anda';
-  var color = document.getElementById('webColor').value;
-  document.getElementById('previewTitle').textContent = name;
-  document.getElementById('previewBtn').style.background = color;
-}
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 </script>
 </body>
 </html>
