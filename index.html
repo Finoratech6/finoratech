@@ -561,9 +561,6 @@
 <div class="toast" id="toast">Berhasil!</div>
 
 <script type="module">
-/* =========================================================
-   KONFIGURASI FIREBASE
-   ========================================================= */
 const firebaseConfig = {
   apiKey: "AIzaSyD11WprQilt0Ybur45wcR2J-UU0U6fygQQ",
   authDomain: "finoratech-b9a6d.firebaseapp.com",
@@ -589,9 +586,6 @@ try {
   console.warn('Firebase belum dikonfigurasi:', e.message);
 }
 
-/* =========================================================
-   TOAST (Global)
-   ========================================================= */
 let toastTimer;
 window.showToast = function(msg, isErr=false){
   const t = document.getElementById('toast');
@@ -603,9 +597,6 @@ window.showToast = function(msg, isErr=false){
   toastTimer = setTimeout(() => t.classList.remove('show'), 3000);
 };
 
-/* =========================================================
-   DATA PRODUK DEFAULT
-   ========================================================= */
 const DEFAULT_PRODUCTS = [
   { id:'keuangan', icon:'💰', name:'Finora Keuangan', desc:'Dashboard keuangan aman dengan proteksi sandi dan laporan otomatis.', apk:'', type:'soon' },
   { id:'catatan',  icon:'📒', name:'Catatan Pro',     desc:'Aplikasi catatan profesional dengan sinkronisasi real-time dan mode fokus.', apk:'', type:'soon' },
@@ -623,9 +614,6 @@ const MESSAGES_KEY = 'contact_messages';
 let productsCache = JSON.parse(JSON.stringify(DEFAULT_PRODUCTS));
 let observer;
 
-/* =========================================================
-   AUTH ADMIN (Firebase)
-   ========================================================= */
 async function getAdminList(){
   if (!firebaseReady) return {};
   try {
@@ -643,9 +631,6 @@ async function hashPassword(pw){
   return Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,'0')).join('');
 }
 
-/* =========================================================
-   PRODUK: LOAD & RENDER
-   ========================================================= */
 function escapeAttr(s){ return String(s||'').replace(/"/g,'&quot;'); }
 
 function renderProducts(){
@@ -686,9 +671,6 @@ function loadProductsRealtime(){
   });
 }
 
-/* =========================================================
-   ADMIN PANEL
-   ========================================================= */
 function openAdmin(){
   document.getElementById('adminPanel').classList.add('show');
   document.body.style.overflow = 'hidden';
@@ -753,9 +735,6 @@ document.getElementById('adminReset')?.addEventListener('click', async () => {
   } catch(e) { window.showToast('Gagal: ' + e.message, true); }
 });
 
-/* =========================================================
-   MODAL LOGIN / SETUP ADMIN PERTAMA
-   ========================================================= */
 const loginModal = document.getElementById('loginModal');
 const setupToggleWrap = document.getElementById('setupToggleWrap');
 const toggleSetupModeBtn = document.getElementById('toggleSetupMode');
@@ -868,9 +847,6 @@ document.getElementById('adminLogout')?.addEventListener('click', () => {
   window.showToast('Anda telah keluar dari mode admin.');
 });
 
-/* =========================================================
-   FORM KONTAK & SINKRONISASI CTA
-   ========================================================= */
 const contactForm = document.getElementById('contactForm');
 const contactSubjectInput = document.getElementById('contactSubject');
 const contactSubmitBtn = document.getElementById('contactSubmit');
@@ -937,9 +913,6 @@ contactForm?.addEventListener('submit', async e => {
   }
 });
 
-/* =========================================================
-   FITUR UMUM
-   ========================================================= */
 const themeToggle = document.getElementById('themeToggle');
 const savedTheme = localStorage.getItem('finora-theme') || 'dark';
 document.documentElement.setAttribute('data-theme', savedTheme);
@@ -1042,9 +1015,6 @@ function addMsg(text, type){
   chatBox.scrollTop = chatBox.scrollHeight;
 }
 
-/* =========================================================
-   INIT
-   ========================================================= */
 loadProductsRealtime();
 if (location.hash === '#admin') {
   setTimeout(() => document.getElementById('adminTrigger')?.click(), 400);
