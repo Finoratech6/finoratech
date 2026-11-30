@@ -47,7 +47,8 @@
   .nav-links a.active::after{content:"";position:absolute;bottom:-4px;left:0;right:0;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--accent),var(--accent-3))}
   .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 20px;border-radius:12px;font-weight:600;font-size:.88rem;text-decoration:none;transition:.25s;border:1px solid transparent;cursor:pointer;font-family:inherit}
   .btn-primary{background:linear-gradient(135deg,var(--accent),var(--accent-3));color:#fff;box-shadow:0 8px 28px rgba(79,140,255,.35)}
-  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 34px rgba(79,140,255,.5)}
+  .btn-primary:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 12px 34px rgba(79,140,255,.5)}
+  .btn:disabled{opacity:.6;cursor:not-allowed}
   .btn-ghost{background:var(--card);border-color:var(--line);color:var(--text)}
   .btn-ghost:hover{border-color:var(--accent);color:var(--accent-2)}
   .btn-danger{background:rgba(239,68,68,.15);border:1px solid rgba(239,68,68,.4);color:#ff8a8a}
@@ -109,16 +110,6 @@
   .card-link:hover{gap:10px}
   .card-thumb{height:120px;border-radius:12px;margin-bottom:14px;display:grid;place-items:center;font-size:2.4rem;position:relative;overflow:hidden;border:1px solid var(--line);background:linear-gradient(135deg,rgba(79,140,255,.16),rgba(168,85,247,.12))}
 
-  .checklist{list-style:none;display:grid;gap:10px;margin-top:16px}
-  .checklist li{display:flex;gap:10px;align-items:flex-start;color:var(--muted);font-size:.9rem}
-  .checklist li::before{content:"✔";color:#22c55e;font-weight:800}
-
-  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
-  .step{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
-  .step .num{font-size:.75rem;font-weight:800;color:var(--accent);letter-spacing:.1em}
-  .step h4{font-size:.95rem;margin:8px 0 6px}
-  .step p{font-size:.8rem;color:var(--muted)}
-
   .demo-panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;max-width:720px;margin:0 auto}
   .demo-head{padding:14px 18px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px;font-size:.85rem;font-weight:600}
   .chat{height:260px;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px}
@@ -138,14 +129,6 @@
   .calc-result small{font-size:.72rem;color:var(--muted);display:block}
   .calc-result b{font-size:1.4rem;background:linear-gradient(135deg,var(--accent-2),var(--accent));-webkit-background-clip:text;background-clip:text;color:transparent}
 
-  .testi{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
-  .testi p{font-size:.9rem;color:var(--text);margin-bottom:14px;font-style:italic}
-  .testi .who{display:flex;align-items:center;gap:10px}
-  .avatar{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent-3));display:grid;place-items:center;font-weight:700;font-size:.75rem;color:#fff}
-  .who b{font-size:.82rem;display:block}
-  .who span{font-size:.72rem;color:var(--muted)}
-  .stars{color:#fbbf24;font-size:.8rem;margin-bottom:10px}
-
   .price-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px;position:relative}
   .price-card.featured{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent),0 20px 50px rgba(79,140,255,.2)}
   .price-card .plan{font-size:.82rem;color:var(--muted);font-weight:600}
@@ -156,7 +139,7 @@
   .price-card li::before{content:"•";color:var(--accent-2);margin-right:8px}
 
   .news-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-  .news-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;transition:.3s;cursor:pointer}
+  .news-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;transition:.3s}
   .news-card:hover{transform:translateY(-4px);border-color:rgba(79,140,255,.4)}
   .news-thumb{height:130px;background:linear-gradient(135deg,rgba(79,140,255,.25),rgba(168,85,247,.2));display:grid;place-items:center;font-size:2.2rem}
   .news-body{padding:18px}
@@ -173,14 +156,22 @@
   .faq-item.open .faq-a{max-height:200px}
   .faq-item.open .plus{transform:rotate(45deg)}
 
-  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
+  .contact-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:24px;align-items:start}
+  .form-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
   .form{display:grid;gap:14px}
+  .form-field{display:grid;gap:6px}
+  .form-field label{font-size:.82rem;font-weight:600;color:var(--muted)}
   .form input,.form textarea{width:100%;padding:12px 16px;border-radius:12px;border:1px solid var(--line);background:var(--bg-2);color:var(--text);font-family:inherit;font-size:.88rem}
   .form input:focus,.form textarea:focus{outline:none;border-color:var(--accent)}
+  .form-feedback{font-size:.83rem;line-height:1.5;border-radius:10px;display:none}
+  .form-feedback.show{display:block;padding:10px 14px}
+  .form-feedback.ok{background:rgba(34,197,94,.12);color:#4ade80;border:1px solid rgba(34,197,94,.3)}
+  .form-feedback.err{background:rgba(239,68,68,.12);color:#ff8a8a;border:1px solid rgba(239,68,68,.3)}
   .contact-info{display:grid;gap:12px}
   .info-item{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
-  .info-item b{display:block;font-size:.78rem;color:var(--muted);margin-bottom:2px}
-  .info-item span{font-size:.9rem}
+  .info-item b{display:block;font-size:.78rem;color:var(--muted);margin-bottom:4px}
+  .info-item span,.info-item a{font-size:.9rem;color:var(--text);text-decoration:none}
+  .info-item a:hover{color:var(--accent-2)}
 
   footer{border-top:1px solid var(--line);padding:40px 0 28px;margin-top:40px}
   .footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:28px;margin-bottom:28px}
@@ -211,9 +202,8 @@
   .modal input:focus{outline:none;border-color:var(--accent)}
   .modal-actions{display:flex;gap:10px;margin-top:8px}
   .modal-actions .btn{flex:1}
-  .modal-tabs{display:flex;gap:8px;margin-bottom:20px}
-  .modal-tab{flex:1;padding:9px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--muted);cursor:pointer;font-family:inherit;font-weight:600;font-size:.85rem}
-  .modal-tab.active{background:var(--card);color:var(--text);border-color:var(--accent)}
+  .setup-link-wrap{margin-bottom:16px}
+  .setup-link{background:none;border:0;color:var(--accent-2);font-size:.78rem;cursor:pointer;text-decoration:underline;font-family:inherit;padding:0}
   .err{color:#ff8a8a;font-size:.8rem;margin-top:6px;display:none}
   .err.show{display:block}
   .success{color:#4ade80;font-size:.8rem;margin-top:6px;display:none}
@@ -238,14 +228,13 @@
   .toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(100px);background:#22c55e;color:#fff;padding:12px 24px;border-radius:12px;font-weight:600;font-size:.88rem;z-index:400;transition:.35s;box-shadow:0 10px 30px rgba(34,197,94,.4);max-width:90vw;text-align:center}
   .toast.show{transform:translateX(-50%) translateY(0)}
   .toast.err{background:#ef4444;box-shadow:0 10px 30px rgba(239,68,68,.4)}
-  .admin-note{background:rgba(251,191,36,.1);border:1px solid rgba(251,191,36,.3);border-radius:12px;padding:14px 18px;font-size:.82rem;color:#fbbf24;margin-bottom:24px;line-height:1.5}
 
   @media(max-width:960px){
     .hero-grid{grid-template-columns:1fr;text-align:center}
     .hero-text p{margin-left:auto;margin-right:auto}
     .hero-actions,.stats{justify-content:center;margin-left:auto;margin-right:auto}
     .phone{margin-top:20px}
-    .grid-3,.grid-2,.steps,.stats,.contact-grid,.news-grid{grid-template-columns:1fr}
+    .grid-3,.grid-2,.stats,.contact-grid,.news-grid{grid-template-columns:1fr}
     .footer-grid{grid-template-columns:1fr 1fr}
     .nav-links{display:none;position:absolute;top:68px;left:0;right:0;flex-direction:column;gap:0;background:var(--bg-2);border-bottom:1px solid var(--line);padding:10px 0}
     .nav-links.open{display:flex}
@@ -276,7 +265,7 @@
       <li><a href="#contact">Kontak</a></li>
     </ul>
     <button class="theme-toggle" id="themeToggle" aria-label="Ganti tema">🌙</button>
-    <a href="#contact" class="btn btn-primary">Mulai</a>
+    <a href="#contact" class="btn btn-primary" data-subject="Mulai Menggunakan FINORATECH">Mulai</a>
     <button class="menu-toggle" id="menuToggle" aria-label="Menu">☰</button>
   </div>
 </header>
@@ -354,11 +343,11 @@
     <div class="calc reveal">
       <h3 style="margin-bottom:4px">💹 Simulasi Tabungan</h3>
       <p class="muted" style="font-size:.82rem;margin-bottom:8px">Hitung perkiraan tabungan masa depan Anda.</p>
-      <label>Setoran Awal (Rp)</label>
+      <label for="calcInitial">Setoran Awal (Rp)</label>
       <input type="number" id="calcInitial" value="1000000" min="0">
-      <label>Setoran Bulanan (Rp)</label>
+      <label for="calcMonthly">Setoran Bulanan (Rp)</label>
       <input type="number" id="calcMonthly" value="500000" min="0">
-      <label>Lama Menabung (tahun)</label>
+      <label for="calcYears">Lama Menabung (tahun)</label>
       <input type="number" id="calcYears" value="5" min="1" max="50">
       <div class="calc-result">
         <small>Perkiraan total tabungan</small>
@@ -405,33 +394,76 @@
     <h2>Pilih Paket Sesuai Kebutuhan</h2>
   </div>
   <div class="grid grid-3">
-    <div class="price-card reveal"><span class="plan">Gratis</span><div class="price">Rp0 <small>/bulan</small></div><ul><li>Akses 2 produk dasar</li><li>Penyimpanan 1 GB</li><li>Dukungan komunitas</li></ul><a href="#contact" class="btn btn-ghost" style="width:100%">Mulai Gratis</a></div>
-    <div class="price-card featured reveal"><span class="plan">Pro</span><div class="price">Rp49rb <small>/bulan</small></div><ul><li>Akses semua produk</li><li>Penyimpanan 50 GB</li><li>Dukungan prioritas</li></ul><a href="#contact" class="btn btn-primary" style="width:100%">Pilih Pro</a></div>
-    <div class="price-card reveal"><span class="plan">Bisnis</span><div class="price">Custom</div><ul><li>Semua fitur Pro</li><li>Penyimpanan tak terbatas</li><li>Account manager</li></ul><a href="#contact" class="btn btn-ghost" style="width:100%">Hubungi Sales</a></div>
+    <div class="price-card reveal">
+      <span class="plan">Gratis</span>
+      <div class="price">Rp0 <small>/bulan</small></div>
+      <ul><li>Akses 2 produk dasar</li><li>Penyimpanan 1 GB</li><li>Dukungan komunitas</li></ul>
+      <a href="#contact" class="btn btn-ghost" style="width:100%" data-subject="Minat Paket Gratis">Mulai Gratis</a>
+    </div>
+    <div class="price-card featured reveal">
+      <span class="plan">Pro</span>
+      <div class="price">Rp49rb <small>/bulan</small></div>
+      <ul><li>Akses semua produk</li><li>Penyimpanan 50 GB</li><li>Dukungan prioritas</li></ul>
+      <a href="#contact" class="btn btn-primary" style="width:100%" data-subject="Minat Paket Pro (Rp49rb/bulan)">Pilih Pro</a>
+    </div>
+    <div class="price-card reveal">
+      <span class="plan">Bisnis</span>
+      <div class="price">Custom</div>
+      <ul><li>Semua fitur Pro</li><li>Penyimpanan tak terbatas</li><li>Account manager</li></ul>
+      <a href="#contact" class="btn btn-ghost" style="width:100%" data-subject="Konsultasi Paket Bisnis">Hubungi Sales</a>
+    </div>
   </div>
 </section>
 
 <section id="faq" class="container">
   <div class="section-head reveal"><span class="eyebrow">FAQ</span><h2>Pertanyaan yang Sering Diajukan</h2></div>
   <div style="max-width:780px">
-    <div class="faq-item reveal"><button class="faq-q">Apakah data saya aman? <span class="plus">+</span></button><div class="faq-a"><p>Ya. Semua data dienkripsi dengan standar AES-256. Kami tidak pernah menjual data pengguna.</p></div></div>
-    <div class="faq-item reveal"><button class="faq-q">Apakah ada versi gratis? <span class="plus">+</span></button><div class="faq-a"><p>Tentu. Paket Gratis tersedia selamanya dengan akses ke 2 produk dasar.</p></div></div>
-    <div class="faq-item reveal"><button class="faq-q">Bagaimana cara mengintegrasikan produk? <span class="plus">+</span></button><div class="faq-a"><p>Semua produk Finora terhubung melalui satu akun.</p></div></div>
+    <div class="faq-item reveal">
+      <button class="faq-q" aria-expanded="false">Apakah data saya aman? <span class="plus">+</span></button>
+      <div class="faq-a"><p>Ya. Semua data dienkripsi dengan standar AES-256. Kami tidak pernah menjual data pengguna.</p></div>
+    </div>
+    <div class="faq-item reveal">
+      <button class="faq-q" aria-expanded="false">Apakah ada versi gratis? <span class="plus">+</span></button>
+      <div class="faq-a"><p>Tentu. Paket Gratis tersedia selamanya dengan akses ke 2 produk dasar.</p></div>
+    </div>
+    <div class="faq-item reveal">
+      <button class="faq-q" aria-expanded="false">Bagaimana cara mengintegrasikan produk? <span class="plus">+</span></button>
+      <div class="faq-a"><p>Semua produk Finora terhubung melalui satu akun.</p></div>
+    </div>
   </div>
 </section>
 
 <section id="contact" class="container">
-  <div class="section-head reveal"><span class="eyebrow">Kontak</span><h2>Hubungi FINORATECH</h2></div>
+  <div class="section-head reveal">
+    <span class="eyebrow">Kontak</span>
+    <h2>Hubungi FINORATECH</h2>
+    <p class="muted">Kirim pertanyaan, masukan, atau permintaan paket langsung ke tim kami.</p>
+  </div>
   <div class="contact-grid">
-    <form class="form reveal" onsubmit="event.preventDefault(); showToast('Pesan terkirim!'); this.reset();">
-      <input type="text" placeholder="Nama lengkap" required>
-      <input type="email" placeholder="Email" required>
-      <input type="text" placeholder="Subjek">
-      <textarea rows="5" placeholder="Pesan Anda..." required></textarea>
-      <button type="submit" class="btn btn-primary">Kirim Pesan</button>
-    </form>
+    <div class="form-card reveal">
+      <form class="form" id="contactForm" novalidate>
+        <div class="form-field">
+          <label for="contactName">Nama Lengkap</label>
+          <input type="text" id="contactName" name="name" placeholder="Contoh: Rina Wijaya" required>
+        </div>
+        <div class="form-field">
+          <label for="contactEmail">Alamat Email</label>
+          <input type="email" id="contactEmail" name="email" placeholder="nama@email.com" required>
+        </div>
+        <div class="form-field">
+          <label for="contactSubject">Subjek</label>
+          <input type="text" id="contactSubject" name="subject" placeholder="Contoh: Pertanyaan Paket Pro / Kerja Sama">
+        </div>
+        <div class="form-field">
+          <label for="contactMessage">Pesan</label>
+          <textarea id="contactMessage" name="message" rows="5" placeholder="Tuliskan pesan Anda..." required></textarea>
+        </div>
+        <button type="submit" id="contactSubmit" class="btn btn-primary">Kirim Pesan</button>
+        <div id="contactFeedback" class="form-feedback" role="status" aria-live="polite"></div>
+      </form>
+    </div>
     <div class="contact-info reveal">
-      <div class="info-item"><b>Email</b><span>finoratech6@gmail.com</span></div>
+      <div class="info-item"><b>Email</b><a href="mailto:finoratech6@gmail.com">finoratech6@gmail.com</a></div>
       <div class="info-item"><b>Dukungan AI</b><span>24/7 melalui FinoraAI</span></div>
       <div class="info-item"><b>Dukungan Manusia</b><span>Senin–Jumat, 09.00–18.00 WIB</span></div>
       <div class="badges"><span class="badge">🔒 SSL Secured</span><span class="badge">🛡️ Data Terenkripsi</span></div>
@@ -451,7 +483,7 @@
       <div><h5>Legal</h5><a href="#">Kebijakan Privasi</a><a href="#">Syarat & Ketentuan</a><a href="#admin" class="admin-link" id="adminTrigger">🔐 Admin</a></div>
     </div>
     <div class="footer-bottom">
-      <span>© 2025 FINORATECH. Hak cipta dilindungi.</span>
+      <span>© 2026 FINORATECH. Hak cipta dilindungi.</span>
       <span>Dibuat dengan 💙 untuk masa depan digital.</span>
     </div>
   </div>
@@ -459,32 +491,34 @@
 
 <button id="backTop" aria-label="Kembali ke atas">↑</button>
 
-<div class="modal-overlay" id="loginModal">
+<div class="modal-overlay" id="loginModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
   <div class="modal">
-    <div class="modal-tabs">
-      <button class="modal-tab active" id="tabLogin">Masuk</button>
-      <button class="modal-tab" id="tabRegister">Daftar Admin</button>
-    </div>
     <h3 id="modalTitle">🔐 Login Admin</h3>
     <p class="muted" id="modalDesc">Area terbatas. Hanya admin yang dapat mengakses panel pengelolaan APK.</p>
+
+    <div class="setup-link-wrap" id="setupToggleWrap" style="display:none">
+      <button type="button" class="setup-link" id="toggleSetupMode">Buat akun admin pertama</button>
+    </div>
+
     <div id="loginForm">
-      <div class="field"><label>Username</label><input type="text" id="adminUser" placeholder="Username" autocomplete="username"></div>
-      <div class="field"><label>Password</label><input type="password" id="adminPass" placeholder="Password" autocomplete="current-password"></div>
+      <div class="field"><label for="adminUser">Username</label><input type="text" id="adminUser" placeholder="Username" autocomplete="username"></div>
+      <div class="field"><label for="adminPass">Password</label><input type="password" id="adminPass" placeholder="Password" autocomplete="current-password"></div>
       <div class="err" id="loginErr">Username atau password salah.</div>
       <div class="modal-actions">
-        <button class="btn btn-ghost" id="loginCancel">Batal</button>
-        <button class="btn btn-primary" id="loginSubmit">Masuk</button>
+        <button type="button" class="btn btn-ghost" id="loginCancel">Batal</button>
+        <button type="button" class="btn btn-primary" id="loginSubmit">Masuk</button>
       </div>
     </div>
+
     <div id="registerForm" style="display:none">
-      <div class="field"><label>Username</label><input type="text" id="regUser" placeholder="Username baru"></div>
-      <div class="field"><label>Password</label><input type="password" id="regPass" placeholder="Password (min 6 karakter)"></div>
-      <div class="field"><label>Konfirmasi Password</label><input type="password" id="regPass2" placeholder="Ulangi password"></div>
+      <div class="field"><label for="regUser">Username</label><input type="text" id="regUser" placeholder="Username baru"></div>
+      <div class="field"><label for="regPass">Password</label><input type="password" id="regPass" placeholder="Password (min 6 karakter)"></div>
+      <div class="field"><label for="regPass2">Konfirmasi Password</label><input type="password" id="regPass2" placeholder="Ulangi password"></div>
       <div class="err" id="regErr">Isi semua field dengan benar.</div>
       <div class="success" id="regOk">Akun admin berhasil dibuat! Silakan login.</div>
       <div class="modal-actions">
-        <button class="btn btn-ghost" id="regCancel">Batal</button>
-        <button class="btn btn-primary" id="regSubmit">Daftar</button>
+        <button type="button" class="btn btn-ghost" id="regCancel">Batal</button>
+        <button type="button" class="btn btn-primary" id="regSubmit">Daftar</button>
       </div>
     </div>
   </div>
@@ -498,17 +532,14 @@
         <span class="admin-badge">● Admin Mode</span>
       </div>
       <div style="display:flex;gap:8px">
-        <button class="btn btn-ghost btn-sm" id="adminViewSite">👁 Lihat Situs</button>
-        <button class="btn btn-danger btn-sm" id="adminLogout">Keluar</button>
+        <button type="button" class="btn btn-ghost btn-sm" id="adminViewSite">👁 Lihat Situs</button>
+        <button type="button" class="btn btn-danger btn-sm" id="adminLogout">Keluar</button>
       </div>
     </div>
   </div>
   <div class="container admin-content">
     <h2 class="admin-title">Kelola Link APK Produk</h2>
-    <p class="admin-sub">Tambahkan atau perbarui link download APK untuk setiap produk. Perubahan otomatis tersimpan di Firebase dan dilihat semua pengunjung.</p>
-    <div class="admin-note" id="adminNote">
-      ⚠️ <b>Perhatian:</b> Pastikan Firebase sudah dikonfigurasi di bagian <code>firebaseConfig</code> dalam kode. Jika belum, data tidak akan tersimpan.
-    </div>
+    <p class="admin-sub">Tambahkan atau perbarui link download APK untuk setiap produk. Perubahan tersimpan di Firebase dan tampil untuk semua pengunjung.</p>
     <table class="admin-table">
       <thead>
         <tr>
@@ -521,8 +552,8 @@
       <tbody id="adminTableBody"></tbody>
     </table>
     <div style="margin-top:20px;display:flex;gap:10px;flex-wrap:wrap">
-      <button class="btn btn-primary" id="adminSaveAll">💾 Simpan Semua</button>
-      <button class="btn btn-ghost" id="adminReset">↺ Reset ke Default</button>
+      <button type="button" class="btn btn-primary" id="adminSaveAll">💾 Simpan Semua</button>
+      <button type="button" class="btn btn-ghost" id="adminReset">↺ Reset ke Default</button>
     </div>
   </div>
 </div>
@@ -531,7 +562,7 @@
 
 <script type="module">
 /* =========================================================
-   KONFIGURASI FIREBASE (SUDAH TERISI)
+   KONFIGURASI FIREBASE
    ========================================================= */
 const firebaseConfig = {
   apiKey: "AIzaSyD11WprQilt0Ybur45wcR2J-UU0U6fygQQ",
@@ -545,7 +576,7 @@ const firebaseConfig = {
 };
 
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
-import { getDatabase, ref, onValue, set, get } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js";
+import { getDatabase, ref, onValue, set, get, push } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js";
 
 let db = null;
 let firebaseReady = false;
@@ -559,7 +590,21 @@ try {
 }
 
 /* =========================================================
-   DATA PRODUK DEFAULT (KOSONG - admin yang isi)
+   TOAST (Global)
+   ========================================================= */
+let toastTimer;
+window.showToast = function(msg, isErr=false){
+  const t = document.getElementById('toast');
+  if (!t) return;
+  t.textContent = msg;
+  t.classList.toggle('err', isErr);
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 3000);
+};
+
+/* =========================================================
+   DATA PRODUK DEFAULT
    ========================================================= */
 const DEFAULT_PRODUCTS = [
   { id:'keuangan', icon:'💰', name:'Finora Keuangan', desc:'Dashboard keuangan aman dengan proteksi sandi dan laporan otomatis.', apk:'', type:'soon' },
@@ -573,6 +618,7 @@ const DEFAULT_PRODUCTS = [
 
 const ADMIN_LIST_KEY = 'finora_admins';
 const PRODUCTS_KEY = 'products';
+const MESSAGES_KEY = 'contact_messages';
 
 let productsCache = JSON.parse(JSON.stringify(DEFAULT_PRODUCTS));
 let observer;
@@ -600,18 +646,20 @@ async function hashPassword(pw){
 /* =========================================================
    PRODUK: LOAD & RENDER
    ========================================================= */
+function escapeAttr(s){ return String(s||'').replace(/"/g,'&quot;'); }
+
 function renderProducts(){
   const grid = document.getElementById('productGrid');
   if (!grid) return;
   grid.innerHTML = productsCache.map(p => {
     let action = '';
     if (p.type === 'apk' && p.apk) {
-      action = `<a href="${p.apk}" class="card-link" target="_blank" rel="noopener">Download APK →</a>
+      action = `<a href="${escapeAttr(p.apk)}" class="card-link" target="_blank" rel="noopener">Download APK →</a>
                 <small class="muted" style="display:block;margin-top:6px;font-size:.73rem">📱 Android · Gratis</small>`;
     } else if (p.type === 'demo') {
-      action = `<a href="${p.apk || '#demo'}" class="card-link">Coba Demo →</a>`;
+      action = `<a href="${escapeAttr(p.apk || '#demo')}" class="card-link">Coba Demo →</a>`;
     } else if (p.type === 'link' && p.apk) {
-      action = `<a href="${p.apk}" class="card-link">Pelajari →</a>`;
+      action = `<a href="${escapeAttr(p.apk)}" class="card-link">Pelajari →</a>`;
     } else {
       action = `<span class="tag soon">Segera Hadir</span>`;
     }
@@ -626,18 +674,15 @@ function renderProducts(){
 }
 
 function loadProductsRealtime(){
-  if (!firebaseReady) {
-    renderProducts();
-    return;
-  }
+  renderProducts();
+  if (!firebaseReady) return;
   onValue(ref(db, PRODUCTS_KEY), snap => {
     if (snap.exists()) {
       productsCache = snap.val();
+      renderProducts();
     } else {
-      set(ref(db, PRODUCTS_KEY), DEFAULT_PRODUCTS);
-      productsCache = JSON.parse(JSON.stringify(DEFAULT_PRODUCTS));
+      set(ref(db, PRODUCTS_KEY), DEFAULT_PRODUCTS).catch(()=>{});
     }
-    renderProducts();
   });
 }
 
@@ -666,75 +711,79 @@ function renderAdminTable(){
       </td>
       <td>
         <div class="admin-actions">
-          <button class="btn btn-ghost btn-sm" onclick="setType(${i},'apk')">APK</button>
-          <button class="btn btn-ghost btn-sm" onclick="setType(${i},'soon')">Soon</button>
-          <button class="btn btn-ghost btn-sm" onclick="setType(${i},'demo')">Demo</button>
-          <button class="btn btn-ghost btn-sm" onclick="setType(${i},'link')">Link</button>
+          <button type="button" class="btn btn-ghost btn-sm" onclick="setType(${i},'apk')">APK</button>
+          <button type="button" class="btn btn-ghost btn-sm" onclick="setType(${i},'soon')">Soon</button>
+          <button type="button" class="btn btn-ghost btn-sm" onclick="setType(${i},'demo')">Demo</button>
+          <button type="button" class="btn btn-ghost btn-sm" onclick="setType(${i},'link')">Link</button>
         </div>
       </td>
     </tr>
   `).join('');
 }
-function escapeAttr(s){ return (s||'').replace(/"/g,'&quot;'); }
 
 window.setType = function(idx, type){
   productsCache[idx].type = type;
   if (type === 'soon') productsCache[idx].apk = '';
   renderAdminTable();
-  showToast('Tipe diubah ke: ' + type);
+  window.showToast('Tipe diubah ke: ' + type);
 };
 
 document.getElementById('adminSaveAll')?.addEventListener('click', async () => {
-  if (!firebaseReady) { showToast('Firebase belum dikonfigurasi!', true); return; }
+  if (!firebaseReady) { window.showToast('Firebase belum dikonfigurasi!', true); return; }
   document.querySelectorAll('.apk-input').forEach(inp => {
     const idx = parseInt(inp.dataset.idx);
     productsCache[idx].apk = inp.value.trim();
   });
   try {
     await set(ref(db, PRODUCTS_KEY), productsCache);
-    showToast('Perubahan tersimpan! Pengunjung akan melihat update ini.');
+    window.showToast('Perubahan tersimpan! Pengunjung akan melihat update ini.');
   } catch(e) {
-    showToast('Gagal menyimpan: ' + e.message, true);
+    window.showToast('Gagal menyimpan: ' + e.message, true);
   }
 });
 
 document.getElementById('adminReset')?.addEventListener('click', async () => {
   if (!confirm('Reset semua produk ke default (kosong)?')) return;
-  if (!firebaseReady) { showToast('Firebase belum dikonfigurasi!', true); return; }
+  if (!firebaseReady) { window.showToast('Firebase belum dikonfigurasi!', true); return; }
   productsCache = JSON.parse(JSON.stringify(DEFAULT_PRODUCTS));
   try {
     await set(ref(db, PRODUCTS_KEY), productsCache);
     renderAdminTable();
-    showToast('Data direset ke default.');
-  } catch(e) { showToast('Gagal: ' + e.message, true); }
+    window.showToast('Data direset ke default.');
+  } catch(e) { window.showToast('Gagal: ' + e.message, true); }
 });
 
 /* =========================================================
-   MODAL LOGIN / REGISTER
+   MODAL LOGIN / SETUP ADMIN PERTAMA
    ========================================================= */
 const loginModal = document.getElementById('loginModal');
-const tabLogin = document.getElementById('tabLogin');
-const tabRegister = document.getElementById('tabRegister');
+const setupToggleWrap = document.getElementById('setupToggleWrap');
+const toggleSetupModeBtn = document.getElementById('toggleSetupMode');
 const loginFormDiv = document.getElementById('loginForm');
 const registerFormDiv = document.getElementById('registerForm');
 const modalTitle = document.getElementById('modalTitle');
 const modalDesc = document.getElementById('modalDesc');
 
-function switchTab(mode){
-  if (mode === 'login'){
-    tabLogin.classList.add('active'); tabRegister.classList.remove('active');
-    loginFormDiv.style.display='block'; registerFormDiv.style.display='none';
+function setModalMode(mode){
+  if (mode === 'register'){
+    loginFormDiv.style.display = 'none';
+    registerFormDiv.style.display = 'block';
+    modalTitle.textContent = '✨ Buat Akun Admin';
+    modalDesc.textContent = 'Daftarkan akun admin untuk mengelola link APK produk.';
+    toggleSetupModeBtn.textContent = 'Kembali ke form login';
+  } else {
+    loginFormDiv.style.display = 'block';
+    registerFormDiv.style.display = 'none';
     modalTitle.textContent = '🔐 Login Admin';
     modalDesc.textContent = 'Area terbatas. Hanya admin yang dapat mengakses panel pengelolaan APK.';
-  } else {
-    tabRegister.classList.add('active'); tabLogin.classList.remove('active');
-    loginFormDiv.style.display='none'; registerFormDiv.style.display='block';
-    modalTitle.textContent = '✨ Daftar Admin Baru';
-    modalDesc.textContent = 'Buat akun admin. Setelah terdaftar, Anda bisa login.';
+    toggleSetupModeBtn.textContent = 'Buat akun admin pertama';
   }
 }
-tabLogin?.addEventListener('click', () => switchTab('login'));
-tabRegister?.addEventListener('click', () => switchTab('register'));
+
+toggleSetupModeBtn?.addEventListener('click', () => {
+  const isReg = registerFormDiv.style.display !== 'none';
+  setModalMode(isReg ? 'login' : 'register');
+});
 
 document.getElementById('loginCancel')?.addEventListener('click', () => {
   loginModal.classList.remove('show');
@@ -743,15 +792,18 @@ document.getElementById('regCancel')?.addEventListener('click', () => {
   loginModal.classList.remove('show');
 });
 
-document.getElementById('adminTrigger')?.addEventListener('click', e => {
+document.getElementById('adminTrigger')?.addEventListener('click', async e => {
   e.preventDefault();
   if (sessionStorage.getItem('finora_admin_user')) {
     openAdmin();
-  } else {
-    switchTab('login');
-    loginModal.classList.add('show');
-    document.getElementById('adminUser').focus();
+    return;
   }
+  setModalMode('login');
+  loginModal.classList.add('show');
+  const admins = await getAdminList();
+  const hasAdmins = admins && Object.keys(admins).length > 0;
+  setupToggleWrap.style.display = hasAdmins ? 'none' : 'block';
+  document.getElementById('adminUser').focus();
 });
 
 document.getElementById('loginSubmit')?.addEventListener('click', async () => {
@@ -768,7 +820,7 @@ document.getElementById('loginSubmit')?.addEventListener('click', async () => {
     document.getElementById('adminUser').value='';
     document.getElementById('adminPass').value='';
     openAdmin();
-    showToast('Selamat datang, ' + u + '!');
+    window.showToast('Selamat datang, ' + u + '!');
   } else {
     err.textContent = 'Username atau password salah.';
     err.classList.add('show');
@@ -787,7 +839,7 @@ document.getElementById('regSubmit')?.addEventListener('click', async () => {
   if (!/^[a-zA-Z0-9_]+$/.test(u)) { err.textContent='Username hanya huruf, angka, underscore.'; err.classList.add('show'); return; }
   if (!p || p.length < 6) { err.textContent='Password minimal 6 karakter.'; err.classList.add('show'); return; }
   if (p !== p2) { err.textContent='Konfirmasi password tidak cocok.'; err.classList.add('show'); return; }
-  if (!firebaseReady) { err.textContent='Firebase belum dikonfigurasi. Hubungi developer.'; err.classList.add('show'); return; }
+  if (!firebaseReady) { err.textContent='Firebase belum dikonfigurasi.'; err.classList.add('show'); return; }
 
   const admins = await getAdminList();
   if (admins[u]) { err.textContent='Username sudah terdaftar. Pilih yang lain.'; err.classList.add('show'); return; }
@@ -797,7 +849,7 @@ document.getElementById('regSubmit')?.addEventListener('click', async () => {
     await saveAdminList(admins);
     ok.classList.add('show');
     setTimeout(() => {
-      switchTab('login');
+      setModalMode('login');
       document.getElementById('adminUser').value = u;
       document.getElementById('regUser').value='';
       document.getElementById('regPass').value='';
@@ -813,22 +865,77 @@ document.getElementById('adminViewSite')?.addEventListener('click', closeAdmin);
 document.getElementById('adminLogout')?.addEventListener('click', () => {
   sessionStorage.removeItem('finora_admin_user');
   closeAdmin();
-  showToast('Anda telah keluar dari mode admin.');
+  window.showToast('Anda telah keluar dari mode admin.');
 });
 
 /* =========================================================
-   TOAST
+   FORM KONTAK & SINKRONISASI CTA
    ========================================================= */
-let toastTimer;
-function showToast(msg, isErr=false){
-  const t = document.getElementById('toast');
-  if (!t) return;
-  t.textContent = msg;
-  t.classList.toggle('err', isErr);
-  t.classList.add('show');
-  clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => t.classList.remove('show'), 3000);
+const contactForm = document.getElementById('contactForm');
+const contactSubjectInput = document.getElementById('contactSubject');
+const contactSubmitBtn = document.getElementById('contactSubmit');
+const contactFeedback = document.getElementById('contactFeedback');
+
+document.querySelectorAll('[data-subject]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const subj = btn.getAttribute('data-subject');
+    if (contactSubjectInput && subj && !contactSubjectInput.value.trim()) {
+      contactSubjectInput.value = subj;
+    }
+  });
+});
+
+function setContactFeedback(msg, type){
+  if (!contactFeedback) return;
+  contactFeedback.textContent = msg;
+  contactFeedback.className = 'form-feedback show ' + (type === 'ok' ? 'ok' : 'err');
 }
+
+contactForm?.addEventListener('submit', async e => {
+  e.preventDefault();
+  contactFeedback.className = 'form-feedback';
+
+  const name = document.getElementById('contactName').value.trim();
+  const email = document.getElementById('contactEmail').value.trim();
+  const subject = contactSubjectInput.value.trim() || 'Pesan dari Website FINORATECH';
+  const message = document.getElementById('contactMessage').value.trim();
+
+  if (!name || !email || !message) {
+    setContactFeedback('Mohon lengkapi nama, email, dan isi pesan.', 'err');
+    return;
+  }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    setContactFeedback('Format alamat email belum valid.', 'err');
+    return;
+  }
+
+  contactSubmitBtn.disabled = true;
+  contactSubmitBtn.textContent = 'Mengirim...';
+
+  try {
+    if (firebaseReady) {
+      await push(ref(db, MESSAGES_KEY), {
+        name,
+        email,
+        subject,
+        message,
+        createdAt: new Date().toISOString()
+      });
+      contactForm.reset();
+      setContactFeedback('Pesan berhasil dikirim! Terima kasih telah menghubungi FINORATECH.', 'ok');
+      window.showToast('Pesan terkirim!');
+    } else {
+      throw new Error('Firebase tidak aktif');
+    }
+  } catch (err) {
+    const mailtoUrl = `mailto:finoratech6@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(`Nama: ${name}\nEmail: ${email}\n\n${message}`)}`;
+    setContactFeedback('Pengiriman langsung gagal; membuka aplikasi email Anda sebagai alternatif.', 'err');
+    window.location.href = mailtoUrl;
+  } finally {
+    contactSubmitBtn.disabled = false;
+    contactSubmitBtn.textContent = 'Kirim Pesan';
+  }
+});
 
 /* =========================================================
    FITUR UMUM
@@ -872,8 +979,15 @@ document.querySelectorAll('.faq-q').forEach(btn => {
   btn.addEventListener('click', () => {
     const item = btn.parentElement;
     const isOpen = item.classList.contains('open');
-    document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
-    if (!isOpen) item.classList.add('open');
+    document.querySelectorAll('.faq-item').forEach(i => {
+      i.classList.remove('open');
+      const q = i.querySelector('.faq-q');
+      if (q) q.setAttribute('aria-expanded', 'false');
+    });
+    if (!isOpen) {
+      item.classList.add('open');
+      btn.setAttribute('aria-expanded', 'true');
+    }
   });
 });
 
