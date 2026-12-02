@@ -187,22 +187,34 @@
   .faq-item.open .faq-a{max-height:200px}
   .faq-item.open .plus{transform:rotate(45deg)}
 
-  .contact-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:24px;align-items:start}
-  .form-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+  .contact-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:28px;align-items:start}
+  .form-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:28px}
+  .form-intro{margin-bottom:18px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+  .form-intro h3{font-size:1.1rem;margin-bottom:4px}
+  .form-intro p{font-size:.84rem;color:var(--muted)}
+  .topic-pills{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+  .topic-pill{padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--bg-2);color:var(--muted);font-family:inherit;font-size:.76rem;font-weight:500;cursor:pointer;transition:.2s}
+  .topic-pill:hover,.topic-pill.active{border-color:var(--accent);color:var(--text);background:rgba(79,140,255,.14)}
+  .form-row-2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
   .form{display:grid;gap:14px}
   .form-field{display:grid;gap:6px}
-  .form-field label{font-size:.82rem;font-weight:600;color:var(--muted)}
-  .form input,.form textarea{width:100%;padding:12px 16px;border-radius:12px;border:1px solid var(--line);background:var(--bg-2);color:var(--text);font-family:inherit;font-size:.88rem}
-  .form input:focus,.form textarea:focus{outline:none;border-color:var(--accent)}
+  .form-field label{font-size:.82rem;font-weight:600;color:var(--text)}
+  .form-hint{font-size:.74rem;color:var(--muted)}
+  .form input,.form textarea{width:100%;padding:12px 15px;border-radius:12px;border:1px solid var(--line);background:var(--bg-2);color:var(--text);font-family:inherit;font-size:.88rem;transition:border-color .2s,box-shadow .2s}
+  .form input:focus,.form textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(79,140,255,.16)}
+  .form-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:4px}
+  .form-note{font-size:.76rem;color:var(--muted)}
   .form-feedback{font-size:.83rem;line-height:1.5;border-radius:10px;display:none}
-  .form-feedback.show{display:block;padding:10px 14px}
+  .form-feedback.show{display:block;padding:11px 14px}
   .form-feedback.ok{background:rgba(34,197,94,.12);color:#4ade80;border:1px solid rgba(34,197,94,.3)}
   .form-feedback.err{background:rgba(239,68,68,.12);color:#ff8a8a;border:1px solid rgba(239,68,68,.3)}
-  .contact-info{display:grid;gap:12px}
-  .info-item{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
-  .info-item b{display:block;font-size:.78rem;color:var(--muted);margin-bottom:4px}
-  .info-item span,.info-item a{font-size:.9rem;color:var(--text);text-decoration:none}
+  .contact-info{display:grid;gap:14px}
+  .info-item{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+  .info-item b{display:block;font-size:.76rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:6px}
+  .info-item span,.info-item a{font-size:.92rem;font-weight:500;color:var(--text);text-decoration:none}
   .info-item a:hover{color:var(--accent-2)}
+  .info-item small{display:block;font-size:.78rem;color:var(--muted);margin-top:4px}
+  .info-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 
   footer{border-top:1px solid var(--line);padding:40px 0 28px;margin-top:40px}
   .footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:28px;margin-bottom:28px}
@@ -210,7 +222,7 @@
   footer a,.footer-doc-link{display:block;color:var(--muted);text-decoration:none;font-size:.83rem;margin-bottom:8px;transition:.2s;background:none;border:0;padding:0;text-align:left;cursor:pointer;font-family:inherit}
   footer a:hover,.footer-doc-link:hover{color:var(--accent-2)}
   .footer-bottom{border-top:1px solid var(--line);padding-top:20px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:.76rem;color:var(--muted)}
-  .badges{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+  .badges{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
   .badge{font-size:.68rem;font-weight:600;padding:5px 10px;border-radius:999px;border:1px solid var(--line);color:var(--muted);background:var(--card)}
   .admin-link{color:var(--muted);font-size:.75rem;text-decoration:none;border:1px dashed var(--line);padding:4px 10px;border-radius:8px;display:inline-block}
   .admin-link:hover{color:var(--accent-2);border-color:var(--accent)}
@@ -281,7 +293,7 @@
     .hero-text p{margin-left:auto;margin-right:auto}
     .hero-actions,.stats{justify-content:center;margin-left:auto;margin-right:auto}
     .phone{margin-top:20px}
-    .grid-3,.grid-2,.stats,.contact-grid,.news-grid{grid-template-columns:1fr}
+    .grid-3,.grid-2,.stats,.contact-grid,.form-row-2,.news-grid{grid-template-columns:1fr}
     .footer-grid{grid-template-columns:1fr 1fr}
     .nav-links{display:none;position:absolute;top:68px;left:0;right:0;flex-direction:column;gap:0;background:var(--bg-2);border-bottom:1px solid var(--line);padding:10px 0}
     .nav-links.open{display:flex}
@@ -502,37 +514,78 @@
 <section id="contact" class="container">
   <div class="section-head reveal">
     <span class="eyebrow">Kontak</span>
-    <h2>Hubungi FINORATECH</h2>
-    <p class="muted">Kirim pertanyaan, masukan, atau permintaan paket langsung ke tim kami.</p>
+    <h2>Ngobrol Langsung dengan Tim FINORATECH</h2>
+    <p class="muted">Punya pertanyaan soal produk, butuh bantuan teknis, atau ingin diskusi kerja sama? Tulis pesan singkat di bawah—kami baca setiap pesan yang masuk.</p>
   </div>
   <div class="contact-grid">
     <div class="form-card reveal">
+      <div class="form-intro">
+        <h3>Kirim Pesan</h3>
+        <p>Isi bagian yang diperlukan saja agar kami bisa merespons tepat sasaran.</p>
+      </div>
+
+      <div class="topic-pills" id="contactTopicPills" aria-label="Pilihan topik cepat">
+        <button type="button" class="topic-pill" data-topic="Pertanyaan Produk & Demo">Pertanyaan Produk</button>
+        <button type="button" class="topic-pill" data-topic="Minat Paket Pro / Bisnis">Paket & Harga</button>
+        <button type="button" class="topic-pill" data-topic="Kerja Sama & Kemitraan">Kerja Sama</button>
+        <button type="button" class="topic-pill" data-topic="Laporan Kendala / Masukan">Masukan</button>
+      </div>
+
       <form class="form" id="contactForm" novalidate>
-        <div class="form-field">
-          <label for="contactName">Nama Lengkap</label>
-          <input type="text" id="contactName" name="name" placeholder="Contoh: Rina Wijaya" required>
+        <div class="form-row-2">
+          <div class="form-field">
+            <label for="contactName">Nama Anda</label>
+            <input type="text" id="contactName" name="name" placeholder="Nama lengkap atau panggilan" required>
+          </div>
+          <div class="form-field">
+            <label for="contactEmail">Email Balasan</label>
+            <input type="email" id="contactEmail" name="email" placeholder="nama@contoh.com" required>
+          </div>
         </div>
         <div class="form-field">
-          <label for="contactEmail">Alamat Email</label>
-          <input type="email" id="contactEmail" name="email" placeholder="nama@email.com" required>
+          <label for="contactSubject">Topik Pesan</label>
+          <input type="text" id="contactSubject" name="subject" placeholder="Contoh: Tanya fitur ShiftKu atau Paket Pro">
         </div>
         <div class="form-field">
-          <label for="contactSubject">Subjek</label>
-          <input type="text" id="contactSubject" name="subject" placeholder="Contoh: Pertanyaan Paket Pro / Kerja Sama">
+          <label for="contactMessage">Ceritakan Kebutuhan Anda</label>
+          <textarea id="contactMessage" name="message" rows="4" placeholder="Tuliskan pertanyaan, konteks kebutuhan, atau rencana Anda..." required></textarea>
+          <span class="form-hint">Sertakan nama aplikasi Finora jika pesan berkaitan dengan produk tertentu.</span>
         </div>
-        <div class="form-field">
-          <label for="contactMessage">Pesan</label>
-          <textarea id="contactMessage" name="message" rows="5" placeholder="Tuliskan pesan Anda..." required></textarea>
+        <div class="form-foot">
+          <span class="form-note">Estimasi balasan: Senin–Jumat, 09.00–18.00 WIB</span>
+          <button type="submit" id="contactSubmit" class="btn btn-primary">Kirim Pesan</button>
         </div>
-        <button type="submit" id="contactSubmit" class="btn btn-primary">Kirim Pesan</button>
         <div id="contactFeedback" class="form-feedback" role="status" aria-live="polite"></div>
       </form>
     </div>
+
     <div class="contact-info reveal">
-      <div class="info-item"><b>Email</b><a href="mailto:finoratech6@gmail.com">finoratech6@gmail.com</a></div>
-      <div class="info-item"><b>Dukungan AI</b><span>24/7 melalui FinoraAI</span></div>
-      <div class="info-item"><b>Dukungan Manusia</b><span>Senin–Jumat, 09.00–18.00 WIB</span></div>
-      <div class="badges"><span class="badge">🔒 SSL Secured</span><span class="badge">🛡️ Data Terenkripsi</span></div>
+      <div class="info-item">
+        <b>Email Resmi</b>
+        <a href="mailto:finoratech6@gmail.com">finoratech6@gmail.com</a>
+        <small>Cocok untuk diskusi detail, lampiran, atau komunikasi langsung.</small>
+        <div class="info-actions">
+          <button type="button" class="btn btn-ghost btn-sm" id="copyOfficialEmailBtn">Salin Alamat Email</button>
+        </div>
+      </div>
+      <div class="info-item">
+        <b>Jam Balasan Tim</b>
+        <span>Senin – Jumat · 09.00 – 18.00 WIB</span>
+        <small>Pesan di luar jam kerja tetap tercatat dan dibalas pada hari kerja berikutnya.</small>
+      </div>
+      <div class="info-item">
+        <b>Butuh Jawaban Cepat?</b>
+        <span>Coba Demo atau Cek FAQ</span>
+        <small>Beberapa pertanyaan umum soal keamanan data, paket gratis, dan integrasi akun sudah terjawab di halaman ini.</small>
+        <div class="info-actions">
+          <a href="#demo" class="btn btn-ghost btn-sm">Coba Demo</a>
+          <a href="#faq" class="btn btn-ghost btn-sm">Baca FAQ</a>
+        </div>
+      </div>
+      <div class="badges">
+        <span class="badge">🔒 Koneksi Aman</span>
+        <span class="badge">🛡️ Privasi Terjaga</span>
+      </div>
     </div>
   </div>
 </section>
@@ -1193,6 +1246,27 @@ document.querySelectorAll('[data-subject]').forEach(btn => {
   });
 });
 
+document.querySelectorAll('#contactTopicPills .topic-pill').forEach(pill => {
+  pill.addEventListener('click', () => {
+    document.querySelectorAll('#contactTopicPills .topic-pill').forEach(p => p.classList.remove('active'));
+    pill.classList.add('active');
+    const topic = pill.dataset.topic || '';
+    if (contactSubjectInput && topic) {
+      contactSubjectInput.value = topic;
+      contactSubjectInput.focus();
+    }
+  });
+});
+
+document.getElementById('copyOfficialEmailBtn')?.addEventListener('click', async () => {
+  try {
+    await navigator.clipboard.writeText('finoratech6@gmail.com');
+    window.showToast('Email finoratech6@gmail.com disalin.');
+  } catch (e) {
+    window.showToast('Salin manual: finoratech6@gmail.com', true);
+  }
+});
+
 function setContactFeedback(msg, type){
   if (!contactFeedback) return;
   contactFeedback.textContent = msg;
@@ -1230,6 +1304,7 @@ contactForm?.addEventListener('submit', async e => {
         createdAt: new Date().toISOString()
       });
       contactForm.reset();
+      document.querySelectorAll('#contactTopicPills .topic-pill').forEach(p => p.classList.remove('active'));
       setContactFeedback('Pesan berhasil dikirim! Terima kasih telah menghubungi FINORATECH.', 'ok');
       window.showToast('Pesan terkirim!');
     } else {
