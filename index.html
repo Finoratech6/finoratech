@@ -4,387 +4,481 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>FINORATECH — Satu Ekosistem. Tujuh Aplikasi.</title>
-<meta name="description" content="FINORATECH menyatukan keuangan, AI, catatan, shift kerja, pembelajaran, dan tools digital.">
+<meta name="description" content="FINORATECH menyatukan keuangan, asisten kerja, catatan, shift kerja, pembelajaran, dan tools digital.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="id_ID">
 <meta property="og:title" content="FINORATECH — Satu Ekosistem. Tujuh Aplikasi.">
-<meta property="og:description" content="FINORATECH menyatukan keuangan, AI, catatan, shift kerja, pembelajaran, dan tools digital dalam satu pengalaman yang mulus dan aman.">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%2311131a'/><text x='50' y='68' font-size='55' text-anchor='middle' fill='white' font-family='Arial' font-weight='bold'>F</text></svg>">
+<meta property="og:description" content="Satu rumah digital untuk keuangan, catatan, shift kerja, pembelajaran, dan utilitas harian.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230b0c10'/><text x='50' y='68' font-size='55' text-anchor='middle' fill='white' font-family='Arial' font-weight='bold'>F</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
   :root{
     --bg:#050507;
-    --bg-2:#0c0d12;
-    --card:rgba(255,255,255,.032);
+    --bg-2:#0d0e12;
+    --surface:#111217;
+    --surface-hover:#171920;
     --line:rgba(255,255,255,.11);
-    --text:#f5f7fa;
-    --muted:#9aa1b0;
-    --accent:#e2e8f0;
-    --accent-2:#ffffff;
-    --accent-3:#7dd3fc;
-    --btn-ink:#06070a;
-    --radius:18px;
-    --maxw:1180px;
+    --text:#f5f6f8;
+    --muted:#969ca8;
+    --accent:#ffffff;
+    --accent-soft:#cbd5e1;
+    --btn-ink:#07080b;
+    --light-bg:#f2f2f0;
+    --light-card:#e7e7e4;
+    --light-text:#111215;
+    --light-muted:#545861;
+    --light-line:rgba(17,18,21,.12);
+    --radius:20px;
+    --maxw:1120px;
+    --ease-out:cubic-bezier(.16,1,.3,1);
     --ease-smooth:cubic-bezier(.22,1,.36,1);
-    --ease-drop:cubic-bezier(.16,1,.3,1);
   }
   [data-theme="light"]{
-    --bg:#eef1f5;
+    --bg:#f2f2f0;
     --bg-2:#ffffff;
-    --card:#f8f9fb;
-    --line:rgba(15,18,25,.14);
-    --text:#0d0f14;
-    --muted:#4b5262;
-    --accent:#141720;
-    --accent-2:#090b10;
-    --accent-3:#2563eb;
+    --surface:#e7e7e4;
+    --surface-hover:#dfdfd9;
+    --line:rgba(17,18,21,.13);
+    --text:#111215;
+    --muted:#525660;
+    --accent:#111215;
+    --accent-soft:#334155;
     --btn-ink:#ffffff;
   }
+
   *{margin:0;padding:0;box-sizing:border-box}
   html{scroll-behavior:smooth}
-  body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.65;overflow-x:hidden;transition:background .35s var(--ease-smooth),color .35s var(--ease-smooth)}
-  body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
-    background:radial-gradient(640px 420px at 14% -6%, rgba(255,255,255,.065), transparent 62%),
-      radial-gradient(620px 420px at 88% 0%, rgba(125,211,252,.055), transparent 60%),
-      radial-gradient(840px 520px at 50% 100%, rgba(255,255,255,.03), transparent 65%);
-    animation:ambientShift 14s ease-in-out infinite alternate}
-  [data-theme="light"] body::before{
-    background:radial-gradient(640px 420px at 14% -6%, rgba(15,23,42,.055), transparent 62%),
-      radial-gradient(620px 420px at 88% 0%, rgba(37,99,235,.05), transparent 60%),
-      radial-gradient(840px 520px at 50% 100%, rgba(15,23,42,.03), transparent 65%);
-    opacity:.9
-  }
-  @keyframes ambientShift{
-    0%{transform:translate3d(0,0,0) scale(1)}
-    100%{transform:translate3d(0,-12px,0) scale(1.02)}
+  body{
+    font-family:'Inter',system-ui,sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    line-height:1.6;
+    overflow-x:hidden;
+    transition:background .35s var(--ease-smooth),color .35s var(--ease-smooth);
   }
   .container{max-width:var(--maxw);margin:0 auto;padding:0 22px}
-  section{padding:88px 0}
-  h1,h2,h3{line-height:1.18;letter-spacing:-.025em}
-  h2{font-size:clamp(1.65rem,3.3vw,2.45rem);margin-bottom:12px}
-  .section-head{max-width:720px;margin-bottom:36px}
-  .eyebrow{display:inline-block;font-size:.75rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-2);margin-bottom:14px;padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:var(--card)}
+  section{padding:76px 0;position:relative}
+  h1,h2,h3{line-height:1.12;letter-spacing:-.03em}
+  h2{font-size:clamp(1.85rem,4vw,2.85rem);font-weight:700;margin-bottom:14px}
+  .section-head{max-width:680px;margin:0 auto 40px;text-align:center}
+  .section-head.left{margin-left:0;margin-right:auto;text-align:left}
+  .eyebrow{
+    display:inline-block;
+    font-size:.72rem;
+    font-weight:700;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--muted);
+    margin-bottom:14px;
+    padding:5px 12px;
+    border:1px solid var(--line);
+    border-radius:8px;
+    background:var(--surface);
+  }
   .muted{color:var(--muted)}
-  #progress{position:fixed;top:0;left:0;height:3px;width:0;z-index:200;background:linear-gradient(90deg,var(--muted),var(--accent-2),var(--accent-3));transition:width .12s linear}
+  #progress{position:fixed;top:0;left:0;height:2px;width:0;z-index:200;background:var(--accent);transition:width .1s linear}
 
-  header{position:sticky;top:0;z-index:100;background:rgba(5,5,7,.82);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
-  [data-theme="light"] header{background:rgba(238,241,245,.88)}
-  .nav{display:flex;align-items:center;justify-content:space-between;height:68px;gap:14px}
-  .logo{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.05em;font-size:1.05rem;text-decoration:none;color:inherit}
-  .logo .dot{width:26px;height:26px;border-radius:8px;background:linear-gradient(135deg,#ffffff,#94a3b8);box-shadow:0 0 16px rgba(255,255,255,.18);transition:transform .35s var(--ease-smooth)}
-  [data-theme="light"] .logo .dot{background:linear-gradient(135deg,#0d0f14,#334155);box-shadow:0 0 14px rgba(13,15,20,.16)}
+  /* Header rapat & tegas seperti referensi */
+  header{
+    position:sticky;top:0;z-index:100;
+    background:rgba(5,5,7,.86);
+    backdrop-filter:blur(16px);
+    border-bottom:1px solid var(--line);
+  }
+  [data-theme="light"] header{background:rgba(242,242,240,.9)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:64px;gap:14px}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.03em;font-size:1.05rem;text-decoration:none;color:inherit}
+  .logo .dot{width:24px;height:24px;border-radius:7px;background:var(--accent);transition:transform .3s var(--ease-smooth)}
   .logo:hover .dot{transform:rotate(-8deg) scale(1.06)}
-  .nav-links{display:flex;gap:24px;list-style:none;margin-left:auto}
-  .nav-links a{color:var(--muted);text-decoration:none;font-size:.9rem;font-weight:500;transition:color .25s var(--ease-smooth);position:relative;padding:4px 0}
+  .nav-links{display:flex;gap:22px;list-style:none;margin-left:auto}
+  .nav-links a{color:var(--muted);text-decoration:none;font-size:.88rem;font-weight:500;transition:color .2s;position:relative;padding:4px 0}
   .nav-links a:hover,.nav-links a.active{color:var(--text)}
-  .nav-links a.active::after{content:"";position:absolute;bottom:-4px;left:0;right:0;height:2px;border-radius:2px;background:var(--accent-2)}
-  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 20px;border-radius:12px;font-weight:600;font-size:.88rem;text-decoration:none;transition:transform .28s var(--ease-smooth),box-shadow .28s var(--ease-smooth),border-color .25s,color .25s,background .25s;border:1px solid transparent;cursor:pointer;font-family:inherit}
-  .btn-primary{background:var(--accent-2);color:var(--btn-ink);border-color:var(--line);box-shadow:0 8px 24px rgba(0,0,0,.28)}
-  .btn-primary:hover:not(:disabled){transform:translateY(-2px) scale(1.01);box-shadow:0 12px 30px rgba(0,0,0,.38)}
-  .btn:active:not(:disabled){transform:translateY(0) scale(.99)}
-  .btn:disabled{opacity:.6;cursor:not-allowed}
-  .btn-ghost{background:var(--card);border-color:var(--line);color:var(--text)}
-  .btn-ghost:hover{border-color:var(--accent-2);color:var(--accent-2);transform:translateY(-2px)}
-  .btn-danger{background:rgba(239,68,68,.15);border:1px solid rgba(239,68,68,.4);color:#ff8a8a}
+  .nav-links a.active::after{content:"";position:absolute;bottom:-4px;left:0;right:0;height:2px;background:var(--accent)}
+
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    padding:12px 24px;border-radius:999px;font-weight:600;font-size:.86rem;
+    letter-spacing:.02em;text-decoration:none;
+    transition:transform .28s var(--ease-smooth),box-shadow .28s,background .25s,border-color .25s,color .25s;
+    border:1px solid transparent;cursor:pointer;font-family:inherit;
+  }
+  .btn-primary{background:var(--accent);color:var(--btn-ink);border-color:var(--accent)}
+  .btn-primary:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 12px 30px rgba(0,0,0,.35)}
+  .btn:active:not(:disabled){transform:translateY(0) scale(.98)}
+  .btn:disabled{opacity:.55;cursor:not-allowed}
+  .btn-ghost{background:transparent;border-color:var(--line);color:var(--text)}
+  .btn-ghost:hover{border-color:var(--accent);transform:translateY(-2px)}
+  .btn-danger{background:rgba(239,68,68,.15);border:1px solid rgba(239,68,68,.4);color:#ff8a8a;border-radius:10px}
   .btn-danger:hover{background:rgba(239,68,68,.25)}
-  [data-theme="light"] .btn-danger{color:#b91c1c;background:rgba(220,38,38,.1);border-color:rgba(220,38,38,.32)}
-  .btn-sm{padding:7px 14px;font-size:.8rem;border-radius:9px}
-  .theme-toggle{width:40px;height:40px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--text);cursor:pointer;font-size:1.1rem;display:grid;place-items:center;transition:transform .28s var(--ease-smooth),border-color .25s}
-  .theme-toggle:hover{border-color:var(--accent-2);transform:rotate(12deg)}
-  .menu-toggle{display:none;background:none;border:0;color:var(--text);font-size:1.5rem;cursor:pointer}
+  .btn-sm{padding:7px 14px;font-size:.78rem;border-radius:999px}
+  .theme-toggle{width:38px;height:38px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--text);cursor:pointer;font-size:1rem;display:grid;place-items:center;transition:transform .25s,border-color .25s}
+  .theme-toggle:hover{border-color:var(--accent);transform:rotate(12deg)}
+  .menu-toggle{display:none;background:none;border:1px solid var(--line);border-radius:999px;padding:6px 14px;color:var(--text);font-size:.82rem;font-weight:600;cursor:pointer;font-family:inherit}
 
-  .hero{padding:88px 0 64px;position:relative}
-  .hero-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:50px;align-items:center}
-  .hero-text h1{font-size:clamp(2.05rem,4.6vw,3.25rem);font-weight:800;margin-bottom:18px}
-  .grad{background:linear-gradient(135deg,#ffffff,#cbd5e1 55%,#7dd3fc);-webkit-background-clip:text;background-clip:text;color:transparent}
-  [data-theme="light"] .grad{background:linear-gradient(135deg,#090b10,#334155 60%,#1d4ed8);-webkit-background-clip:text;background-clip:text;color:transparent}
-  .hero-text p{max-width:560px;color:var(--muted);font-size:1.02rem;margin-bottom:28px}
-  .hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:32px}
-  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;max-width:500px}
-  .stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 12px;text-align:center;transition:transform .35s var(--ease-smooth),border-color .3s}
-  .stat:hover{transform:translateY(-4px);border-color:var(--accent-2)}
-  .stat b{display:block;font-size:1.35rem;color:var(--accent-2)}
-  .stat span{font-size:.75rem;color:var(--muted)}
-  .live-pill{display:inline-flex;align-items:center;gap:8px;font-size:.8rem;color:var(--muted);margin-bottom:20px;padding:6px 14px;border:1px solid var(--line);border-radius:999px;background:var(--card)}
-  .pulse{width:8px;height:8px;border-radius:50%;background:#22c55e;animation:pulse 1.8s infinite}
-  @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(34,197,94,.6)}50%{box-shadow:0 0 0 8px rgba(34,197,94,0)}}
+  /* Hero rapat langsung ke inti, tanpa jarak kosong berlebih */
+  .hero{padding:36px 0 64px;text-align:center}
+  .hero-center{max-width:780px;margin:0 auto}
+  .hero h1{
+    font-size:clamp(2.35rem,6.4vw,4.35rem);
+    font-weight:700;
+    letter-spacing:-.04em;
+    line-height:1.06;
+    margin-bottom:24px;
+  }
+  .hero-sub{
+    max-width:560px;
+    margin:0 auto 28px;
+    color:var(--muted);
+    font-size:clamp(.98rem,1.6vw,1.12rem);
+    line-height:1.6;
+  }
+  .hero-sub strong{color:var(--text);font-weight:600}
+  .hero-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-bottom:36px}
 
-  .phone-wrap{display:grid;place-items:center;position:relative}
-  .phone{width:260px;height:520px;border-radius:38px;border:8px solid #222632;background:linear-gradient(160deg,#090a0f,#141720);position:relative;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.55);animation:float 6.5s var(--ease-smooth) infinite}
-  [data-theme="light"] .phone{border-color:#cbd2de;background:linear-gradient(160deg,#11141c,#1e2432);box-shadow:0 28px 65px rgba(15,23,42,.22)}
-  @keyframes float{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(0,-14px,0)}}
-  .phone::before{content:"";position:absolute;top:0;left:50%;transform:translateX(-50%);width:110px;height:22px;background:#050609;border-radius:0 0 14px 14px;z-index:2}
-  .phone-screen{padding:44px 16px 16px;height:100%;display:flex;flex-direction:column;gap:12px}
-  .ps-header{display:flex;justify-content:space-between;align-items:center}
-  .ps-header b{font-size:.85rem;color:#f5f7fa}
-  .ps-header span{font-size:.65rem;color:#93c5fd}
-  .ps-balance{background:linear-gradient(135deg,#1e2433,#0e1118);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:16px;color:#fff}
-  .ps-balance small{font-size:.62rem;color:#cbd5e1;display:block}
-  .ps-balance b{font-size:1.15rem;display:block;margin-top:2px;color:#ffffff}
-  .ps-row{display:flex;gap:8px}
-  .ps-chip{flex:1;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:10px;padding:9px 10px;font-size:.62rem;color:#9aa1b0}
-  .ps-chip b{display:block;color:#f5f7fa;font-size:.75rem;margin-top:2px}
-  .ps-list{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:8px}
-  .ps-item{display:flex;justify-content:space-between;align-items:center;font-size:.66rem;color:#dbe1ee}
-  .ps-item i{width:22px;height:22px;border-radius:8px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.14);display:grid;place-items:center;font-style:normal;font-size:.62rem;margin-right:8px}
-  .ps-item .l{display:flex;align-items:center}
-  .ps-item .r{color:#4ade80;font-weight:700}
-  .ps-item .r.min{color:#ff8a8a}
-  .glow-orb{position:absolute;border-radius:50%;filter:blur(64px);opacity:.28;z-index:-1}
-  .orb1{width:220px;height:220px;background:#ffffff;top:-30px;right:-40px}
-  .orb2{width:180px;height:180px;background:#64748b;bottom:-20px;left:-30px}
-  [data-theme="light"] .glow-orb{opacity:.14}
+  /* Kata-kata animasi blur-ke-tajam saat masuk & scroll */
+  .blur-word{
+    display:inline-block;
+    opacity:0;
+    filter:blur(14px);
+    transform:translate3d(0,18px,0) scale(.97);
+    animation:wordUnblur .85s var(--ease-out) forwards;
+    animation-delay:var(--wd,0ms);
+  }
+  @keyframes wordUnblur{
+    to{
+      opacity:1;
+      filter:blur(0);
+      transform:translate3d(0,0,0) scale(1);
+    }
+  }
 
-  .grid{display:grid;gap:18px}
+  /* Preview App Terpadu di Hero (mirip kartu preview di video) */
+  .hero-stage{
+    max-width:740px;
+    margin:0 auto 34px;
+    background:var(--bg-2);
+    border:1px solid var(--line);
+    border-radius:24px;
+    padding:18px;
+    text-align:left;
+    box-shadow:0 30px 80px rgba(0,0,0,.55);
+    will-change:transform;
+  }
+  .stage-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+  .stage-tab{
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:12px 14px;
+    color:var(--muted);
+    text-align:left;
+    cursor:pointer;
+    font-family:inherit;
+    transition:border-color .25s,background .25s,color .25s,transform .25s var(--ease-smooth);
+  }
+  .stage-tab:hover,.stage-tab.active{
+    border-color:var(--accent);
+    color:var(--text);
+    background:var(--surface-hover);
+    transform:translateY(-2px);
+  }
+  .stage-tab b{display:block;font-size:.82rem;margin-bottom:3px;color:var(--text)}
+  .stage-tab span{display:block;font-size:.72rem;line-height:1.35}
+  .stage-body{
+    background:var(--bg);
+    border:1px solid var(--line);
+    border-radius:16px;
+    padding:18px;
+    min-height:146px;
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+    transition:opacity .28s var(--ease-smooth),filter .28s var(--ease-smooth),transform .28s var(--ease-smooth);
+  }
+  .stage-body.switching{opacity:.15;filter:blur(8px);transform:translateY(6px)}
+  .stage-badge{
+    display:inline-flex;align-items:center;gap:8px;
+    font-size:.74rem;font-weight:600;color:var(--accent-soft);margin-bottom:10px;
+  }
+  .stage-badge i{width:8px;height:8px;border-radius:50%;background:#22c55e;display:inline-block}
+  .stage-metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  .stage-metric{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px}
+  .stage-metric small{display:block;font-size:.7rem;color:var(--muted)}
+  .stage-metric b{display:block;font-size:1.05rem;margin-top:2px;color:var(--text)}
+
+  /* Kartu interaktif gaya video */
+  .grid{display:grid;gap:16px}
   .grid-3{grid-template-columns:repeat(3,1fr)}
   .grid-2{grid-template-columns:repeat(2,1fr)}
-  .product-filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}
-  .filter-btn{padding:8px 15px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--muted);font-family:inherit;font-size:.8rem;font-weight:600;cursor:pointer;transition:transform .24s var(--ease-smooth),border-color .24s,color .24s,background .24s}
-  .filter-btn:hover,.filter-btn.active{border-color:var(--accent-2);color:var(--btn-ink);background:var(--accent-2);transform:translateY(-2px)}
+  .product-filters{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:26px}
+  .filter-btn{
+    padding:8px 16px;border-radius:999px;border:1px solid var(--line);
+    background:var(--surface);color:var(--muted);font-family:inherit;
+    font-size:.8rem;font-weight:600;cursor:pointer;
+    transition:transform .24s var(--ease-smooth),border-color .24s,color .24s,background .24s;
+  }
+  .filter-btn:hover,.filter-btn.active{border-color:var(--accent);color:var(--btn-ink);background:var(--accent);transform:translateY(-2px)}
 
-  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px;transition:transform .42s var(--ease-smooth),border-color .35s var(--ease-smooth),box-shadow .42s var(--ease-smooth);position:relative;overflow:hidden;display:flex;flex-direction:column}
-  [data-theme="light"] .card{box-shadow:0 4px 18px rgba(15,23,42,.04)}
-  .card::after{content:"";position:absolute;inset:0;background:radial-gradient(380px circle at 50% 0%, rgba(255,255,255,.08), transparent 65%);opacity:0;transition:opacity .4s var(--ease-smooth);pointer-events:none}
-  [data-theme="light"] .card::after{background:radial-gradient(380px circle at 50% 0%, rgba(15,23,42,.05), transparent 65%)}
-  .card:hover{transform:translateY(-7px);border-color:var(--accent-2);box-shadow:0 22px 48px rgba(0,0,0,.32)}
-  [data-theme="light"] .card:hover{box-shadow:0 18px 36px rgba(15,23,42,.1)}
-  .card:hover::after{opacity:1}
-  .card:hover .card-thumb{transform:scale(1.03)}
-  .card .icon{font-size:1.6rem;margin-bottom:12px;display:inline-block;transition:transform .35s var(--ease-smooth)}
-  .card:hover .icon{transform:translateY(-3px) scale(1.06)}
-  .card h3{font-size:1.05rem;margin-bottom:8px}
-  .card p{color:var(--muted);font-size:.88rem}
-  .card .tag{display:inline-block;margin-top:12px;font-size:.7rem;font-weight:700;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.08);color:var(--accent-2);border:1px solid var(--line)}
-  .card .tag.soon{background:rgba(148,163,184,.12);color:var(--muted);border-color:var(--line)}
-  .card-actions{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:auto;padding-top:14px;position:relative;z-index:1}
-  .card-link{display:inline-flex;align-items:center;gap:6px;font-size:.84rem;font-weight:600;color:var(--accent-2);text-decoration:none;transition:gap .25s var(--ease-smooth);background:none;border:0;padding:0;cursor:pointer;font-family:inherit}
+  .card{
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:26px;
+    transition:transform .42s var(--ease-smooth),border-color .3s,background .3s,box-shadow .42s var(--ease-smooth);
+    position:relative;
+    overflow:hidden;
+    display:flex;
+    flex-direction:column;
+  }
+  .card:hover{
+    transform:translateY(-6px);
+    border-color:var(--accent);
+    background:var(--surface-hover);
+    box-shadow:0 24px 50px rgba(0,0,0,.35);
+  }
+  .card-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+  .card h3{font-size:1.12rem;font-weight:700}
+  .pill-tag{
+    font-size:.66rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+    padding:4px 9px;border-radius:6px;border:1px solid var(--line);
+    background:rgba(255,255,255,.04);color:var(--muted);white-space:nowrap;
+  }
+  .card p{color:var(--muted);font-size:.9rem;line-height:1.58}
+  .card-actions{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:auto;padding-top:18px}
+  .card-link{display:inline-flex;align-items:center;gap:6px;font-size:.84rem;font-weight:600;color:var(--text);text-decoration:none;transition:gap .25s var(--ease-smooth);background:none;border:0;padding:0;cursor:pointer;font-family:inherit}
   .card-link:hover{gap:11px}
-  .card-thumb{height:120px;border-radius:12px;margin-bottom:14px;display:grid;place-items:center;font-size:2.4rem;position:relative;overflow:hidden;border:1px solid var(--line);background:linear-gradient(135deg,rgba(255,255,255,.07),rgba(148,163,184,.04));transition:transform .45s var(--ease-smooth)}
-  [data-theme="light"] .card-thumb{background:linear-gradient(135deg,#e5e9f0,#f8f9fb)}
 
-  .demo-panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;max-width:720px;margin:0 auto;transition:transform .38s var(--ease-smooth),border-color .3s}
-  .demo-panel:hover{transform:translateY(-4px);border-color:var(--accent-2)}
+  /* Blok Abu-Abu Terang di Tengah Halaman (mirip transisi layar putih/abu-abu di video) */
+  .light-band{
+    background:var(--light-bg);
+    color:var(--light-text);
+    border-radius:30px;
+    padding:68px 0;
+    margin:18px 0;
+    box-shadow:0 -18px 60px rgba(0,0,0,.35);
+  }
+  .light-band h2,.light-band h3{color:var(--light-text)}
+  .light-band .muted{color:var(--light-muted)}
+  .light-band .eyebrow{background:#e3e3df;border-color:var(--light-line);color:var(--light-muted)}
+  .light-card{
+    background:var(--light-card);
+    border:1px solid var(--light-line);
+    border-radius:20px;
+    padding:26px;
+    transition:transform .38s var(--ease-smooth),background .28s,border-color .28s,box-shadow .38s var(--ease-smooth);
+  }
+  .light-card:hover{
+    transform:translateY(-6px);
+    background:#dfdfd9;
+    border-color:rgba(17,18,21,.28);
+    box-shadow:0 20px 44px rgba(17,18,21,.08);
+  }
+  .step-num{
+    display:inline-flex;align-items:center;gap:8px;
+    font-size:.78rem;font-weight:700;color:var(--light-muted);
+    margin-bottom:10px;letter-spacing:.05em;
+  }
+  .step-num::after{content:"";width:14px;height:1.5px;background:var(--light-muted);display:inline-block}
+  .light-band .btn-dark{background:#111215;color:#ffffff;border-color:#111215}
+  .light-band .btn-dark:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(17,18,21,.22)}
+
+  /* Demo Panel & Kalkulator */
+  .demo-panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;transition:transform .38s var(--ease-smooth),border-color .3s}
+  .demo-panel:hover{transform:translateY(-4px);border-color:var(--accent)}
   .demo-head{padding:14px 18px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px;font-size:.85rem;font-weight:600}
-  .chat{height:260px;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px}
-  .msg{max-width:80%;padding:10px 14px;border-radius:14px;font-size:.85rem;line-height:1.5;animation:msgPop .28s var(--ease-drop) both}
-  @keyframes msgPop{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:none}}
+  .pulse{width:8px;height:8px;border-radius:50%;background:#22c55e;animation:pulse 1.8s infinite}
+  @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(34,197,94,.6)}50%{box-shadow:0 0 0 8px rgba(34,197,94,0)}}
+  .chat{height:240px;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px}
+  .msg{max-width:82%;padding:10px 14px;border-radius:14px;font-size:.85rem;line-height:1.5;animation:wordUnblur .32s var(--ease-out) both}
   .msg.bot{background:var(--bg-2);border:1px solid var(--line);align-self:flex-start;border-bottom-left-radius:4px}
-  .msg.user{background:var(--accent-2);color:var(--btn-ink);font-weight:500;align-self:flex-end;border-bottom-right-radius:4px}
+  .msg.user{background:var(--accent);color:var(--btn-ink);font-weight:500;align-self:flex-end;border-bottom-right-radius:4px}
   .chat-input{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line)}
   .chat-input input{flex:1;padding:10px 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg-2);color:var(--text);font-family:inherit;font-size:.85rem}
-  .chat-input input:focus{outline:none;border-color:var(--accent-2)}
-  .chat-input button{padding:10px 16px;border-radius:10px;border:0;background:var(--accent-2);color:var(--btn-ink);font-weight:600;font-size:.85rem;cursor:pointer;font-family:inherit;transition:transform .22s var(--ease-smooth)}
-  .chat-input button:hover{transform:translateY(-1px)}
+  .chat-input input:focus{outline:none;border-color:var(--accent)}
+  .chat-input button{padding:10px 16px;border-radius:10px;border:0;background:var(--accent);color:var(--btn-ink);font-weight:600;font-size:.85rem;cursor:pointer;font-family:inherit}
 
-  .calc{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px;max-width:520px;margin:0 auto;transition:transform .38s var(--ease-smooth),border-color .3s}
-  .calc:hover{transform:translateY(-4px);border-color:var(--accent-2)}
+  .calc{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;transition:transform .38s var(--ease-smooth),border-color .3s}
+  .calc:hover{transform:translateY(-4px);border-color:var(--accent)}
   .calc label{display:block;font-size:.8rem;color:var(--muted);margin:12px 0 6px;font-weight:600}
   .calc input{width:100%;padding:11px 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg-2);color:var(--text);font-family:inherit;font-size:.9rem}
-  .calc input:focus{outline:none;border-color:var(--accent-2)}
+  .calc input:focus{outline:none;border-color:var(--accent)}
   .calc-result{margin-top:16px;padding:16px;border-radius:12px;background:var(--bg-2);border:1px solid var(--line)}
   .calc-result small{font-size:.72rem;color:var(--muted);display:block}
-  .calc-result b{font-size:1.4rem;color:var(--accent-2)}
+  .calc-result b{font-size:1.4rem;color:var(--text)}
 
-  .learn-panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-top:20px}
+  /* FinoraLearn Demo */
+  .learn-panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-top:18px}
   .learn-top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:18px}
   .learn-tracks{display:flex;gap:8px;flex-wrap:wrap}
-  .track-btn{padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg-2);color:var(--muted);font-family:inherit;font-size:.8rem;font-weight:600;cursor:pointer;transition:transform .24s var(--ease-smooth),border-color .24s,color .24s,background .24s}
-  .track-btn:hover,.track-btn.active{border-color:var(--accent-2);color:var(--btn-ink);background:var(--accent-2);transform:translateY(-2px)}
+  .track-btn{padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg-2);color:var(--muted);font-family:inherit;font-size:.8rem;font-weight:600;cursor:pointer;transition:all .22s}
+  .track-btn:hover,.track-btn.active{border-color:var(--accent);color:var(--btn-ink);background:var(--accent)}
   .learn-progress-wrap{margin-bottom:18px}
   .learn-progress-meta{display:flex;justify-content:space-between;font-size:.78rem;color:var(--muted);margin-bottom:6px}
   .learn-bar{height:8px;border-radius:999px;background:var(--bg-2);border:1px solid var(--line);overflow:hidden}
-  .learn-bar-fill{height:100%;width:0;background:linear-gradient(90deg,var(--muted),var(--accent-2),var(--accent-3));transition:width .38s var(--ease-smooth)}
+  .learn-bar-fill{height:100%;width:0;background:var(--accent);transition:width .38s var(--ease-smooth)}
   .quiz-box{background:var(--bg-2);border:1px solid var(--line);border-radius:14px;padding:20px}
   .quiz-q{font-size:1rem;font-weight:700;margin-bottom:14px}
   .quiz-options{display:grid;gap:10px}
-  .quiz-opt{width:100%;text-align:left;padding:12px 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--text);font-family:inherit;font-size:.86rem;cursor:pointer;transition:transform .22s var(--ease-smooth),border-color .22s,background .22s}
-  .quiz-opt:hover:not(:disabled){border-color:var(--accent-2);transform:translateX(4px)}
+  .quiz-opt{width:100%;text-align:left;padding:12px 14px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--text);font-family:inherit;font-size:.86rem;cursor:pointer;transition:transform .22s var(--ease-smooth),border-color .22s}
+  .quiz-opt:hover:not(:disabled){border-color:var(--accent);transform:translateX(4px)}
   .quiz-opt.correct{border-color:#22c55e;background:rgba(34,197,94,.16);color:#86efac}
   .quiz-opt.wrong{border-color:#ef4444;background:rgba(239,68,68,.16);color:#fca5a5}
-  [data-theme="light"] .quiz-opt.correct{color:#15803d;background:rgba(34,197,94,.14)}
-  [data-theme="light"] .quiz-opt.wrong{color:#b91c1c;background:rgba(239,68,68,.14)}
+  [data-theme="light"] .quiz-opt.correct{color:#15803d}
+  [data-theme="light"] .quiz-opt.wrong{color:#b91c1c}
   .quiz-feedback{margin-top:12px;font-size:.84rem;color:var(--muted);min-height:20px}
   .quiz-footer{margin-top:16px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
 
-  .price-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px;position:relative;transition:transform .4s var(--ease-smooth),border-color .35s,box-shadow .4s}
-  .price-card:hover{transform:translateY(-6px);border-color:var(--accent-2);box-shadow:0 18px 42px rgba(0,0,0,.28)}
-  .price-card.featured{border-color:var(--accent-2);box-shadow:0 0 0 1px var(--accent-2),0 20px 50px rgba(0,0,0,.35)}
-  .price-card .plan{font-size:.82rem;color:var(--muted);font-weight:600}
-  .price-card .price{font-size:1.9rem;font-weight:800;margin:8px 0 4px}
-  .price-card .price small{font-size:.85rem;color:var(--muted);font-weight:500}
-  .price-card ul{list-style:none;margin:16px 0;display:grid;gap:8px}
-  .price-card li{font-size:.83rem;color:var(--muted)}
-  .price-card li::before{content:"•";color:var(--accent-2);margin-right:8px}
-
-  .news-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-  .news-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;transition:transform .42s var(--ease-smooth),border-color .35s,box-shadow .42s;display:flex;flex-direction:column}
-  .news-card:hover{transform:translateY(-7px);border-color:var(--accent-2);box-shadow:0 22px 46px rgba(0,0,0,.3)}
-  .news-thumb{height:130px;background:linear-gradient(135deg,rgba(255,255,255,.08),rgba(148,163,184,.04));border-bottom:1px solid var(--line);display:grid;place-items:center;font-size:2.2rem;transition:transform .45s var(--ease-smooth)}
-  [data-theme="light"] .news-thumb{background:linear-gradient(135deg,#e5e9f0,#f8f9fb)}
-  .news-card:hover .news-thumb{transform:scale(1.04)}
-  .news-body{padding:20px;display:flex;flex-direction:column;flex:1}
-  .news-body .cat{font-size:.68rem;font-weight:700;color:var(--accent-2);text-transform:uppercase;letter-spacing:.1em}
-  .news-body h4{font-size:.98rem;margin:8px 0;line-height:1.35}
-  .news-body p{font-size:.8rem;color:var(--muted)}
-  .news-meta{margin-top:auto;padding-top:14px;display:flex;align-items:center;justify-content:space-between;gap:10px}
-  .news-body .date{font-size:.72rem;color:var(--muted)}
-  .read-btn{background:none;border:0;color:var(--accent-2);font-family:inherit;font-size:.78rem;font-weight:600;cursor:pointer;padding:0;transition:transform .22s var(--ease-smooth)}
+  /* News & Pricing */
+  .news-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .news-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;transition:transform .4s var(--ease-smooth),border-color .3s,box-shadow .4s;display:flex;flex-direction:column}
+  .news-card:hover{transform:translateY(-6px);border-color:var(--accent);box-shadow:0 22px 46px rgba(0,0,0,.35)}
+  .news-thumb{height:120px;background:var(--bg-2);border-bottom:1px solid var(--line);display:grid;place-items:center;font-size:2rem;transition:transform .4s var(--ease-smooth)}
+  .news-card:hover .news-thumb{transform:scale(1.03)}
+  .news-body{padding:22px;display:flex;flex-direction:column;flex:1}
+  .news-body .cat{font-size:.68rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.1em}
+  .news-body h4{font-size:1.02rem;margin:8px 0;line-height:1.35}
+  .news-body p{font-size:.84rem;color:var(--muted)}
+  .news-meta{margin-top:auto;padding-top:16px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .news-body .date{font-size:.73rem;color:var(--muted)}
+  .read-btn{background:none;border:0;color:var(--text);font-family:inherit;font-size:.8rem;font-weight:600;cursor:pointer;padding:0;transition:transform .2s}
   .read-btn:hover{text-decoration:underline;transform:translateX(2px)}
 
-  .faq-item{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:10px;overflow:hidden;transition:border-color .28s var(--ease-smooth),transform .28s var(--ease-smooth)}
-  .faq-item:hover{border-color:var(--accent-2)}
-  .faq-q{width:100%;text-align:left;background:none;border:0;color:var(--text);padding:16px 20px;font-size:.93rem;font-weight:600;cursor:pointer;display:flex;justify-content:space-between;align-items:center;font-family:inherit}
-  .faq-q .plus{transition:transform .32s var(--ease-smooth);color:var(--accent-2);font-size:1.2rem}
-  .faq-a{max-height:0;overflow:hidden;transition:max-height .38s var(--ease-smooth);padding:0 20px}
-  .faq-a p{color:var(--muted);font-size:.86rem;padding-bottom:16px}
-  .faq-item.open .faq-a{max-height:200px}
+  .price-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:26px;position:relative;transition:transform .4s var(--ease-smooth),border-color .3s}
+  .price-card:hover{transform:translateY(-6px);border-color:var(--accent)}
+  .price-card.featured{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+  .price-card .plan{font-size:.82rem;color:var(--muted);font-weight:600}
+  .price-card .price{font-size:1.95rem;font-weight:800;margin:8px 0 4px}
+  .price-card .price small{font-size:.85rem;color:var(--muted);font-weight:500}
+  .price-card ul{list-style:none;margin:16px 0;display:grid;gap:8px}
+  .price-card li{font-size:.85rem;color:var(--muted)}
+  .price-card li::before{content:"•";color:var(--text);margin-right:8px}
+
+  /* FAQ Accordion seperti di video */
+  .faq-item{background:var(--surface);border:1px solid var(--line);border-radius:16px;margin-bottom:10px;overflow:hidden;transition:border-color .28s,background .28s}
+  .faq-item:hover{border-color:var(--accent);background:var(--surface-hover)}
+  .faq-q{width:100%;text-align:left;background:none;border:0;color:var(--text);padding:18px 22px;font-size:.95rem;font-weight:600;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px;font-family:inherit}
+  .faq-q .plus{transition:transform .32s var(--ease-smooth);color:var(--text);font-size:1.25rem;flex-shrink:0}
+  .faq-a{max-height:0;overflow:hidden;transition:max-height .38s var(--ease-smooth);padding:0 22px}
+  .faq-a p{color:var(--muted);font-size:.88rem;padding-bottom:18px}
+  .faq-item.open .faq-a{max-height:220px}
   .faq-item.open .plus{transform:rotate(45deg)}
 
+  /* Contact */
   .contact-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:24px;align-items:start}
-  .form-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+  .form-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
   .form{display:grid;gap:14px}
   .form-field{display:grid;gap:6px}
   .form-field label{font-size:.82rem;font-weight:600;color:var(--muted)}
   .form input,.form textarea{width:100%;padding:12px 16px;border-radius:12px;border:1px solid var(--line);background:var(--bg-2);color:var(--text);font-family:inherit;font-size:.88rem;transition:border-color .22s}
-  .form input:focus,.form textarea:focus{outline:none;border-color:var(--accent-2)}
+  .form input:focus,.form textarea:focus{outline:none;border-color:var(--accent)}
   .form-feedback{font-size:.83rem;line-height:1.5;border-radius:10px;display:none}
   .form-feedback.show{display:block;padding:10px 14px}
   .form-feedback.ok{background:rgba(34,197,94,.12);color:#4ade80;border:1px solid rgba(34,197,94,.3)}
   .form-feedback.err{background:rgba(239,68,68,.12);color:#ff8a8a;border:1px solid rgba(239,68,68,.3)}
-  [data-theme="light"] .form-feedback.ok{color:#15803d}
-  [data-theme="light"] .form-feedback.err{color:#b91c1c}
   .contact-info{display:grid;gap:12px}
-  .info-item{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;transition:transform .3s var(--ease-smooth),border-color .3s}
-  .info-item:hover{transform:translateY(-3px);border-color:var(--accent-2)}
+  .info-item{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px;transition:transform .3s var(--ease-smooth),border-color .3s}
+  .info-item:hover{transform:translateY(-3px);border-color:var(--accent)}
   .info-item b{display:block;font-size:.78rem;color:var(--muted);margin-bottom:4px}
   .info-item span,.info-item a{font-size:.9rem;color:var(--text);text-decoration:none}
-  .info-item a:hover{color:var(--accent-3)}
+  .badges{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+  .badge{font-size:.7rem;font-weight:600;padding:5px 11px;border-radius:999px;border:1px solid var(--line);color:var(--muted);background:var(--surface)}
 
-  footer{border-top:1px solid var(--line);padding:40px 0 28px;margin-top:40px;background:var(--bg-2)}
+  footer{border-top:1px solid var(--line);padding:44px 0 28px;margin-top:24px;background:var(--bg)}
   .footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:28px;margin-bottom:28px}
-  footer h5{font-size:.78rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-bottom:12px}
-  footer a,.footer-doc-link{display:block;color:var(--muted);text-decoration:none;font-size:.83rem;margin-bottom:8px;transition:color .2s;background:none;border:0;padding:0;text-align:left;cursor:pointer;font-family:inherit}
-  footer a:hover,.footer-doc-link:hover{color:var(--accent-2)}
+  footer h5{font-size:.74rem;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);margin-bottom:12px}
+  footer a,.footer-doc-link{display:block;color:var(--text);text-decoration:none;font-size:.85rem;margin-bottom:8px;opacity:.82;transition:opacity .2s;background:none;border:0;padding:0;text-align:left;cursor:pointer;font-family:inherit}
+  footer a:hover,.footer-doc-link:hover{opacity:1;text-decoration:underline}
   .footer-bottom{border-top:1px solid var(--line);padding-top:20px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:.76rem;color:var(--muted)}
-  .badges{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-  .badge{font-size:.68rem;font-weight:600;padding:5px 10px;border-radius:999px;border:1px solid var(--line);color:var(--muted);background:var(--card)}
-  .admin-link{color:var(--muted);font-size:.75rem;text-decoration:none;border:1px dashed var(--line);padding:4px 10px;border-radius:8px;display:inline-block}
-  .admin-link:hover{color:var(--accent-2);border-color:var(--accent-2)}
+  .admin-link{color:var(--muted);font-size:.75rem;text-decoration:none;border:1px dashed var(--line);padding:4px 10px;border-radius:8px;display:inline-block;opacity:1}
+  .admin-link:hover{color:var(--text);border-color:var(--accent)}
 
-  #backTop{position:fixed;bottom:24px;right:24px;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--bg-2);color:var(--text);display:grid;place-items:center;cursor:pointer;font-size:1.2rem;opacity:0;pointer-events:none;transition:opacity .3s,transform .3s var(--ease-smooth),border-color .25s;z-index:90;box-shadow:0 8px 24px rgba(0,0,0,.3)}
+  #backTop{position:fixed;bottom:24px;right:24px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--bg-2);color:var(--text);display:grid;place-items:center;cursor:pointer;font-size:1.1rem;opacity:0;pointer-events:none;transition:opacity .3s,transform .3s var(--ease-smooth),border-color .25s;z-index:90}
   #backTop.show{opacity:1;pointer-events:auto}
-  #backTop:hover{border-color:var(--accent-2);color:var(--accent-2);transform:translateY(-3px)}
+  #backTop:hover{border-color:var(--accent);transform:translateY(-3px)}
 
-  @keyframes dropFadeIn{
-    0%{
-      opacity:0;
-      transform:translate3d(0,-22px,0) scale(.985);
-    }
-    100%{
-      opacity:1;
-      transform:translate3d(0,0,0) scale(1);
-    }
-  }
-  .hero-drop{
-    animation:dropFadeIn .85s var(--ease-drop) both;
-    animation-delay:var(--drop-delay,0ms);
-  }
-  .reveal{
-    opacity:0;
-    transform:translate3d(0,-20px,0) scale(.985);
-    transition:opacity .68s var(--ease-drop),transform .68s var(--ease-drop);
-    transition-delay:var(--stagger,0ms);
-  }
-  .reveal.visible{
-    opacity:1;
-    transform:translate3d(0,0,0) scale(1);
+  /* Scroll-linked Blur & Motion (mengikuti arah dan posisi scroll secara nyata) */
+  .scroll-morph{
+    opacity:var(--m-op,1);
+    filter:blur(var(--m-blur,0px));
+    transform:translate3d(0,var(--m-y,0px),0) scale(var(--m-sc,1));
+    transition:opacity .12s linear,filter .12s linear,transform .12s linear;
+    will-change:opacity,filter,transform;
   }
 
-  .modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.78);backdrop-filter:blur(6px);z-index:300;display:none;place-items:center;padding:20px;overflow-y:auto}
+  .modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.8);backdrop-filter:blur(8px);z-index:300;display:none;place-items:center;padding:20px;overflow-y:auto}
   .modal-overlay.show{display:grid}
-  .modal-overlay.show .modal{animation:modalDropIn .34s var(--ease-drop) both}
-  @keyframes modalDropIn{
-    from{opacity:0;transform:translate3d(0,-18px,0) scale(.97)}
-    to{opacity:1;transform:translate3d(0,0,0) scale(1)}
-  }
-  .modal{background:var(--bg-2);border:1px solid var(--line);border-radius:20px;padding:32px;max-width:420px;width:100%;box-shadow:0 30px 80px rgba(0,0,0,.55);margin:auto}
+  .modal-overlay.show .modal{animation:wordUnblur .32s var(--ease-out) both}
+  .modal{background:var(--bg-2);border:1px solid var(--line);border-radius:20px;padding:30px;max-width:420px;width:100%;box-shadow:0 30px 80px rgba(0,0,0,.6);margin:auto}
   .modal.detail-modal{max-width:560px}
   .modal h3{margin-bottom:6px}
   .modal p.muted{font-size:.85rem;margin-bottom:20px}
-  .detail-meta{font-size:.75rem;color:var(--accent-3);font-weight:700;text-transform:uppercase;letter-spacing:.08em;margin-bottom:8px}
+  .detail-meta{font-size:.74rem;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.08em;margin-bottom:8px}
   .detail-body{color:var(--muted);font-size:.9rem;line-height:1.65;margin-bottom:16px}
   .detail-list{list-style:none;display:grid;gap:8px;margin-bottom:20px}
-  .detail-list li{font-size:.85rem;color:var(--text);padding:10px 12px;border-radius:10px;background:var(--card);border:1px solid var(--line)}
+  .detail-list li{font-size:.85rem;color:var(--text);padding:10px 12px;border-radius:10px;background:var(--surface);border:1px solid var(--line)}
   .modal .field{margin-bottom:14px}
   .modal label{display:block;font-size:.8rem;color:var(--muted);margin-bottom:6px;font-weight:600}
   .modal input{width:100%;padding:12px 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--text);font-family:inherit;font-size:.9rem}
-  .modal input:focus{outline:none;border-color:var(--accent-2)}
+  .modal input:focus{outline:none;border-color:var(--accent)}
   .modal-actions{display:flex;gap:10px;margin-top:8px;flex-wrap:wrap}
   .modal-actions .btn{flex:1}
   .setup-link-wrap{margin-bottom:16px}
-  .setup-link{background:none;border:0;color:var(--accent-3);font-size:.78rem;cursor:pointer;text-decoration:underline;font-family:inherit;padding:0}
+  .setup-link{background:none;border:0;color:var(--text);font-size:.78rem;cursor:pointer;text-decoration:underline;font-family:inherit;padding:0}
   .err{color:#ff8a8a;font-size:.8rem;margin-top:6px;display:none}
   .err.show{display:block}
-  [data-theme="light"] .err{color:#b91c1c}
   .success{color:#4ade80;font-size:.8rem;margin-top:6px;display:none}
   .success.show{display:block}
-  [data-theme="light"] .success{color:#15803d}
 
   #adminPanel{position:fixed;inset:0;background:var(--bg);z-index:250;overflow-y:auto;display:none}
   #adminPanel.show{display:block}
   .admin-header{position:sticky;top:0;background:var(--bg-2);border-bottom:1px solid var(--line);z-index:10}
   .admin-header .container{display:flex;align-items:center;justify-content:space-between;height:64px;gap:12px;flex-wrap:wrap}
   .admin-badge{font-size:.7rem;font-weight:700;padding:4px 10px;border-radius:999px;background:rgba(34,197,94,.15);color:#4ade80;border:1px solid rgba(34,197,94,.3)}
-  [data-theme="light"] .admin-badge{color:#15803d;background:rgba(34,197,94,.14)}
   .admin-content{padding:32px 0}
   .admin-title{margin-bottom:8px}
   .admin-sub{color:var(--muted);font-size:.9rem;margin-bottom:24px}
-  .admin-table{width:100%;border-collapse:collapse;background:var(--card);border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+  .admin-table{width:100%;border-collapse:collapse;background:var(--surface);border-radius:14px;overflow:hidden;border:1px solid var(--line)}
   .admin-table th,.admin-table td{padding:14px 16px;text-align:left;font-size:.85rem;border-bottom:1px solid var(--line);vertical-align:top}
   .admin-table th{background:var(--bg-2);font-size:.75rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:700}
   .admin-table tr:last-child td{border-bottom:0}
   .admin-table td input{width:100%;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--text);font-family:inherit;font-size:.82rem}
-  .admin-table td input:focus{outline:none;border-color:var(--accent-2)}
   .admin-table .prod-name{font-weight:600;display:flex;align-items:center;gap:8px}
   .admin-actions{display:flex;gap:6px;flex-wrap:wrap}
-  .admin-section-box{margin-top:36px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
+  .admin-section-box{margin-top:36px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px}
   .admin-section-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
   .msg-list{display:grid;gap:12px}
   .msg-card{background:var(--bg-2);border:1px solid var(--line);border-radius:12px;padding:16px}
   .msg-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap;margin-bottom:8px}
   .msg-sender{font-weight:700;font-size:.9rem}
   .msg-meta{font-size:.75rem;color:var(--muted)}
-  .msg-subj{font-size:.82rem;color:var(--accent-3);font-weight:600;margin-bottom:6px}
+  .msg-subj{font-size:.82rem;color:var(--accent-soft);font-weight:600;margin-bottom:6px}
   .msg-body{font-size:.85rem;color:var(--text);white-space:pre-line;margin-bottom:12px}
   .msg-actions{display:flex;gap:8px;flex-wrap:wrap}
 
-  .toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(100px);background:#15803d;color:#fff;padding:12px 24px;border-radius:12px;font-weight:600;font-size:.88rem;z-index:400;transition:transform .35s var(--ease-smooth);box-shadow:0 10px 30px rgba(0,0,0,.35);max-width:90vw;text-align:center}
+  .toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(100px);background:#15803d;color:#fff;padding:12px 24px;border-radius:12px;font-weight:600;font-size:.88rem;z-index:400;transition:transform .35s var(--ease-smooth);max-width:90vw;text-align:center}
   .toast.show{transform:translateX(-50%) translateY(0)}
-  .toast.err{background:#b91c1c;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+  .toast.err{background:#b91c1c}
 
   @media(prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
     *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
-    .reveal{opacity:1;transform:none}
+    .blur-word,.scroll-morph{opacity:1!important;filter:none!important;transform:none!important}
   }
 
-  @media(max-width:960px){
-    .hero-grid{grid-template-columns:1fr;text-align:center}
-    .hero-text p{margin-left:auto;margin-right:auto}
-    .hero-actions,.stats{justify-content:center;margin-left:auto;margin-right:auto}
-    .phone{margin-top:20px}
-    .grid-3,.grid-2,.stats,.contact-grid,.news-grid{grid-template-columns:1fr}
+  @media(max-width:860px){
+    .stage-tabs,.stage-metrics,.grid-3,.grid-2,.contact-grid,.news-grid{grid-template-columns:1fr}
     .footer-grid{grid-template-columns:1fr 1fr}
-    .nav-links{display:none;position:absolute;top:68px;left:0;right:0;flex-direction:column;gap:0;background:var(--bg-2);border-bottom:1px solid var(--line);padding:10px 0}
+    .nav-links{display:none;position:absolute;top:64px;left:0;right:0;flex-direction:column;gap:0;background:var(--bg-2);border-bottom:1px solid var(--line);padding:10px 0}
     .nav-links.open{display:flex}
     .nav-links a{display:block;padding:12px 22px}
-    .menu-toggle{display:block}
+    .menu-toggle{display:inline-flex;align-items:center}
     .admin-table th:nth-child(2),.admin-table td:nth-child(2){display:none}
   }
   @media(max-width:520px){
     .footer-grid{grid-template-columns:1fr}
-    section{padding:64px 0}
+    section{padding:58px 0}
+    .hero{padding:26px 0 52px}
   }
 </style>
 </head>
@@ -396,8 +490,8 @@
   <div class="container nav">
     <a href="#" class="logo"><span class="dot"></span> FINORATECH</a>
     <ul class="nav-links" id="navLinks">
-      <li><a href="#about">Tentang</a></li>
       <li><a href="#products">Produk</a></li>
+      <li><a href="#keunggulan">Keunggulan</a></li>
       <li><a href="#demo">Demo</a></li>
       <li><a href="#news">News</a></li>
       <li><a href="#pricing">Harga</a></li>
@@ -405,70 +499,55 @@
       <li><a href="#contact">Kontak</a></li>
     </ul>
     <button class="theme-toggle" id="themeToggle" aria-label="Ganti tema">🌙</button>
-    <a href="#contact" class="btn btn-primary" data-subject="Mulai Menggunakan FINORATECH">Mulai</a>
-    <button class="menu-toggle" id="menuToggle" aria-label="Menu">☰</button>
+    <button class="menu-toggle" id="menuToggle" aria-label="Menu">MENU</button>
   </div>
 </header>
 
 <section class="hero container">
-  <div class="hero-grid">
-    <div class="hero-text">
-      <div class="live-pill hero-drop" style="--drop-delay:40ms"><span class="pulse"></span> 🤖 FinoraAI aktif · ⚡ Real-time</div>
-      <h1 class="hero-drop" style="--drop-delay:140ms">Satu Ekosistem.<br>Tujuh Aplikasi.<br><span class="grad">Tanpa Ribet.</span></h1>
-      <p class="hero-drop" style="--drop-delay:240ms">FINORATECH menyatukan keuangan, AI, catatan, shift kerja, pembelajaran, dan tools digital — dalam satu pengalaman yang mulus, aman, dan futuristik.</p>
-      <div class="hero-actions hero-drop" style="--drop-delay:340ms">
-        <a href="#products" class="btn btn-primary">Jelajahi Produk →</a>
-        <a href="#demo" class="btn btn-ghost">Coba Demo</a>
+  <div class="hero-center">
+    <h1 id="heroTitle">Satu Ekosistem. Tujuh Aplikasi. Tanpa Ribet.</h1>
+
+    <div class="hero-stage scroll-morph" id="heroStage">
+      <div class="stage-tabs" id="stageTabs">
+        <button type="button" class="stage-tab active" data-stage="keuangan">
+          <b>Finora Keuangan</b>
+          <span>Pantau arus kas & target tabungan terukur.</span>
+        </button>
+        <button type="button" class="stage-tab" data-stage="shiftku">
+          <b>ShiftKu</b>
+          <span>Atur giliran kerja & jadwal operasional tim.</span>
+        </button>
+        <button type="button" class="stage-tab" data-stage="catatan">
+          <b>Catatan Pro & Learn</b>
+          <span>Catatan kerja rapi dan jalur belajar adaptif.</span>
+        </button>
       </div>
-      <div class="stats hero-drop" style="--drop-delay:430ms">
-        <div class="stat"><b>7+</b><span>Produk</span></div>
-        <div class="stat"><b>24/7</b><span>Dukungan AI</span></div>
-        <div class="stat"><b>100%</b><span>Digital</span></div>
-      </div>
-    </div>
-    <div class="phone-wrap hero-drop" style="--drop-delay:220ms">
-      <div class="glow-orb orb1"></div>
-      <div class="glow-orb orb2"></div>
-      <div class="phone">
-        <div class="phone-screen">
-          <div class="ps-header"><b>Halo, Rina 👋</b><span>● Live</span></div>
-          <div class="ps-balance"><small>Total Saldo</small><b>Rp 12.450.000</b></div>
-          <div class="ps-row">
-            <div class="ps-chip">Masuk<b>+2.1jt</b></div>
-            <div class="ps-chip">Keluar<b>-840rb</b></div>
-          </div>
-          <div class="ps-list">
-            <div class="ps-item"><span class="l"><i>💰</i>Gaji</span><span class="r">+5.0jt</span></div>
-            <div class="ps-item"><span class="l"><i>🍜</i>Makan</span><span class="r min">-120rb</span></div>
-            <div class="ps-item"><span class="l"><i>📱</i>Pulsa</span><span class="r min">-50rb</span></div>
-            <div class="ps-item"><span class="l"><i>🎁</i>Bonus</span><span class="r">+300rb</span></div>
-          </div>
+      <div class="stage-body" id="stageBody">
+        <div class="stage-badge"><i></i> <span id="stageStatus">Ringkasan Aktif · Finora Keuangan</span></div>
+        <div class="stage-metrics" id="stageMetrics">
+          <div class="stage-metric"><small>Total Saldo</small><b>Rp 12.450.000</b></div>
+          <div class="stage-metric"><small>Pemasukan</small><b>+Rp 5.300.000</b></div>
+          <div class="stage-metric"><small>Tersimpan</small><b>28% / bulan</b></div>
         </div>
       </div>
     </div>
-  </div>
-</section>
 
-<section id="about" class="container">
-  <div class="section-head reveal">
-    <span class="eyebrow">Tentang Kami</span>
-    <h2>Dari Frustrasi Kecil, Lahir Ekosistem Besar</h2>
-    <p class="muted">FINORATECH lahir dari pengalaman sederhana: terlalu banyak aplikasi terpisah untuk hal-hal yang seharusnya mudah. Kami membangun satu rumah digital — tempat keuangan, catatan, jadwal kerja, dan AI bekerja bersama.</p>
-  </div>
-  <div class="grid grid-3">
-    <div class="card reveal"><span class="icon">🎯</span><h3>Visi yang Jelas</h3><p>Menyederhanakan kompleksitas teknologi menjadi pengalaman yang intuitif.</p></div>
-    <div class="card reveal"><span class="icon">🚀</span><h3>Inovasi Berkelanjutan</h3><p>Setiap produk dikembangkan dengan standar premium, keamanan tinggi, dan performa ringan.</p></div>
-    <div class="card reveal"><span class="icon">🤝</span><h3>Berorientasi Pengguna</h3><p>Desain manusiawi, aksesibel, dan responsif di semua perangkat.</p></div>
+    <p class="hero-sub scroll-morph">
+      FINORATECH menyatukan keuangan, catatan, shift kerja, pembelajaran, dan utilitas digital. <strong>Ringkas, terhubung, dan siap dipakai setiap hari.</strong>
+    </p>
+    <div class="hero-actions scroll-morph">
+      <a href="#products" class="btn btn-primary">JELAJAHI PRODUK ↗</a>
+      <a href="#demo" class="btn btn-ghost">COBA DEMO</a>
+    </div>
   </div>
 </section>
 
 <section id="products" class="container">
-  <div class="section-head reveal">
-    <span class="eyebrow">Produk</span>
-    <h2>Produk Unggulan FINORATECH</h2>
-    <p class="muted">Produk yang dirancang untuk mempercepat produktivitas, pembelajaran, dan pertumbuhan finansial Anda.</p>
+  <div class="section-head scroll-morph">
+    <h2>Satu rumah untuk kebutuhan harian Anda</h2>
+    <p class="muted">Pilih aplikasi atau demo interaktif sesuai aktivitas yang sedang Anda kelola.</p>
   </div>
-  <div class="product-filters reveal" id="productFilters">
+  <div class="product-filters scroll-morph" id="productFilters">
     <button type="button" class="filter-btn active" data-filter="all">Semua</button>
     <button type="button" class="filter-btn" data-filter="available">APK / Tersedia</button>
     <button type="button" class="filter-btn" data-filter="demo">Demo</button>
@@ -479,16 +558,50 @@
   </div>
 </section>
 
+<div class="light-band" id="keunggulan">
+  <div class="container">
+    <div class="section-head left scroll-morph">
+      <span class="eyebrow">Ekosistem Terpadu</span>
+      <h2>Apa yang bisa Anda bangun bersama FINORATECH</h2>
+      <p class="muted">Semua alat dirancang saling melengkapi agar Anda tidak perlu berpindah-pindah sistem yang rumit.</p>
+    </div>
+    <div class="grid grid-2">
+      <div class="light-card scroll-morph">
+        <div class="step-num">01</div>
+        <h3>Pengelolaan Keuangan Pribadi</h3>
+        <p class="muted" style="margin-top:8px">Catat pemasukan, pengeluaran, dan simulasi tabungan jangka panjang dalam tampilan yang bersih dan mudah dipantau.</p>
+      </div>
+      <div class="light-card scroll-morph">
+        <div class="step-num">02</div>
+        <h3>Penjadwalan Shift Kerja</h3>
+        <p class="muted" style="margin-top:8px">Susun giliran kerja lebih teratur dengan ShiftKu untuk menghindari bentrok jadwal dan menjaga ritme tim.</p>
+      </div>
+      <div class="light-card scroll-morph">
+        <div class="step-num">03</div>
+        <h3>Catatan & Dokumentasi Fokus</h3>
+        <p class="muted" style="margin-top:8px">Simpan ide, ringkasan rapat, dan daftar kerja harian secara terstruktur tanpa gangguan tampilan.</p>
+      </div>
+      <div class="light-card scroll-morph">
+        <div class="step-num">04</div>
+        <h3>Pembelajaran Adaptif & Asisten</h3>
+        <p class="muted" style="margin-top:8px">Asah pemahaman keuangan, produktivitas, dan dasar kerja digital langsung lewat latihan interaktif.</p>
+      </div>
+    </div>
+    <div style="margin-top:28px" class="scroll-morph">
+      <a href="#demo" class="btn btn-dark">COBA SIMULASI SEKARANG ↗</a>
+    </div>
+  </div>
+</div>
+
 <section id="demo" class="container">
-  <div class="section-head reveal">
-    <span class="eyebrow">Demo Interaktif</span>
-    <h2>Coba Langsung — Tanpa Daftar</h2>
-    <p class="muted">Rasakan bagaimana produk Finora bekerja. Demo di bawah bisa Anda coba sekarang.</p>
+  <div class="section-head scroll-morph">
+    <h2>Coba langsung tanpa daftar</h2>
+    <p class="muted">Hitung perkiraan tabungan atau ajukan pertanyaan singkat pada demo asisten.</p>
   </div>
   <div class="grid grid-2">
-    <div class="calc reveal">
-      <h3 style="margin-bottom:4px">💹 Simulasi Tabungan</h3>
-      <p class="muted" style="font-size:.82rem;margin-bottom:8px">Hitung perkiraan tabungan masa depan Anda.</p>
+    <div class="calc scroll-morph">
+      <h3 style="margin-bottom:4px">Simulasi Tabungan</h3>
+      <p class="muted" style="font-size:.82rem;margin-bottom:8px">Hitung perkiraan akumulasi tabungan Anda.</p>
       <label for="calcInitial">Setoran Awal (Rp)</label>
       <input type="number" id="calcInitial" value="1000000" min="0">
       <label for="calcMonthly">Setoran Bulanan (Rp)</label>
@@ -500,10 +613,10 @@
         <b id="calcResult">Rp 0</b>
       </div>
     </div>
-    <div class="demo-panel reveal">
+    <div class="demo-panel scroll-morph">
       <div class="demo-head"><span class="pulse"></span> FinoraAI · Demo</div>
       <div class="chat" id="chatBox">
-        <div class="msg bot">Halo! Saya FinoraAI (demo). Coba tanya: "cara hemat", "shift kerja", atau "catatan".</div>
+        <div class="msg bot">Halo! Coba tanya: "cara hemat", "shift kerja", atau "catatan".</div>
       </div>
       <form class="chat-input" id="chatForm">
         <input type="text" id="chatInput" placeholder="Ketik pertanyaan..." autocomplete="off">
@@ -511,19 +624,17 @@
       </form>
     </div>
   </div>
-</section>
 
-<section id="learn-demo" class="container" style="padding-top:0">
-  <div class="learn-panel reveal">
+  <div id="learn-demo" class="learn-panel scroll-morph">
     <div class="learn-top">
       <div>
-        <span class="eyebrow" style="margin-bottom:8px">FinoraLearn · Demo Interaktif</span>
-        <h3 style="font-size:1.25rem">Latihan Kilat & Jalur Belajar Adaptif</h3>
+        <span class="eyebrow" style="margin-bottom:8px">FinoraLearn · Demo</span>
+        <h3 style="font-size:1.25rem">Latihan Kilat & Jalur Belajar</h3>
       </div>
       <div class="learn-tracks" id="learnTracks">
         <button type="button" class="track-btn active" data-track="finance">Keuangan</button>
         <button type="button" class="track-btn" data-track="productivity">Produktivitas</button>
-        <button type="button" class="track-btn" data-track="ai">Dasar AI</button>
+        <button type="button" class="track-btn" data-track="ai">Dasar Digital</button>
       </div>
     </div>
 
@@ -540,66 +651,65 @@
 </section>
 
 <section id="news" class="container">
-  <div class="section-head reveal">
-    <span class="eyebrow">News & Artikel</span>
-    <h2>Kabar Terbaru dari FINORATECH</h2>
+  <div class="section-head scroll-morph">
+    <h2>Pembaruan & Artikel</h2>
+    <p class="muted">Informasi rilis aplikasi dan panduan singkat dari FINORATECH.</p>
   </div>
   <div class="news-grid" id="newsGrid"></div>
 </section>
 
 <section id="pricing" class="container">
-  <div class="section-head reveal">
-    <span class="eyebrow">Harga</span>
-    <h2>Pilih Paket Sesuai Kebutuhan</h2>
+  <div class="section-head scroll-morph">
+    <h2>Paket Penggunaan</h2>
+    <p class="muted">Mulai gratis dan tingkatkan kapasitas kapan saja sesuai kebutuhan.</p>
   </div>
   <div class="grid grid-3">
-    <div class="price-card reveal">
+    <div class="price-card scroll-morph">
       <span class="plan">Gratis</span>
       <div class="price">Rp0 <small>/bulan</small></div>
       <ul><li>Akses 2 produk dasar</li><li>Penyimpanan 1 GB</li><li>Dukungan komunitas</li></ul>
       <a href="#contact" class="btn btn-ghost" style="width:100%" data-subject="Minat Paket Gratis">Mulai Gratis</a>
     </div>
-    <div class="price-card featured reveal">
+    <div class="price-card featured scroll-morph">
       <span class="plan">Pro</span>
       <div class="price">Rp49rb <small>/bulan</small></div>
       <ul><li>Akses semua produk</li><li>Penyimpanan 50 GB</li><li>Dukungan prioritas</li></ul>
       <a href="#contact" class="btn btn-primary" style="width:100%" data-subject="Minat Paket Pro (Rp49rb/bulan)">Pilih Pro</a>
     </div>
-    <div class="price-card reveal">
+    <div class="price-card scroll-morph">
       <span class="plan">Bisnis</span>
       <div class="price">Custom</div>
-      <ul><li>Semua fitur Pro</li><li>Penyimpanan tak terbatas</li><li>Account manager</li></ul>
-      <a href="#contact" class="btn btn-ghost" style="width:100%" data-subject="Konsultasi Paket Bisnis">Hubungi Sales</a>
+      <ul><li>Semua fitur Pro</li><li>Penyimpanan tak terbatas</li><li>Pendampingan tim</li></ul>
+      <a href="#contact" class="btn btn-ghost" style="width:100%" data-subject="Konsultasi Paket Bisnis">Hubungi Tim</a>
     </div>
   </div>
 </section>
 
 <section id="faq" class="container">
-  <div class="section-head reveal"><span class="eyebrow">FAQ</span><h2>Pertanyaan yang Sering Diajukan</h2></div>
-  <div style="max-width:780px">
-    <div class="faq-item reveal">
+  <div class="section-head scroll-morph"><h2>FAQs</h2></div>
+  <div style="max-width:780px;margin:0 auto">
+    <div class="faq-item scroll-morph">
       <button class="faq-q" aria-expanded="false">Apakah data saya aman? <span class="plus">+</span></button>
-      <div class="faq-a"><p>Ya. Semua data dienkripsi dengan standar AES-256. Kami tidak pernah menjual data pengguna.</p></div>
+      <div class="faq-a"><p>Ya. Semua data diproses dengan standar enkripsi dan perlindungan akses. Kami tidak pernah menjual data pengguna.</p></div>
     </div>
-    <div class="faq-item reveal">
-      <button class="faq-q" aria-expanded="false">Apakah ada versi gratis? <span class="plus">+</span></button>
-      <div class="faq-a"><p>Tentu. Paket Gratis tersedia selamanya dengan akses ke 2 produk dasar.</p></div>
+    <div class="faq-item scroll-morph">
+      <button class="faq-q" aria-expanded="false">Apakah tersedia paket gratis? <span class="plus">+</span></button>
+      <div class="faq-a"><p>Tentu. Paket Gratis dapat digunakan untuk mencoba fitur dasar ekosistem FINORATECH.</p></div>
     </div>
-    <div class="faq-item reveal">
-      <button class="faq-q" aria-expanded="false">Bagaimana cara mengintegrasikan produk? <span class="plus">+</span></button>
-      <div class="faq-a"><p>Semua produk Finora terhubung melalui satu akun.</p></div>
+    <div class="faq-item scroll-morph">
+      <button class="faq-q" aria-expanded="false">Bagaimana cara mengunduh aplikasi? <span class="plus">+</span></button>
+      <div class="faq-a"><p>Aplikasi yang sudah tersedia memiliki tombol unduhan langsung pada bagian Produk, sementara lainnya dapat dicoba melalui demo interaktif.</p></div>
     </div>
   </div>
 </section>
 
 <section id="contact" class="container">
-  <div class="section-head reveal">
-    <span class="eyebrow">Kontak</span>
+  <div class="section-head scroll-morph">
     <h2>Hubungi FINORATECH</h2>
-    <p class="muted">Kirim pertanyaan, masukan, atau permintaan paket langsung ke tim kami.</p>
+    <p class="muted">Kirim pertanyaan, masukan, atau permintaan kerja sama langsung ke tim kami.</p>
   </div>
   <div class="contact-grid">
-    <div class="form-card reveal">
+    <div class="form-card scroll-morph">
       <form class="form" id="contactForm" novalidate>
         <div class="form-field">
           <label for="contactName">Nama Lengkap</label>
@@ -621,11 +731,11 @@
         <div id="contactFeedback" class="form-feedback" role="status" aria-live="polite"></div>
       </form>
     </div>
-    <div class="contact-info reveal">
+    <div class="contact-info scroll-morph">
       <div class="info-item"><b>Email</b><a href="mailto:finoratech6@gmail.com">finoratech6@gmail.com</a></div>
-      <div class="info-item"><b>Dukungan AI</b><span>24/7 melalui FinoraAI</span></div>
-      <div class="info-item"><b>Dukungan Manusia</b><span>Senin–Jumat, 09.00–18.00 WIB</span></div>
-      <div class="badges"><span class="badge">🔒 SSL Secured</span><span class="badge">🛡️ Data Terenkripsi</span></div>
+      <div class="info-item"><b>Demo Bantuan</b><span>Tersedia 24/7 di bagian Demo</span></div>
+      <div class="info-item"><b>Jam Operasional</b><span>Senin–Jumat, 09.00–18.00 WIB</span></div>
+      <div class="badges"><span class="badge">🔒 SSL Secured</span><span class="badge">🛡️ Privasi Terjaga</span></div>
     </div>
   </div>
 </section>
@@ -635,10 +745,10 @@
     <div class="footer-grid">
       <div>
         <div class="logo" style="margin-bottom:12px"><span class="dot"></span> FINORATECH</div>
-        <p class="muted" style="font-size:.83rem;max-width:280px">Ekosistem teknologi digital premium untuk masa depan yang lebih cerdas, aman, dan terhubung.</p>
+        <p class="muted" style="font-size:.83rem;max-width:280px">Ekosistem aplikasi digital untuk keuangan, jadwal kerja, catatan, dan pembelajaran.</p>
       </div>
-      <div><h5>Produk</h5><a href="#products">Finora Keuangan</a><a href="#products">Catatan Pro</a><a href="#products">ShiftKu</a><a href="#products">FinoraAI</a></div>
-      <div><h5>Perusahaan</h5><a href="#about">Tentang</a><a href="#news">News</a><a href="#contact">Kontak</a></div>
+      <div><h5>Produk</h5><a href="#products">Finora Keuangan</a><a href="#products">Catatan Pro</a><a href="#products">ShiftKu</a><a href="#products">FinoraLearn</a></div>
+      <div><h5>Navigasi</h5><a href="#keunggulan">Keunggulan</a><a href="#news">News</a><a href="#contact">Kontak</a></div>
       <div>
         <h5>Legal</h5>
         <button type="button" class="footer-doc-link" id="openPrivacyBtn">Kebijakan Privasi</button>
@@ -648,7 +758,7 @@
     </div>
     <div class="footer-bottom">
       <span>© 2026 FINORATECH. Hak cipta dilindungi.</span>
-      <span>Dibuat dengan 💙 untuk masa depan digital.</span>
+      <span>FINORATECH Ecosystem</span>
     </div>
   </div>
 </footer>
@@ -786,12 +896,116 @@ window.showToast = function(msg, isErr=false){
   toastTimer = setTimeout(() => t.classList.remove('show'), 3000);
 };
 
+/* Pecah kata pada judul utama untuk efek blur-to-sharp berurutan seperti di video */
+(function initHeroWords(){
+  const h1 = document.getElementById('heroTitle');
+  if (!h1) return;
+  const words = h1.textContent.trim().split(/\s+/);
+  h1.innerHTML = words.map((w, i) => `<span class="blur-word" style="--wd:${i * 75}ms">${w}</span>`).join(' ');
+})();
+
+/* Interactive Stage Tabs di Hero */
+const STAGE_DATA = {
+  keuangan: {
+    status: 'Ringkasan Aktif · Finora Keuangan',
+    metrics: [
+      { label: 'Total Saldo', val: 'Rp 12.450.000' },
+      { label: 'Pemasukan', val: '+Rp 5.300.000' },
+      { label: 'Tersimpan', val: '28% / bulan' }
+    ]
+  },
+  shiftku: {
+    status: 'Jadwal Terkini · ShiftKu',
+    metrics: [
+      { label: 'Shift Aktif', val: 'Pagi · 08:00' },
+      { label: 'Tim Terjadwal', val: '12 Anggota' },
+      { label: 'Status', val: 'Tersinkron' }
+    ]
+  },
+  catatan: {
+    status: 'Ruang Fokus · Catatan Pro & Learn',
+    metrics: [
+      { label: 'Catatan Tersimpan', val: '24 Dokumen' },
+      { label: 'Modul Selesai', val: '3 Jalur' },
+      { label: 'Sinkronisasi', val: 'Otomatis' }
+    ]
+  }
+};
+
+const stageBody = document.getElementById('stageBody');
+const stageStatus = document.getElementById('stageStatus');
+const stageMetrics = document.getElementById('stageMetrics');
+document.querySelectorAll('#stageTabs .stage-tab').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const key = btn.dataset.stage;
+    const data = STAGE_DATA[key];
+    if (!data || !stageBody) return;
+    document.querySelectorAll('#stageTabs .stage-tab').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    stageBody.classList.add('switching');
+    setTimeout(() => {
+      if (stageStatus) stageStatus.textContent = data.status;
+      if (stageMetrics) {
+        stageMetrics.innerHTML = data.metrics.map(m =>
+          `<div class="stage-metric"><small>${m.label}</small><b>${m.val}</b></div>`
+        ).join('');
+      }
+      stageBody.classList.remove('switching');
+    }, 170);
+  });
+});
+
+/* Mesin Scroll-Linked Blur & Motion (animasi hidup mengikuti arah scroll turun-naik) */
+let morphNodes = [];
+function refreshMorphNodes(){
+  morphNodes = Array.from(document.querySelectorAll('.scroll-morph'));
+  updateScrollMorph();
+}
+function updateScrollMorph(){
+  const vh = window.innerHeight || 800;
+  for (let i = 0; i < morphNodes.length; i++) {
+    const el = morphNodes[i];
+    const rect = el.getBoundingClientRect();
+    if (rect.bottom < -120 || rect.top > vh + 120) continue;
+
+    // Jarak dari area fokus layar (0 = di dalam area baca utama, >0 = mendekati tepi atas/bawah)
+    let edgeDist = 0;
+    if (rect.top > vh * 0.78) {
+      edgeDist = Math.min(1, (rect.top - vh * 0.78) / (vh * 0.28));
+    } else if (rect.bottom < vh * 0.14) {
+      edgeDist = Math.min(1, (vh * 0.14 - rect.bottom) / (vh * 0.24));
+    }
+
+    const op = Math.max(0.18, 1 - edgeDist * 0.82);
+    const blur = (edgeDist * 7).toFixed(2);
+    const y = (rect.top > vh * 0.78 ? edgeDist * 18 : -edgeDist * 12).toFixed(1);
+    const sc = (1 - edgeDist * 0.025).toFixed(4);
+
+    el.style.setProperty('--m-op', op.toFixed(3));
+    el.style.setProperty('--m-blur', `${blur}px`);
+    el.style.setProperty('--m-y', `${y}px`);
+    el.style.setProperty('--m-sc', sc);
+  }
+}
+
+let tickingScroll = false;
+window.addEventListener('scroll', () => {
+  if (!tickingScroll) {
+    requestAnimationFrame(() => {
+      updateScrollMorph();
+      tickingScroll = false;
+    });
+    tickingScroll = true;
+  }
+}, { passive: true });
+window.addEventListener('resize', updateScrollMorph, { passive: true });
+
 const DEFAULT_PRODUCTS = [
   { id:'keuangan', icon:'💰', name:'Finora Keuangan', desc:'Dashboard keuangan aman dengan proteksi sandi dan laporan otomatis.', apk:'', type:'soon' },
   { id:'catatan',  icon:'📒', name:'Catatan Pro',     desc:'Aplikasi catatan profesional dengan sinkronisasi real-time dan mode fokus.', apk:'', type:'soon' },
   { id:'shiftku',  icon:'📅', name:'ShiftKu',         desc:'Manajemen jadwal shift kerja — atur, pantau, dan kelola giliran.', apk:'', type:'soon' },
   { id:'learn',    icon:'🎓', name:'FinoraLearn',     desc:'Platform pembelajaran adaptif dengan jalur belajar personal.', apk:'#learn-demo', type:'demo' },
-  { id:'ai',       icon:'🤖', name:'FinoraAI',        desc:'Asisten cerdas berbasis AI untuk menjawab pertanyaan dan otomatiskan tugas.', apk:'#demo', type:'demo' },
+  { id:'ai',       icon:'🤖', name:'FinoraAI',        desc:'Asisten tanya jawab singkat untuk membantu pertanyaan harian.', apk:'#demo', type:'demo' },
   { id:'tools',    icon:'🛠️', name:'FinoraTools',     desc:'Kumpulan alat digital produktivitas: konverter, generator, utilitas.', apk:'', type:'soon' },
   { id:'web',      icon:'🌐', name:'FinoraWeb',       desc:'Layanan pembuatan website cepat, modern, dan responsif.', apk:'#contact', type:'link' }
 ];
@@ -828,15 +1042,15 @@ const NEWS_ARTICLES = [
   {
     id: 'finora-ai-harian',
     showThumb: true,
-    thumb: '🤖',
-    category: 'AI',
-    title: 'Bagaimana FinoraAI Membantu Pekerjaan Harian',
-    summary: 'Kenali cara kerja AI yang bisa mengotomatiskan tugas berulang.',
+    thumb: '⚙️',
+    category: 'Produktivitas',
+    title: 'Menyusun Alur Kerja Harian Lebih Teratur',
+    summary: 'Menggabungkan catatan, jadwal shift, dan evaluasi rutin.',
     date: '18 Nov 2025',
     content: [
-      'Asisten AI membantu menyusun draf awal, merangkum poin penting, dan mencari ide lebih cepat dibanding memulai dari nol.',
-      'Kunci hasil terbaik adalah memberikan instruksi yang jelas mengenai konteks, tujuan, dan format keluaran.',
-      'Selalu tinjau kembali hasil keluaran AI agar sesuai dengan kebutuhan dan standar kerja Anda.'
+      'Gunakan daftar prioritas harian singkat agar tugas utama selesai lebih awal tanpa terpecah.',
+      'Catat ringkasan pekerjaan di satu tempat agar mudah ditinjau kembali kapan saja.',
+      'Evaluasi jadwal mingguan secara berkala untuk menjaga keseimbangan waktu kerja dan istirahat.'
     ]
   }
 ];
@@ -857,7 +1071,7 @@ const LEGAL_DOCS = {
     title: 'Syarat & Ketentuan Penggunaan',
     summary: 'Ketentuan dasar penggunaan situs induk dan demo interaktif FINORATECH.',
     points: [
-      'Simulasi tabungan, demo FinoraAI, dan latihan FinoraLearn disediakan untuk tujuan informasi dan demonstrasi fitur.',
+      'Simulasi tabungan, demo tanya jawab, dan latihan FinoraLearn disediakan untuk tujuan informasi dan demonstrasi fitur.',
       'Tautan unduhan aplikasi atau layanan terkait dikelola dan diperbarui oleh tim pengelola FINORATECH.',
       'Harap gunakan formulir kontak secara wajar dan hindari pengiriman konten yang melanggar hukum.'
     ]
@@ -870,16 +1084,6 @@ const MESSAGES_KEY = 'contact_messages';
 
 let productsCache = JSON.parse(JSON.stringify(DEFAULT_PRODUCTS));
 let activeProductFilter = 'all';
-let observer;
-
-function applyStagger(container){
-  if (!container) return;
-  const items = container.querySelectorAll('.reveal');
-  items.forEach((el, i) => {
-    el.style.setProperty('--stagger', `${Math.min(i * 75, 450)}ms`);
-    observer && observer.observe(el);
-  });
-}
 
 async function getAdminList(){
   if (!firebaseReady) return {};
@@ -954,7 +1158,7 @@ function renderNews(){
   grid.innerHTML = NEWS_ARTICLES.map(art => {
     const thumbHtml = art.showThumb ? `<div class="news-thumb">${escapeHtml(art.thumb)}</div>` : '';
     return `
-      <article class="news-card reveal">
+      <article class="news-card scroll-morph">
         ${thumbHtml}
         <div class="news-body">
           <span class="cat">${escapeHtml(art.category)}</span>
@@ -968,7 +1172,7 @@ function renderNews(){
       </article>
     `;
   }).join('');
-  applyStagger(grid);
+  refreshMorphNodes();
 }
 
 function matchesFilter(product, filter){
@@ -985,28 +1189,32 @@ function renderProducts(){
   const filtered = productsCache.filter(p => matchesFilter(p, activeProductFilter));
   if (!filtered.length) {
     grid.innerHTML = `<div class="card" style="grid-column:1/-1"><p class="muted">Belum ada produk pada kategori ini.</p></div>`;
+    refreshMorphNodes();
     return;
   }
   grid.innerHTML = filtered.map(p => {
-    let action = '';
+    let badge = 'SEGERA';
+    let action = `<span class="muted" style="font-size:.8rem">Dalam pengembangan</span>`;
     if (p.type === 'apk' && p.apk) {
-      action = `<a href="${escapeAttr(p.apk)}" class="card-link" target="_blank" rel="noopener">Download APK →</a>
-                <small class="muted" style="display:block;margin-top:6px;font-size:.73rem">📱 Android · Gratis</small>`;
+      badge = 'ANDROID APK';
+      action = `<a href="${escapeAttr(p.apk)}" class="card-link" target="_blank" rel="noopener">Download APK ↗</a>`;
     } else if (p.type === 'demo') {
-      action = `<a href="${escapeAttr(p.apk || '#demo')}" class="card-link">Coba Demo →</a>`;
+      badge = 'DEMO AKTIF';
+      action = `<a href="${escapeAttr(p.apk || '#demo')}" class="card-link">Coba Demo ↗</a>`;
     } else if (p.type === 'link' && p.apk) {
-      action = `<a href="${escapeAttr(p.apk)}" class="card-link">Pelajari →</a>`;
-    } else {
-      action = `<span class="tag soon">Segera Hadir</span>`;
+      badge = 'LAYANAN';
+      action = `<a href="${escapeAttr(p.apk)}" class="card-link">Pelajari ↗</a>`;
     }
-    return `<div class="card reveal">
-      <div class="card-thumb">${p.icon}</div>
-      <h3>${p.name}</h3>
+    return `<div class="card scroll-morph">
+      <div class="card-top">
+        <h3>${p.icon} ${p.name}</h3>
+        <span class="pill-tag">${badge}</span>
+      </div>
       <p>${p.desc}</p>
       <div class="card-actions">${action}</div>
     </div>`;
   }).join('');
-  applyStagger(grid);
+  refreshMorphNodes();
 }
 
 document.querySelectorAll('#productFilters .filter-btn').forEach(btn => {
@@ -1198,12 +1406,8 @@ toggleSetupModeBtn?.addEventListener('click', () => {
   setModalMode(isReg ? 'login' : 'register');
 });
 
-document.getElementById('loginCancel')?.addEventListener('click', () => {
-  loginModal.classList.remove('show');
-});
-document.getElementById('regCancel')?.addEventListener('click', () => {
-  loginModal.classList.remove('show');
-});
+document.getElementById('loginCancel')?.addEventListener('click', () => loginModal.classList.remove('show'));
+document.getElementById('regCancel')?.addEventListener('click', () => loginModal.classList.remove('show'));
 loginModal?.addEventListener('click', e => {
   if (e.target === loginModal) loginModal.classList.remove('show');
 });
@@ -1380,16 +1584,16 @@ window.addEventListener('scroll', () => {
   const scrolled = (h.scrollTop) / (h.scrollHeight - h.clientHeight) * 100;
   if (progress) progress.style.width = scrolled + '%';
   if (backTop) backTop.classList.toggle('show', h.scrollTop > 400);
-});
+}, { passive: true });
 backTop?.addEventListener('click', () => window.scrollTo({top:0,behavior:'smooth'}));
 
-const sections = document.querySelectorAll('section[id]');
+const sections = document.querySelectorAll('section[id], .light-band[id]');
 const navA = document.querySelectorAll('.nav-links a');
 window.addEventListener('scroll', () => {
   let cur = '';
-  sections.forEach(s => { if (window.scrollY >= s.offsetTop - 120) cur = s.id; });
+  sections.forEach(s => { if (window.scrollY >= s.offsetTop - 130) cur = s.id; });
   navA.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + cur));
-});
+}, { passive: true });
 
 document.querySelectorAll('.faq-q').forEach(btn => {
   btn.addEventListener('click', () => {
@@ -1406,15 +1610,6 @@ document.querySelectorAll('.faq-q').forEach(btn => {
     }
   });
 });
-
-observer = new IntersectionObserver(entries => {
-  entries.forEach(e => {
-    if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); }
-  });
-}, { threshold: 0.08, rootMargin: '0px 0px -24px 0px' });
-
-document.querySelectorAll('section').forEach(sec => applyStagger(sec));
-document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 
 const fmt = n => 'Rp ' + Math.round(n).toLocaleString('id-ID');
 function hitungTabungan(){
@@ -1433,13 +1628,12 @@ const chatBox = document.getElementById('chatBox');
 const chatForm = document.getElementById('chatForm');
 const chatInput = document.getElementById('chatInput');
 const responses = {
-  'hemat':'Untuk hemat, coba aturan 50/30/20: 50% kebutuhan, 30% keinginan, 20% tabungan. 💰',
-  'keuangan':'Finora Keuangan punya dashboard aman dengan proteksi sandi dan laporan otomatis. 📊',
-  'shift':'ShiftKu membantu atur jadwal shift kerja — pantau giliran, kelola tim. 📅',
-  'catatan':'Catatan Pro punya sinkronisasi real-time dan mode fokus. 📒',
-  'ai':'FinoraAI bisa jawab pertanyaan, otomatiskan tugas, dan beri rekomendasi cerdas. 🤖',
-  'halo':'Halo! Ada yang bisa saya bantu soal produk Finora? 😊',
-  'default':'Pertanyaan menarik! Untuk info lengkap, kunjungi bagian Produk atau hubungi tim kami di #contact. 😊'
+  'hemat':'Untuk hemat, coba aturan 50/30/20: 50% kebutuhan, 30% keinginan, 20% tabungan.',
+  'keuangan':'Finora Keuangan membantu memantau saldo, pemasukan, dan pengeluaran rutin.',
+  'shift':'ShiftKu membantu menyusun jadwal shift kerja dan memantau giliran tim.',
+  'catatan':'Catatan Pro dirancang untuk menyimpan catatan harian dengan tampilan fokus.',
+  'halo':'Halo! Ada yang bisa saya bantu seputar produk Finora?',
+  'default':'Silakan cek bagian Produk di atas atau kirim pertanyaan lewat formulir Kontak.'
 };
 chatForm?.addEventListener('submit', e => {
   e.preventDefault();
@@ -1450,7 +1644,7 @@ chatForm?.addEventListener('submit', e => {
   setTimeout(() => {
     const key = Object.keys(responses).find(k => text.toLowerCase().includes(k)) || 'default';
     addMsg(responses[key], 'bot');
-  }, 600);
+  }, 450);
 });
 function addMsg(text, type){
   const div = document.createElement('div');
@@ -1491,16 +1685,16 @@ const LEARN_TRACKS = {
   ],
   ai: [
     {
-      q: 'Bagaimana cara mendapatkan jawaban yang lebih relevan saat bertanya pada asisten AI?',
-      opts: ['Memberi konteks, tujuan, dan format yang jelas', 'Menulis satu kata tanpa konteks', 'Mengulang pertanyaan yang sama tanpa detail'],
+      q: 'Bagaimana cara mendapatkan hasil yang lebih relevan saat menggunakan alat bantu digital?',
+      opts: ['Memberi konteks, tujuan, dan format yang jelas', 'Menulis satu kata tanpa konteks', 'Mengulang perintah yang sama tanpa detail'],
       ans: 0,
-      tip: 'Konteks yang spesifik membantu AI menyesuaikan jawaban sesuai kebutuhan Anda.'
+      tip: 'Konteks yang spesifik membantu keluaran sesuai kebutuhan Anda.'
     },
     {
-      q: 'Untuk tugas berulang seperti merangkum poin rapat, peran AI paling tepat sebagai...',
-      opts: ['Pengganti seluruh keputusan manusia', 'Asisten pendamping untuk mempercepat draf awal', 'Sumber data tanpa verifikasi'],
+      q: 'Untuk tugas berulang seperti merangkum poin rapat, langkah terbaik setelah membuat draf adalah...',
+      opts: ['Langsung mengirim tanpa membaca', 'Meninjau ulang agar sesuai standar kerja', 'Menghapus catatan sumber'],
       ans: 1,
-      tip: 'AI sangat efektif membuat draf atau rangkuman awal, lalu tetap ditinjau oleh pengguna.'
+      tip: 'Peninjauan akhir memastikan setiap detail tetap akurat.'
     }
   ]
 };
@@ -1525,7 +1719,7 @@ function renderLearnQuiz(){
     if (learnScoreText) learnScoreText.textContent = `Skor akhir: ${score}/${total}`;
     if (learnBarFill) learnBarFill.style.width = '100%';
     learnQuizBox.innerHTML = `
-      <div class="quiz-q">🎉 Latihan Jalur Selesai!</div>
+      <div class="quiz-q">Latihan Jalur Selesai</div>
       <p class="muted" style="font-size:.88rem">Anda menjawab benar <b>${score}</b> dari <b>${total}</b> pertanyaan pada jalur ini.</p>
       <div class="quiz-footer">
         <button type="button" class="btn btn-primary btn-sm" id="learnRestartBtn">Ulangi Latihan</button>
@@ -1604,6 +1798,7 @@ document.querySelectorAll('#learnTracks .track-btn').forEach(btn => {
 renderLearnQuiz();
 renderNews();
 loadProductsRealtime();
+refreshMorphNodes();
 if (location.hash === '#admin') {
   setTimeout(() => document.getElementById('adminTrigger')?.click(), 400);
 }
