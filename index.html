@@ -11,7 +11,7 @@
 <meta property="og:description" content="Satu rumah digital untuk keuangan, catatan, shift kerja, pembelajaran, dan utilitas harian.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230b0c10'/><text x='50' y='68' font-size='55' text-anchor='middle' fill='white' font-family='Arial' font-weight='bold'>F</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
 <style>
   :root{
     --bg:#050507;
@@ -79,22 +79,75 @@
   .muted{color:var(--muted)}
   #progress{position:fixed;top:0;left:0;height:2px;width:0;z-index:200;background:var(--accent);transition:width .1s linear}
 
-  /* Header rapat & tegas seperti referensi */
+  /* Header bersih tanpa ikon kotak di kiri & tema di dalam menu */
   header{
     position:sticky;top:0;z-index:100;
-    background:rgba(5,5,7,.86);
+    background:rgba(5,5,7,.88);
     backdrop-filter:blur(16px);
     border-bottom:1px solid var(--line);
   }
-  [data-theme="light"] header{background:rgba(242,242,240,.9)}
-  .nav{display:flex;align-items:center;justify-content:space-between;height:64px;gap:14px}
-  .logo{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.03em;font-size:1.05rem;text-decoration:none;color:inherit}
-  .logo .dot{width:24px;height:24px;border-radius:7px;background:var(--accent);transition:transform .3s var(--ease-smooth)}
-  .logo:hover .dot{transform:rotate(-8deg) scale(1.06)}
-  .nav-links{display:flex;gap:22px;list-style:none;margin-left:auto}
-  .nav-links a{color:var(--muted);text-decoration:none;font-size:.88rem;font-weight:500;transition:color .2s;position:relative;padding:4px 0}
-  .nav-links a:hover,.nav-links a.active{color:var(--text)}
-  .nav-links a.active::after{content:"";position:absolute;bottom:-4px;left:0;right:0;height:2px;background:var(--accent)}
+  [data-theme="light"] header{background:rgba(242,242,240,.92)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:64px;gap:14px;position:relative}
+  .logo{
+    font-family:'Space Grotesk','Inter',sans-serif;
+    font-weight:700;
+    letter-spacing:.12em;
+    font-size:1.08rem;
+    text-decoration:none;
+    color:inherit;
+    display:inline-flex;
+    align-items:center;
+    text-transform:uppercase;
+  }
+  .nav-links{
+    display:none;
+    position:absolute;
+    top:64px;
+    right:0;
+    min-width:230px;
+    flex-direction:column;
+    gap:2px;
+    list-style:none;
+    background:var(--bg-2);
+    border:1px solid var(--line);
+    border-radius:16px;
+    padding:10px;
+    box-shadow:0 22px 48px rgba(0,0,0,.45);
+  }
+  .nav-links.open{display:flex}
+  .nav-links a{
+    color:var(--muted);
+    text-decoration:none;
+    font-size:.88rem;
+    font-weight:500;
+    transition:color .2s,background .2s;
+    padding:10px 14px;
+    border-radius:10px;
+    display:block;
+  }
+  .nav-links a:hover,.nav-links a.active{color:var(--text);background:var(--surface)}
+  .menu-theme-item{
+    margin-top:6px;
+    padding-top:8px;
+    border-top:1px solid var(--line);
+  }
+  .menu-theme-btn{
+    width:100%;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:10px 14px;
+    border-radius:10px;
+    border:1px solid var(--line);
+    background:var(--surface);
+    color:var(--text);
+    font-family:inherit;
+    font-size:.86rem;
+    font-weight:600;
+    cursor:pointer;
+    transition:border-color .2s,background .2s;
+  }
+  .menu-theme-btn:hover{border-color:var(--accent);background:var(--surface-hover)}
 
   .btn{
     display:inline-flex;align-items:center;justify-content:center;gap:8px;
@@ -112,11 +165,25 @@
   .btn-danger{background:rgba(239,68,68,.15);border:1px solid rgba(239,68,68,.4);color:#ff8a8a;border-radius:10px}
   .btn-danger:hover{background:rgba(239,68,68,.25)}
   .btn-sm{padding:7px 14px;font-size:.78rem;border-radius:999px}
-  .theme-toggle{width:38px;height:38px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--text);cursor:pointer;font-size:1rem;display:grid;place-items:center;transition:transform .25s,border-color .25s}
-  .theme-toggle:hover{border-color:var(--accent);transform:rotate(12deg)}
-  .menu-toggle{display:none;background:none;border:1px solid var(--line);border-radius:999px;padding:6px 14px;color:var(--text);font-size:.82rem;font-weight:600;cursor:pointer;font-family:inherit}
+  .menu-toggle{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:999px;
+    padding:7px 15px;
+    color:var(--text);
+    font-size:.78rem;
+    font-weight:700;
+    letter-spacing:.06em;
+    cursor:pointer;
+    font-family:inherit;
+    transition:border-color .2s,background .2s;
+  }
+  .menu-toggle:hover{border-color:var(--accent);background:var(--surface-hover)}
 
-  /* Hero rapat langsung ke inti, tanpa jarak kosong berlebih */
+  /* Hero rapat langsung ke inti */
   .hero{padding:36px 0 64px;text-align:center}
   .hero-center{max-width:780px;margin:0 auto}
   .hero h1{
@@ -136,7 +203,6 @@
   .hero-sub strong{color:var(--text);font-weight:600}
   .hero-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-bottom:36px}
 
-  /* Kata-kata animasi blur-ke-tajam saat masuk & scroll */
   .blur-word{
     display:inline-block;
     opacity:0;
@@ -153,7 +219,6 @@
     }
   }
 
-  /* Preview App Terpadu di Hero (mirip kartu preview di video) */
   .hero-stage{
     max-width:740px;
     margin:0 auto 34px;
@@ -207,7 +272,6 @@
   .stage-metric small{display:block;font-size:.7rem;color:var(--muted)}
   .stage-metric b{display:block;font-size:1.05rem;margin-top:2px;color:var(--text)}
 
-  /* Kartu interaktif gaya video */
   .grid{display:grid;gap:16px}
   .grid-3{grid-template-columns:repeat(3,1fr)}
   .grid-2{grid-template-columns:repeat(2,1fr)}
@@ -249,7 +313,6 @@
   .card-link{display:inline-flex;align-items:center;gap:6px;font-size:.84rem;font-weight:600;color:var(--text);text-decoration:none;transition:gap .25s var(--ease-smooth);background:none;border:0;padding:0;cursor:pointer;font-family:inherit}
   .card-link:hover{gap:11px}
 
-  /* Blok Abu-Abu Terang di Tengah Halaman (mirip transisi layar putih/abu-abu di video) */
   .light-band{
     background:var(--light-bg);
     color:var(--light-text);
@@ -283,7 +346,6 @@
   .light-band .btn-dark{background:#111215;color:#ffffff;border-color:#111215}
   .light-band .btn-dark:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(17,18,21,.22)}
 
-  /* Demo Panel & Kalkulator */
   .demo-panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;transition:transform .38s var(--ease-smooth),border-color .3s}
   .demo-panel:hover{transform:translateY(-4px);border-color:var(--accent)}
   .demo-head{padding:14px 18px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px;font-size:.85rem;font-weight:600}
@@ -307,7 +369,6 @@
   .calc-result small{font-size:.72rem;color:var(--muted);display:block}
   .calc-result b{font-size:1.4rem;color:var(--text)}
 
-  /* FinoraLearn Demo */
   .learn-panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-top:18px}
   .learn-top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:18px}
   .learn-tracks{display:flex;gap:8px;flex-wrap:wrap}
@@ -329,7 +390,6 @@
   .quiz-feedback{margin-top:12px;font-size:.84rem;color:var(--muted);min-height:20px}
   .quiz-footer{margin-top:16px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
 
-  /* News & Pricing */
   .news-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
   .news-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;transition:transform .4s var(--ease-smooth),border-color .3s,box-shadow .4s;display:flex;flex-direction:column}
   .news-card:hover{transform:translateY(-6px);border-color:var(--accent);box-shadow:0 22px 46px rgba(0,0,0,.35)}
@@ -354,7 +414,6 @@
   .price-card li{font-size:.85rem;color:var(--muted)}
   .price-card li::before{content:"•";color:var(--text);margin-right:8px}
 
-  /* FAQ Accordion seperti di video */
   .faq-item{background:var(--surface);border:1px solid var(--line);border-radius:16px;margin-bottom:10px;overflow:hidden;transition:border-color .28s,background .28s}
   .faq-item:hover{border-color:var(--accent);background:var(--surface-hover)}
   .faq-q{width:100%;text-align:left;background:none;border:0;color:var(--text);padding:18px 22px;font-size:.95rem;font-weight:600;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px;font-family:inherit}
@@ -364,7 +423,6 @@
   .faq-item.open .faq-a{max-height:220px}
   .faq-item.open .plus{transform:rotate(45deg)}
 
-  /* Contact */
   .contact-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:24px;align-items:start}
   .form-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
   .form{display:grid;gap:14px}
@@ -397,7 +455,6 @@
   #backTop.show{opacity:1;pointer-events:auto}
   #backTop:hover{border-color:var(--accent);transform:translateY(-3px)}
 
-  /* Scroll-linked Blur & Motion (mengikuti arah dan posisi scroll secara nyata) */
   .scroll-morph{
     opacity:var(--m-op,1);
     filter:blur(var(--m-blur,0px));
@@ -469,16 +526,13 @@
   @media(max-width:860px){
     .stage-tabs,.stage-metrics,.grid-3,.grid-2,.contact-grid,.news-grid{grid-template-columns:1fr}
     .footer-grid{grid-template-columns:1fr 1fr}
-    .nav-links{display:none;position:absolute;top:64px;left:0;right:0;flex-direction:column;gap:0;background:var(--bg-2);border-bottom:1px solid var(--line);padding:10px 0}
-    .nav-links.open{display:flex}
-    .nav-links a{display:block;padding:12px 22px}
-    .menu-toggle{display:inline-flex;align-items:center}
     .admin-table th:nth-child(2),.admin-table td:nth-child(2){display:none}
   }
   @media(max-width:520px){
     .footer-grid{grid-template-columns:1fr}
     section{padding:58px 0}
     .hero{padding:26px 0 52px}
+    .nav-links{left:22px;right:22px}
   }
 </style>
 </head>
@@ -488,7 +542,8 @@
 
 <header>
   <div class="container nav">
-    <a href="#" class="logo"><span class="dot"></span> FINORATECH</a>
+    <a href="#" class="logo">FINORATECH</a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Menu" aria-expanded="false">MENU</button>
     <ul class="nav-links" id="navLinks">
       <li><a href="#products">Produk</a></li>
       <li><a href="#keunggulan">Keunggulan</a></li>
@@ -497,9 +552,13 @@
       <li><a href="#pricing">Harga</a></li>
       <li><a href="#faq">FAQ</a></li>
       <li><a href="#contact">Kontak</a></li>
+      <li class="menu-theme-item">
+        <button type="button" class="menu-theme-btn" id="themeToggle" aria-label="Ganti tema">
+          <span id="themeLabel">Tema: Gelap</span>
+          <span id="themeIcon">🌙</span>
+        </button>
+      </li>
     </ul>
-    <button class="theme-toggle" id="themeToggle" aria-label="Ganti tema">🌙</button>
-    <button class="menu-toggle" id="menuToggle" aria-label="Menu">MENU</button>
   </div>
 </header>
 
@@ -744,7 +803,7 @@
   <div class="container">
     <div class="footer-grid">
       <div>
-        <div class="logo" style="margin-bottom:12px"><span class="dot"></span> FINORATECH</div>
+        <div class="logo" style="margin-bottom:12px">FINORATECH</div>
         <p class="muted" style="font-size:.83rem;max-width:280px">Ekosistem aplikasi digital untuk keuangan, jadwal kerja, catatan, dan pembelajaran.</p>
       </div>
       <div><h5>Produk</h5><a href="#products">Finora Keuangan</a><a href="#products">Catatan Pro</a><a href="#products">ShiftKu</a><a href="#products">FinoraLearn</a></div>
@@ -814,7 +873,7 @@
   <div class="admin-header">
     <div class="container">
       <div style="display:flex;align-items:center;gap:12px">
-        <span class="logo" style="font-size:.95rem"><span class="dot"></span> FINORATECH</span>
+        <span class="logo" style="font-size:.95rem">FINORATECH</span>
         <span class="admin-badge">● Admin Mode</span>
       </div>
       <div style="display:flex;gap:8px">
@@ -896,7 +955,6 @@ window.showToast = function(msg, isErr=false){
   toastTimer = setTimeout(() => t.classList.remove('show'), 3000);
 };
 
-/* Pecah kata pada judul utama untuk efek blur-to-sharp berurutan seperti di video */
 (function initHeroWords(){
   const h1 = document.getElementById('heroTitle');
   if (!h1) return;
@@ -904,7 +962,6 @@ window.showToast = function(msg, isErr=false){
   h1.innerHTML = words.map((w, i) => `<span class="blur-word" style="--wd:${i * 75}ms">${w}</span>`).join(' ');
 })();
 
-/* Interactive Stage Tabs di Hero */
 const STAGE_DATA = {
   keuangan: {
     status: 'Ringkasan Aktif · Finora Keuangan',
@@ -955,7 +1012,6 @@ document.querySelectorAll('#stageTabs .stage-tab').forEach(btn => {
   });
 });
 
-/* Mesin Scroll-Linked Blur & Motion (animasi hidup mengikuti arah scroll turun-naik) */
 let morphNodes = [];
 function refreshMorphNodes(){
   morphNodes = Array.from(document.querySelectorAll('.scroll-morph'));
@@ -968,7 +1024,6 @@ function updateScrollMorph(){
     const rect = el.getBoundingClientRect();
     if (rect.bottom < -120 || rect.top > vh + 120) continue;
 
-    // Jarak dari area fokus layar (0 = di dalam area baca utama, >0 = mendekati tepi atas/bawah)
     let edgeDist = 0;
     if (rect.top > vh * 0.78) {
       edgeDist = Math.min(1, (rect.top - vh * 0.78) / (vh * 0.28));
@@ -1415,6 +1470,8 @@ document.addEventListener('keydown', e => {
   if (e.key === 'Escape') {
     window.closeDetailModal();
     loginModal?.classList.remove('show');
+    navLinks?.classList.remove('open');
+    menuToggle?.setAttribute('aria-expanded', 'false');
   }
 });
 
@@ -1561,21 +1618,39 @@ contactForm?.addEventListener('submit', async e => {
 });
 
 const themeToggle = document.getElementById('themeToggle');
+const themeLabel = document.getElementById('themeLabel');
+const themeIcon = document.getElementById('themeIcon');
+function applyThemeUI(theme){
+  document.documentElement.setAttribute('data-theme', theme);
+  if (themeLabel) themeLabel.textContent = theme === 'dark' ? 'Tema: Gelap' : 'Tema: Terang';
+  if (themeIcon) themeIcon.textContent = theme === 'dark' ? '🌙' : '☀️';
+}
 const savedTheme = localStorage.getItem('finora-theme') || 'dark';
-document.documentElement.setAttribute('data-theme', savedTheme);
-themeToggle.textContent = savedTheme === 'dark' ? '🌙' : '☀️';
-themeToggle.addEventListener('click', () => {
+applyThemeUI(savedTheme);
+themeToggle?.addEventListener('click', () => {
   const cur = document.documentElement.getAttribute('data-theme');
   const next = cur === 'dark' ? 'light' : 'dark';
-  document.documentElement.setAttribute('data-theme', next);
+  applyThemeUI(next);
   localStorage.setItem('finora-theme', next);
-  themeToggle.textContent = next === 'dark' ? '🌙' : '☀️';
 });
 
 const menuToggle = document.getElementById('menuToggle');
 const navLinks = document.getElementById('navLinks');
-menuToggle?.addEventListener('click', () => navLinks.classList.toggle('open'));
-navLinks?.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
+menuToggle?.addEventListener('click', e => {
+  e.stopPropagation();
+  const open = navLinks.classList.toggle('open');
+  menuToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+});
+navLinks?.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+  navLinks.classList.remove('open');
+  menuToggle?.setAttribute('aria-expanded', 'false');
+}));
+document.addEventListener('click', e => {
+  if (navLinks && menuToggle && !navLinks.contains(e.target) && !menuToggle.contains(e.target)) {
+    navLinks.classList.remove('open');
+    menuToggle.setAttribute('aria-expanded', 'false');
+  }
+});
 
 const progress = document.getElementById('progress');
 const backTop = document.getElementById('backTop');
