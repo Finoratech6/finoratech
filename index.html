@@ -406,7 +406,7 @@
   .testi-meta b{display:block;font-size:.84rem}
   .testi-meta span{display:block;font-size:.74rem;color:var(--muted)}
 
-  .news-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .news-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
   .news-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;transition:transform .48s var(--ease-silk),border-color .35s,box-shadow .48s;display:flex;flex-direction:column}
   .news-card:hover{transform:translateY(-6px);border-color:var(--accent);box-shadow:0 22px 46px rgba(0,0,0,.35)}
   .news-thumb{height:120px;background:var(--bg-2);border-bottom:1px solid var(--line);display:grid;place-items:center;font-size:2rem;transition:transform .48s var(--ease-silk)}
@@ -481,6 +481,7 @@
   .modal-overlay.show .modal{animation:msgSmooth .4s var(--ease-silk) both}
   .modal{background:var(--bg-2);border:1px solid var(--line);border-radius:20px;padding:30px;max-width:420px;width:100%;box-shadow:0 30px 80px rgba(0,0,0,.6);margin:auto}
   .modal.detail-modal{max-width:560px}
+  .modal.tool-modal{max-width:580px}
   .modal h3{margin-bottom:6px}
   .modal p.muted{font-size:.85rem;margin-bottom:20px}
   .detail-meta{font-size:.74rem;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.08em;margin-bottom:8px}
@@ -489,6 +490,19 @@
   .detail-list li{font-size:.85rem;color:var(--text);padding:10px 12px;border-radius:10px;background:var(--surface);border:1px solid var(--line)}
   .modal-actions{display:flex;gap:10px;margin-top:8px;flex-wrap:wrap}
   .modal-actions .btn{flex:1}
+
+  .calc-grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:14px}
+  @media(max-width:520px){.calc-grid-2{grid-template-columns:1fr}}
+  .calc-field label{display:block;font-size:.76rem;color:var(--muted);margin-bottom:4px;font-weight:600}
+  .calc-field input,.calc-field select{
+    width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--line);
+    background:var(--surface);color:var(--text);font-family:inherit;font-size:.88rem
+  }
+  .calc-field input:focus,.calc-field select:focus{outline:none;border-color:var(--accent)}
+  .tool-output{
+    background:var(--surface);border:1px solid var(--line);border-radius:14px;
+    padding:14px;font-size:.86rem;margin-bottom:14px
+  }
 
   .toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(100px);background:#15803d;color:#fff;padding:12px 24px;border-radius:12px;font-weight:600;font-size:.88rem;z-index:400;transition:transform .38s var(--ease-silk);max-width:90vw;text-align:center}
   .toast.show{transform:translateX(-50%) translateY(0)}
@@ -548,15 +562,15 @@
       <div class="stage-tabs" id="stageTabs">
         <button type="button" class="stage-tab active" data-stage="keuangan">
           <b>Finora Keuangan</b>
-          <span>Catat arus kas, anggaran & target tabungan.</span>
+          <span>Catat arus kas, anggaran &amp; target tabungan.</span>
         </button>
         <button type="button" class="stage-tab" data-stage="shiftku">
           <b>ShiftKu</b>
-          <span>Susun jadwal giliran kerja & shift tim.</span>
+          <span>Susun jadwal giliran kerja &amp; shift tim.</span>
         </button>
         <button type="button" class="stage-tab" data-stage="catatan">
-          <b>Catatan Pro & Learn</b>
-          <span>Catatan kerja fokus & latihan bertahap.</span>
+          <b>Catatan Pro &amp; Learn</b>
+          <span>Catatan kerja fokus &amp; latihan bertahap.</span>
         </button>
       </div>
       <div class="stage-body" id="stageBody">
@@ -615,12 +629,12 @@
       </div>
       <div class="light-card scroll-morph">
         <div class="step-num">03</div>
-        <h3>Catatan & Dokumentasi Fokus</h3>
+        <h3>Catatan &amp; Dokumentasi Fokus</h3>
         <p class="muted" style="margin-top:8px">Simpan ide, ringkasan rapat, dan daftar kerja harian secara terstruktur tanpa gangguan tampilan.</p>
       </div>
       <div class="light-card scroll-morph">
         <div class="step-num">04</div>
-        <h3>Pembelajaran Adaptif & Asisten</h3>
+        <h3>Pembelajaran Adaptif &amp; Asisten</h3>
         <p class="muted" style="margin-top:8px">Asah pemahaman keuangan, produktivitas, dan dasar kerja digital langsung lewat latihan interaktif.</p>
       </div>
     </div>
@@ -666,7 +680,7 @@
     <div class="learn-top">
       <div>
         <span class="eyebrow" style="margin-bottom:8px">FinoraLearn · Demo</span>
-        <h3 style="font-size:1.25rem">Latihan Kilat & Jalur Belajar</h3>
+        <h3 style="font-size:1.25rem">Latihan Kilat &amp; Jalur Belajar</h3>
       </div>
       <div class="learn-tracks" id="learnTracks">
         <button type="button" class="track-btn active" data-track="finance">Keuangan</button>
@@ -711,7 +725,7 @@
       <p>"Tampilannya bersih dan nggak bikin mata lelah. Cocok buat nyimpan poin kerja harian dan latihan singkat."</p>
       <div class="testi-meta">
         <div class="testi-av">BP</div>
-        <div><b>Bagus P.</b><span>Pengguna Catatan Pro & Learn</span></div>
+        <div><b>Bagus P.</b><span>Pengguna Catatan Pro &amp; Learn</span></div>
       </div>
     </div>
   </div>
@@ -719,7 +733,7 @@
 
 <section id="news" class="container">
   <div class="section-head">
-    <h2 class="type-wipe">Pembaruan & Artikel</h2>
+    <h2 class="type-wipe">Pembaruan &amp; Artikel</h2>
     <p class="muted type-wipe" style="--wipe-delay:180ms">Informasi rilis aplikasi dan panduan singkat dari FINORATECH.</p>
   </div>
   <div class="news-grid" id="newsGrid"></div>
@@ -828,7 +842,7 @@
       <div>
         <h5>Legal</h5>
         <button type="button" class="footer-doc-link" id="openPrivacyBtn">Kebijakan Privasi</button>
-        <button type="button" class="footer-doc-link" id="openTermsBtn">Syarat & Ketentuan</button>
+        <button type="button" class="footer-doc-link" id="openTermsBtn">Syarat &amp; Ketentuan</button>
       </div>
     </div>
     <div class="footer-bottom">
@@ -848,6 +862,126 @@
     <ul class="detail-list" id="detailHighlights"></ul>
     <div class="modal-actions" id="detailActions">
       <button type="button" class="btn btn-primary" id="detailCloseBtn">Tutup</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Kalkulator (Terpisah) -->
+<div class="modal-overlay" id="calcToolModal" role="dialog" aria-modal="true" aria-labelledby="calcToolTitle">
+  <div class="modal tool-modal">
+    <div class="detail-meta">FINORATECH · KALKULATOR</div>
+    <h3 id="calcToolTitle">Kalkulator Proyeksi &amp; Rasio</h3>
+    <p class="muted" style="font-size:.84rem;margin-bottom:16px">Hitung estimasi nilai akhir dan cek rasio langsung di browser.</p>
+
+    <div class="calc-grid-2">
+      <div class="calc-field">
+        <label for="ctCapital">Modal Awal (Rp)</label>
+        <input type="number" id="ctCapital" value="12450000" step="100000">
+      </div>
+      <div class="calc-field">
+        <label for="ctPct">Target Perubahan (%)</label>
+        <input type="number" id="ctPct" value="15" step="0.5">
+      </div>
+      <div class="calc-field">
+        <label for="ctRoe">ROE (%)</label>
+        <input type="number" id="ctRoe" value="18" step="0.1">
+      </div>
+      <div class="calc-field">
+        <label for="ctPer">PER (x)</label>
+        <input type="number" id="ctPer" value="11.5" step="0.1">
+      </div>
+      <div class="calc-field">
+        <label for="ctPbv">PBV (x)</label>
+        <input type="number" id="ctPbv" value="1.5" step="0.1">
+      </div>
+      <div class="calc-field">
+        <label for="ctDer">DER (x)</label>
+        <input type="number" id="ctDer" value="0.45" step="0.05">
+      </div>
+    </div>
+
+    <div class="tool-output" id="ctOutput"></div>
+
+    <div class="modal-actions">
+      <button type="button" class="btn btn-ghost" id="ctResetBtn">Reset</button>
+      <button type="button" class="btn btn-primary" id="ctCloseBtn">Tutup</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal FinoraTools Demo (Terpisah) -->
+<div class="modal-overlay" id="toolsDemoModal" role="dialog" aria-modal="true" aria-labelledby="toolsDemoTitle">
+  <div class="modal tool-modal">
+    <div class="detail-meta">FINORATECH · FINORATOOLS DEMO</div>
+    <h3 id="toolsDemoTitle">FinoraTools · Demo Utilitas Cepat</h3>
+    <p class="muted" style="font-size:.84rem;margin-bottom:16px">Contoh utilitas cepat yang berjalan langsung di browser tanpa server.</p>
+
+    <div class="calc-grid-2">
+      <div class="calc-field">
+        <label for="fdMode">Jenis Demo</label>
+        <select id="fdMode">
+          <option value="split">Bagi Rata Dana / Tagihan</option>
+          <option value="target">Hitung Selisih Target (%)</option>
+        </select>
+      </div>
+      <div class="calc-field">
+        <label for="fdAmount">Nominal Utama (Rp)</label>
+        <input type="number" id="fdAmount" value="1000000" step="10000">
+      </div>
+      <div class="calc-field" style="grid-column:1/-1">
+        <label id="fdExtraLabel" for="fdExtra">Jumlah Bagian / Orang</label>
+        <input type="number" id="fdExtra" value="4" step="1">
+      </div>
+    </div>
+
+    <div class="tool-output" id="fdOutput"></div>
+
+    <div class="modal-actions">
+      <button type="button" class="btn btn-primary" id="fdCloseBtn">Tutup</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal FinoraWeb Demo (Terpisah) -->
+<div class="modal-overlay" id="webDemoModal" role="dialog" aria-modal="true" aria-labelledby="webDemoTitle">
+  <div class="modal tool-modal">
+    <div class="detail-meta">FINORATECH · FINORAWEB DEMO</div>
+    <h3 id="webDemoTitle">FinoraWeb · Builder &amp; Preview Cepat</h3>
+    <p class="muted" style="font-size:.84rem;margin-bottom:16px">Uji coba tampilan halaman web langsung di browser dan salin kode HTML dasarnya.</p>
+
+    <div class="calc-grid-2">
+      <div class="calc-field">
+        <label for="fwTemplate">Tipe Halaman</label>
+        <select id="fwTemplate">
+          <option value="landing">Landing Page Usaha</option>
+          <option value="portfolio">Profil &amp; Portofolio</option>
+          <option value="promo">Halaman Produk / Promo</option>
+        </select>
+      </div>
+      <div class="calc-field">
+        <label for="fwAccent">Warna Aksen</label>
+        <select id="fwAccent">
+          <option value="#38bdf8">Biru Langit</option>
+          <option value="#22c55e">Hijau Segar</option>
+          <option value="#f59e0b">Kuning Hangat</option>
+        </select>
+      </div>
+      <div class="calc-field">
+        <label for="fwBrand">Nama Brand / Judul</label>
+        <input type="text" id="fwBrand" value="Usaha Maju Jaya">
+      </div>
+      <div class="calc-field">
+        <label for="fwTagline">Subjudul Singkat</label>
+        <input type="text" id="fwTagline" value="Layanan cepat, rapi, dan siap pakai.">
+      </div>
+    </div>
+
+    <div class="tool-output" id="fwPreview"></div>
+
+    <div class="modal-actions">
+      <button type="button" class="btn btn-ghost" id="fwCopyBtn">Salin HTML</button>
+      <a href="#contact" class="btn btn-ghost" id="fwOrderBtn" data-subject="Pesan Pembuatan Website via FinoraWeb">Pesan Web</a>
+      <button type="button" class="btn btn-primary" id="fwCloseBtn">Tutup</button>
     </div>
   </div>
 </div>
@@ -1008,32 +1142,18 @@ document.querySelectorAll('#stageTabs .stage-tab').forEach(btn => {
   });
 });
 
-/* 1 kalimat tagline unik per aplikasi */
 const DEFAULT_PRODUCTS = [
   { id:'keuangan', icon:'💰', name:'Finora Keuangan', desc:'Catat arus kas, atur anggaran bulanan, dan pantau target tabungan dalam satu dasbor yang aman.', apk:'', type:'soon' },
   { id:'catatan',  icon:'📒', name:'Catatan Pro',     desc:'Tulis ide, ringkasan kerja, dan daftar tugas harian dengan tampilan fokus yang bebas gangguan.', apk:'', type:'soon' },
   { id:'shiftku',  icon:'📅', name:'ShiftKu',         desc:'Susun jadwal giliran kerja dan atur pembagian shift tim agar operasional tetap rapi tanpa bentrok.', apk:'', type:'soon' },
   { id:'learn',    icon:'🎓', name:'FinoraLearn',     desc:'Belajar konsep praktis lewat latihan interaktif bertahap yang menyesuaikan ritme pemahamanmu.', apk:'#learn-demo', type:'demo' },
   { id:'ai',       icon:'🤖', name:'FinoraAI',        desc:'Asisten tanya jawab cepat untuk membantu merangkum ide, menyusun langkah kerja, dan menjawab pertanyaan harian.', apk:'#demo', type:'demo' },
-  { id:'tools',    icon:'🛠️', name:'FinoraTools',     desc:'Kumpulan utilitas dan konverter praktis siap pakai untuk mempercepat pekerjaan digital sehari-hari.', apk:'', type:'soon' },
-  { id:'web',      icon:'🌐', name:'FinoraWeb',       desc:'Bangun halaman web yang ringan, responsif, dan siap tampil profesional untuk kebutuhan personal maupun usaha.', apk:'#contact', type:'link' }
+  { id:'kalkulator', icon:'🧮', name:'Kalkulator',    desc:'Simulasi proyeksi nilai akhir dan cek cepat rasio fundamental langsung di browser.', apk:'#kalkulator-modal', type:'demo' },
+  { id:'tools',    icon:'🛠️', name:'FinoraTools Demo', desc:'Coba demo utilitas cepat (pembagian nominal & target persentase) langsung di browser.', apk:'#finoratools-demo', type:'demo' },
+  { id:'web',      icon:'🌐', name:'FinoraWeb',       desc:'Bangun halaman web yang ringan, responsif, dan siap tampil profesional untuk kebutuhan personal maupun usaha.', apk:'#finoraweb-demo', type:'demo' }
 ];
 
 const NEWS_ARTICLES = [
-  {
-    id: 'shiftku-rilis',
-    showThumb: false,
-    thumb: '',
-    category: 'Dirilis',
-    title: 'ShiftKu Telah Dirilis Resmi',
-    summary: 'Aplikasi manajemen shift kerja kini telah dirilis untuk mengatur jadwal, memantau giliran, dan mengelola tim kerja.',
-    date: 'Dirilis · FINORATECH',
-    content: [
-      'ShiftKu resmi dirilis sebagai bagian dari ekosistem FINORATECH untuk membantu menyusun jadwal shift kerja dengan lebih teratur.',
-      'Melalui ShiftKu, pengguna dapat mengelola pembagian giliran kerja, memantau jadwal operasional, dan mengurangi risiko bentrok waktu.',
-      'Tautan unduhan aplikasi dikelola secara terpusat oleh tim pengelola FINORATECH.'
-    ]
-  },
   {
     id: 'tips-keuangan',
     showThumb: true,
@@ -1222,7 +1342,15 @@ function loadProductsRealtime(){
   if (!firebaseReady) return;
   onValue(ref(db, PRODUCTS_KEY), snap => {
     if (snap.exists() && Array.isArray(snap.val())) {
-      productsCache = snap.val();
+      const remoteList = snap.val();
+      const merged = DEFAULT_PRODUCTS.map(def => {
+        const found = remoteList.find(r => r && r.id === def.id);
+        return found ? { ...def, ...found } : def;
+      });
+      remoteList.forEach(r => {
+        if (r && r.id && !merged.some(m => m.id === r.id)) merged.push(r);
+      });
+      productsCache = merged;
       renderProducts();
     } else {
       set(ref(db, PRODUCTS_KEY), DEFAULT_PRODUCTS).catch(()=>{});
@@ -1230,9 +1358,20 @@ function loadProductsRealtime(){
   });
 }
 
+const calcToolModal = document.getElementById('calcToolModal');
+const toolsDemoModal = document.getElementById('toolsDemoModal');
+const webDemoModal = document.getElementById('webDemoModal');
+
+function closeAllExtraModals(){
+  calcToolModal?.classList.remove('show');
+  toolsDemoModal?.classList.remove('show');
+  webDemoModal?.classList.remove('show');
+}
+
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape') {
     window.closeDetailModal();
+    closeAllExtraModals();
     navLinks?.classList.remove('open');
     menuToggle?.setAttribute('aria-expanded', 'false');
   }
@@ -1373,7 +1512,6 @@ document.querySelectorAll('.faq-q').forEach(btn => {
   });
 });
 
-/* Simulasi Tabungan dengan format separator titik otomatis */
 const fmt = n => 'Rp ' + Math.round(n).toLocaleString('id-ID');
 function parseDots(val){
   const digits = String(val || '').replace(/\D/g, '');
@@ -1573,6 +1711,192 @@ document.querySelectorAll('#learnTracks .track-btn').forEach(btn => {
     answered = false;
     renderLearnQuiz();
   });
+});
+
+/* Modal Kalkulator */
+const CT_KEY = 'finora_calc_modal_v1';
+const CT_DEFAULT = { capital: 12450000, pct: 15, roe: 18, per: 11.5, pbv: 1.5, der: 0.45 };
+
+try {
+  const saved = JSON.parse(localStorage.getItem(CT_KEY) || 'null');
+  const d = { ...CT_DEFAULT, ...(saved || {}) };
+  document.getElementById('ctCapital').value = d.capital;
+  document.getElementById('ctPct').value = d.pct;
+  document.getElementById('ctRoe').value = d.roe;
+  document.getElementById('ctPer').value = d.per;
+  document.getElementById('ctPbv').value = d.pbv;
+  document.getElementById('ctDer').value = d.der;
+} catch {}
+
+function hitungCalcModal(){
+  const capital = parseFloat(document.getElementById('ctCapital')?.value) || 0;
+  const pct = parseFloat(document.getElementById('ctPct')?.value) || 0;
+  const roe = parseFloat(document.getElementById('ctRoe')?.value) || 0;
+  const per = parseFloat(document.getElementById('ctPer')?.value) || 0;
+  const pbv = parseFloat(document.getElementById('ctPbv')?.value) || 0;
+  const der = parseFloat(document.getElementById('ctDer')?.value) || 0;
+
+  localStorage.setItem(CT_KEY, JSON.stringify({ capital, pct, roe, per, pbv, der }));
+
+  const diff = capital * (pct / 100);
+  const endVal = capital + diff;
+  let scoreCalc = 0;
+  if (roe >= 15) scoreCalc++;
+  if (per > 0 && per <= 15) scoreCalc++;
+  if (pbv > 0 && pbv <= 2) scoreCalc++;
+  if (der <= 1) scoreCalc++;
+
+  const out = document.getElementById('ctOutput');
+  if (out) {
+    out.innerHTML = `
+      <div style="font-weight:700;font-size:1rem;margin-bottom:6px">
+        Estimasi Akhir: ${fmt(endVal)} (${diff >= 0 ? '+' : ''}${fmt(diff)} / ${pct >= 0 ? '+' : ''}${pct}%)
+      </div>
+      <div class="muted" style="font-size:.82rem">
+        Skor Rasio: <strong style="color:var(--text)">${scoreCalc}/4</strong> &bull; ROE ${roe}% &bull; PER ${per}x &bull; PBV ${pbv}x &bull; DER ${der}x
+      </div>
+    `;
+  }
+}
+
+['ctCapital', 'ctPct', 'ctRoe', 'ctPer', 'ctPbv', 'ctDer'].forEach(id => {
+  document.getElementById(id)?.addEventListener('input', hitungCalcModal);
+});
+
+document.getElementById('ctResetBtn')?.addEventListener('click', () => {
+  localStorage.removeItem(CT_KEY);
+  document.getElementById('ctCapital').value = CT_DEFAULT.capital;
+  document.getElementById('ctPct').value = CT_DEFAULT.pct;
+  document.getElementById('ctRoe').value = CT_DEFAULT.roe;
+  document.getElementById('ctPer').value = CT_DEFAULT.per;
+  document.getElementById('ctPbv').value = CT_DEFAULT.pbv;
+  document.getElementById('ctDer').value = CT_DEFAULT.der;
+  hitungCalcModal();
+  window.showToast('Kalkulator direset');
+});
+
+document.getElementById('ctCloseBtn')?.addEventListener('click', () => calcToolModal?.classList.remove('show'));
+calcToolModal?.addEventListener('click', e => { if (e.target === calcToolModal) calcToolModal.classList.remove('show'); });
+hitungCalcModal();
+
+/* Modal FinoraTools Demo */
+const fdModeEl = document.getElementById('fdMode');
+const fdAmountEl = document.getElementById('fdAmount');
+const fdExtraEl = document.getElementById('fdExtra');
+const fdExtraLabelEl = document.getElementById('fdExtraLabel');
+
+function hitungToolsDemo(){
+  const mode = fdModeEl?.value || 'split';
+  const amount = parseFloat(fdAmountEl?.value) || 0;
+  const extra = parseFloat(fdExtraEl?.value) || 0;
+  const out = document.getElementById('fdOutput');
+  if (!out) return;
+
+  if (mode === 'split') {
+    if (fdExtraLabelEl) fdExtraLabelEl.textContent = 'Jumlah Bagian / Orang';
+    const parts = Math.max(1, extra);
+    out.innerHTML = `
+      <div style="font-weight:700;font-size:1rem;margin-bottom:4px">Per Bagian: ${fmt(amount / parts)}</div>
+      <div class="muted" style="font-size:.82rem">Total ${fmt(amount)} dibagi ${parts} bagian.</div>
+    `;
+  } else {
+    if (fdExtraLabelEl) fdExtraLabelEl.textContent = 'Persentase Target (%)';
+    const targetVal = amount + amount * (extra / 100);
+    out.innerHTML = `
+      <div style="font-weight:700;font-size:1rem;margin-bottom:4px">Hasil Target: ${fmt(targetVal)}</div>
+      <div class="muted" style="font-size:.82rem">Dari ${fmt(amount)} dengan perubahan ${extra}%.</div>
+    `;
+  }
+}
+
+[fdModeEl, fdAmountEl, fdExtraEl].forEach(el => {
+  el?.addEventListener('input', hitungToolsDemo);
+  el?.addEventListener('change', hitungToolsDemo);
+});
+document.getElementById('fdCloseBtn')?.addEventListener('click', () => toolsDemoModal?.classList.remove('show'));
+toolsDemoModal?.addEventListener('click', e => { if (e.target === toolsDemoModal) toolsDemoModal.classList.remove('show'); });
+hitungToolsDemo();
+
+/* Modal FinoraWeb Demo */
+const fwTemplateEl = document.getElementById('fwTemplate');
+const fwAccentEl = document.getElementById('fwAccent');
+const fwBrandEl = document.getElementById('fwBrand');
+const fwTaglineEl = document.getElementById('fwTagline');
+const fwPreviewEl = document.getElementById('fwPreview');
+
+function buildWebDemoHtml(){
+  const mode = fwTemplateEl?.value || 'landing';
+  const accent = fwAccentEl?.value || '#38bdf8';
+  const brand = escapeHtml((fwBrandEl?.value || 'Brand Anda').trim() || 'Brand Anda');
+  const tagline = escapeHtml((fwTaglineEl?.value || 'Deskripsi singkat halaman web.').trim() || 'Deskripsi singkat halaman web.');
+
+  const ctaLabel = mode === 'portfolio' ? 'Lihat Karya' : mode === 'promo' ? 'Ambil Promo' : 'Hubungi Kami';
+  const subInfo = mode === 'portfolio'
+    ? 'Profil singkat, daftar proyek, dan kontak langsung.'
+    : mode === 'promo'
+      ? 'Sorotan keunggulan produk, harga jelas, dan tombol aksi.'
+      : 'Halaman utama responsif untuk HP maupun desktop.';
+
+  return { brand, tagline, accent, ctaLabel, subInfo };
+}
+
+function renderWebDemo(){
+  if (!fwPreviewEl) return;
+  const d = buildWebDemoHtml();
+  fwPreviewEl.innerHTML = `
+    <div style="font-size:.7rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:8px">Live Preview</div>
+    <div style="background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:16px">
+      <div style="font-size:.74rem;font-weight:700;color:${escapeAttr(d.accent)};margin-bottom:4px">FINORAWEB PREVIEW</div>
+      <div style="font-size:1.15rem;font-weight:800;margin-bottom:4px">${d.brand}</div>
+      <div style="font-size:.86rem;color:var(--text);margin-bottom:6px">${d.tagline}</div>
+      <div style="font-size:.78rem;color:var(--muted);margin-bottom:12px">${d.subInfo}</div>
+      <span style="display:inline-block;padding:7px 14px;border-radius:999px;background:${escapeAttr(d.accent)};color:#07080b;font-size:.78rem;font-weight:700">${d.ctaLabel} ↗</span>
+    </div>
+  `;
+}
+
+[fwTemplateEl, fwAccentEl, fwBrandEl, fwTaglineEl].forEach(el => {
+  el?.addEventListener('input', renderWebDemo);
+  el?.addEventListener('change', renderWebDemo);
+});
+
+document.getElementById('fwCopyBtn')?.addEventListener('click', () => {
+  const d = buildWebDemoHtml();
+  const snippet = `<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>${d.brand}</title></head><body style="font-family:sans-serif;background:#090b10;color:#f8fafc;padding:32px;text-align:center"><h1 style="color:${d.accent}">${d.brand}</h1><p>${d.tagline}</p><p style="color:#94a3b8">${d.subInfo}</p></body></html>`;
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(snippet).then(() => window.showToast('Kode HTML demo disalin'));
+  }
+});
+
+document.getElementById('fwOrderBtn')?.addEventListener('click', () => {
+  const d = buildWebDemoHtml();
+  if (contactSubjectInput) {
+    contactSubjectInput.value = `Minat FinoraWeb (${d.brand})`;
+  }
+  webDemoModal?.classList.remove('show');
+});
+
+document.getElementById('fwCloseBtn')?.addEventListener('click', () => webDemoModal?.classList.remove('show'));
+webDemoModal?.addEventListener('click', e => { if (e.target === webDemoModal) webDemoModal.classList.remove('show'); });
+renderWebDemo();
+
+document.addEventListener('click', e => {
+  const link = e.target.closest('a');
+  if (!link) return;
+  const href = link.getAttribute('href');
+  if (href === '#kalkulator-modal') {
+    e.preventDefault();
+    hitungCalcModal();
+    calcToolModal?.classList.add('show');
+  } else if (href === '#finoratools-demo') {
+    e.preventDefault();
+    hitungToolsDemo();
+    toolsDemoModal?.classList.add('show');
+  } else if (href === '#finoraweb-demo') {
+    e.preventDefault();
+    renderWebDemo();
+    webDemoModal?.classList.add('show');
+  }
 });
 
 renderLearnQuiz();
