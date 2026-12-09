@@ -896,7 +896,7 @@
     <p class="muted type-wipe" style="--wipe-delay:180ms">Semua modul aktif dan bisa langsung dijalankan di browser maupun dicadangkan ke perangkat.</p>
   </div>
   <div class="product-filters scroll-morph" id="productFilters">
-    <button type="button" class="filter-btn active" data-filter="all">Semua (8)</button>
+    <button type="button" class="filter-btn active" data-filter="all">Semua</button>
     <button type="button" class="filter-btn" data-filter="app">Aplikasi Web</button>
     <button type="button" class="filter-btn" data-filter="tool">Kalkulator, AI &amp; Belajar</button>
   </div>
@@ -1070,7 +1070,7 @@
     <div class="price-card scroll-morph">
       <span class="plan">Gratis</span>
       <div class="price">Rp0 <small>/bulan</small></div>
-      <ul><li>Akses penuh 8 modul web</li><li>Penyimpanan lokal &amp; ekspor JSON</li><li>Dukungan komunitas</li></ul>
+      <ul><li>Akses penuh modul web</li><li>Penyimpanan lokal &amp; ekspor JSON</li><li>Dukungan komunitas</li></ul>
       <a href="#products" class="btn btn-ghost" style="width:100%">Gunakan Sekarang</a>
     </div>
     <div class="price-card featured scroll-morph">
@@ -1093,7 +1093,7 @@
   <div style="max-width:780px;margin:0 auto">
     <div class="faq-item scroll-morph">
       <button class="faq-q" aria-expanded="false">Apakah semua modul bisa langsung dipakai tanpa login? <span class="plus">+</span></button>
-      <div class="faq-a"><p>Ya. Seluruh 8 modul (Finora Keuangan, ShiftKu, Catatan Pro, FinoraLearn, FinoraAI, Kalkulator, FinoraTools, dan FinoraWeb) langsung berjalan di browser Anda dan menyimpan data secara lokal.</p></div>
+      <div class="faq-a"><p>Ya. Seluruh modul (Finora Keuangan, ShiftKu, Catatan Pro, FinoraLearn, FinoraAI, Kalkulator, FinoraTools, dan FinoraWeb) langsung berjalan di browser Anda dan menyimpan data secara lokal.</p></div>
     </div>
     <div class="faq-item scroll-morph">
       <button class="faq-q" aria-expanded="false">Bagaimana cara mencadangkan atau memindahkan data saya? <span class="plus">+</span></button>
@@ -1140,7 +1140,7 @@
     </div>
     <div class="contact-info scroll-morph">
       <div class="info-item"><b>Email Resmi</b><a href="mailto:finoratech6@gmail.com">finoratech6@gmail.com</a></div>
-      <div class="info-item"><b>Status Ekosistem</b><span>8 Modul Aktif · Mode Offline &amp; Cloud Siap</span></div>
+      <div class="info-item"><b>Status Ekosistem</b><span>Modul Aktif · Mode Offline &amp; Cloud Siap</span></div>
       <div class="info-item"><b>Server Cloud</b><span>Asia Tenggara (asia-southeast1) · Terenkripsi</span></div>
       <div class="info-item"><b>Jam Layanan</b><span>Senin–Jumat, 09.00–18.00 WIB</span></div>
       <div class="badges"><span class="badge">🔒 SSL Secured</span><span class="badge">🛡️ Privasi Terjaga</span><span class="badge">🌏 Google Cloud SG</span></div>
@@ -2061,7 +2061,7 @@ document.querySelectorAll('#stageTabs .seg-tab').forEach(btn => {
 });
 
 /* =========================================================
-   KATALOG PRODUK (SEMUA 8 MODUL AKTIF)
+   KATALOG PRODUK (SINKRON REAL-TIME DENGAN FIREBASE)
    ========================================================= */
 const DEFAULT_PRODUCTS = [
   { id:'keuangan', icon:'💰', name:'Finora Keuangan', desc:'Catat arus kas masuk & keluar, pantau saldo bersih otomatis, dan ekspor cadangan JSON.', apk:'#finora-keuangan-app', type:'app' },
@@ -2080,7 +2080,7 @@ const NEWS_ARTICLES = [
     showThumb: true,
     thumb: '🚀',
     category: 'Rilis Ekosistem',
-    title: 'Pembaruan FINORATECH 2026: Seluruh 8 Modul Kini Aktif di Browser',
+    title: 'Pembaruan FINORATECH 2026: Seluruh Modul Kini Aktif di Browser',
     summary: 'Finora Keuangan, ShiftKu, dan Catatan Pro kini dapat dijalankan langsung lengkap dengan ekspor JSON.',
     date: '10 Des 2026',
     content: [
@@ -2217,7 +2217,7 @@ function renderNews(){
 
 function matchesFilter(product, filter){
   if (filter === 'all') return true;
-  if (filter === 'app') return product.type === 'app' || product.type === 'apk' || product.type === 'link';
+  if (filter === 'app') return product.type === 'app' || product.type === 'apk' || product.type === 'link' || product.type === 'soon';
   if (filter === 'tool') return product.type === 'tool' || product.type === 'demo';
   return true;
 }
@@ -2232,18 +2232,36 @@ function renderProducts(){
     return;
   }
   grid.innerHTML = filtered.map(p => {
-    const isApp = p.type === 'app' || p.type === 'apk';
-    const badge = p.type === 'apk' ? 'ANDROID APK' : isApp ? 'APLIKASI AKTIF' : 'UTILITAS AKTIF';
-    const label = p.type === 'apk' ? 'Unduh APK ↗' : isApp ? 'Buka Aplikasi ↗' : 'Jalankan ↗';
-    const targetAttr = p.type === 'apk' ? ' target="_blank" rel="noopener"' : '';
+    const isSoon = p.type === 'soon';
+    const isApk = p.type === 'apk';
+    const isLink = p.type === 'link';
+    const isApp = p.type === 'app' || isApk || isLink;
+    const isExternal = /^https?:\/\//i.test(p.apk || '');
+
+    const badge = isSoon ? 'SEGERA HADIR'
+      : isApk ? 'ANDROID APK'
+      : isLink ? 'TAUTAN AKTIF'
+      : isApp ? 'APLIKASI AKTIF'
+      : 'UTILITAS AKTIF';
+
+    const label = isApk ? 'Unduh APK ↗'
+      : isLink ? 'Buka Tautan ↗'
+      : isApp ? 'Buka Aplikasi ↗'
+      : 'Jalankan ↗';
+
+    const targetAttr = (isApk || isExternal) ? ' target="_blank" rel="noopener"' : '';
+    const hrefVal = p.apk || (isSoon ? '#' : '#demo');
+
     return `<div class="card scroll-morph">
       <div class="card-top">
-        <h3>${p.icon} ${escapeHtml(p.name)}</h3>
-        <span class="pill-tag live">${badge}</span>
+        <h3>${escapeHtml(p.icon || '📱')} ${escapeHtml(p.name)}</h3>
+        <span class="pill-tag${isSoon ? '' : ' live'}">${badge}</span>
       </div>
-      <p>${escapeHtml(p.desc)}</p>
+      <p>${escapeHtml(p.desc || '')}</p>
       <div class="card-actions">
-        <a href="${escapeAttr(p.apk || '#demo')}" class="card-link"${targetAttr}>${label}</a>
+        ${isSoon
+          ? `<span class="muted" style="font-size:.82rem;font-weight:600">Segera Hadir</span>`
+          : `<a href="${escapeAttr(hrefVal)}" class="card-link"${targetAttr}>${label}</a>`}
       </div>
     </div>`;
   }).join('');
@@ -2263,8 +2281,10 @@ function loadProductsRealtime(){
   renderProducts();
   if (!firebaseReady) return;
   onValue(ref(db, PRODUCTS_KEY), snap => {
-    if (snap.exists() && Array.isArray(snap.val())) {
-      const remoteList = snap.val();
+    if (snap.exists() && snap.val()) {
+      const rawVal = snap.val();
+      const remoteList = Array.isArray(rawVal) ? rawVal : Object.values(rawVal);
+
       const merged = DEFAULT_PRODUCTS.map(def => {
         const found = remoteList.find(r => r && r.id === def.id);
         if (!found) return def;
@@ -2275,6 +2295,13 @@ function loadProductsRealtime(){
           type: found.apk ? found.type : def.type
         };
       });
+
+      remoteList.forEach(r => {
+        if (r && r.id && !merged.some(m => m.id === r.id)) {
+          merged.push(r);
+        }
+      });
+
       productsCache = merged;
       renderProducts();
     } else {
@@ -2657,17 +2684,17 @@ function renderLearnQuiz(){
   const total = list.length;
 
   if (qIndex >= total) {
-    if (learnStepText) learnStepText.textContent = 'Selesai';
-    if (learnScoreText) learnScoreText.textContent = `Skor akhir: ${score}/${total}`;
+    if (learnStepText) learnStepText.textContent = `Selesai (${total} dari ${total} soal)`;
+    if (learnScoreText) learnScoreText.textContent = `Skor Akhir: ${score}/${total}`;
     if (learnBarFill) learnBarFill.style.width = '100%';
     learnQuizBox.innerHTML = `
-      <div class="quiz-q">Latihan Jalur Selesai</div>
-      <p class="muted" style="font-size:.88rem">Anda menjawab benar <b>${score}</b> dari <b>${total}</b> pertanyaan pada jalur ini.</p>
+      <div class="quiz-q">Latihan selesai! Skor Anda: ${score} dari ${total}.</div>
+      <p class="muted" style="font-size:.86rem">Pilih topik lain atau ulangi latihan ini untuk memperkuat pemahaman Anda.</p>
       <div class="quiz-footer">
-        <button type="button" class="btn btn-primary btn-sm" id="learnRestartBtn">Ulangi Latihan</button>
+        <button type="button" class="btn btn-primary btn-sm" id="restartQuizBtn">Ulangi Topik Ini</button>
       </div>
     `;
-    document.getElementById('learnRestartBtn')?.addEventListener('click', () => {
+    document.getElementById('restartQuizBtn')?.addEventListener('click', () => {
       qIndex = 0;
       score = 0;
       answered = false;
@@ -2677,50 +2704,51 @@ function renderLearnQuiz(){
   }
 
   const item = list[qIndex];
-  answered = false;
+  const pct = Math.round((qIndex / total) * 100);
   if (learnStepText) learnStepText.textContent = `Soal ${qIndex + 1} dari ${total}`;
   if (learnScoreText) learnScoreText.textContent = `Skor: ${score}`;
-  if (learnBarFill) learnBarFill.style.width = `${(qIndex / total) * 100}%`;
+  if (learnBarFill) learnBarFill.style.width = pct + '%';
 
   learnQuizBox.innerHTML = `
-    <div class="quiz-q">${item.q}</div>
+    <div class="quiz-q">${escapeHtml(item.q)}</div>
     <div class="quiz-options">
-      ${item.opts.map((opt, idx) => `<button type="button" class="quiz-opt" data-opt="${idx}">${opt}</button>`).join('')}
+      ${item.opts.map((opt, idx) => `<button type="button" class="quiz-opt" data-opt="${idx}">${escapeHtml(opt)}</button>`).join('')}
     </div>
-    <div class="quiz-feedback" id="learnFeedback"></div>
+    <div class="quiz-feedback" id="quizFeedback"></div>
     <div class="quiz-footer">
-      <span class="muted" style="font-size:.76rem">Pilih salah satu jawaban</span>
-      <button type="button" class="btn btn-ghost btn-sm" id="learnNextBtn" disabled>Lanjut →</button>
+      <span class="muted" style="font-size:.76rem">Pilih satu jawaban</span>
+      <button type="button" class="btn btn-ghost btn-sm" id="nextQuizBtn" style="display:none">${qIndex + 1 === total ? 'Lihat Hasil' : 'Soal Berikutnya →'}</button>
     </div>
   `;
 
-  const fb = document.getElementById('learnFeedback');
-  const nextBtn = document.getElementById('learnNextBtn');
-  const optBtns = learnQuizBox.querySelectorAll('.quiz-opt');
+  const feedbackEl = document.getElementById('quizFeedback');
+  const nextBtn = document.getElementById('nextQuizBtn');
 
-  optBtns.forEach(btn => {
+  learnQuizBox.querySelectorAll('.quiz-opt').forEach(btn => {
     btn.addEventListener('click', () => {
       if (answered) return;
       answered = true;
-      const chosen = parseInt(btn.dataset.opt, 10);
-      optBtns.forEach(b => (b.disabled = true));
+      const chosen = parseInt(btn.getAttribute('data-opt'), 10);
+      const isRight = chosen === item.ans;
+      if (isRight) score++;
 
-      if (chosen === item.ans) {
-        score += 1;
-        btn.classList.add('correct');
-        if (learnScoreText) learnScoreText.textContent = `Skor: ${score}`;
-        if (fb) fb.innerHTML = `<span style="color:#34d399">✓ Tepat.</span> ${item.tip}`;
-      } else {
-        btn.classList.add('wrong');
-        optBtns[item.ans]?.classList.add('correct');
-        if (fb) fb.innerHTML = `<span style="color:#ff8a8a">✗ Kurang tepat.</span> ${item.tip}`;
+      learnQuizBox.querySelectorAll('.quiz-opt').forEach((b, idx) => {
+        b.disabled = true;
+        if (idx === item.ans) b.classList.add('correct');
+        else if (idx === chosen) b.classList.add('wrong');
+      });
+
+      if (learnScoreText) learnScoreText.textContent = `Skor: ${score}`;
+      if (feedbackEl) {
+        feedbackEl.textContent = (isRight ? 'Tepat! ' : 'Belum tepat. ') + item.tip;
       }
-      if (nextBtn) nextBtn.disabled = false;
+      if (nextBtn) nextBtn.style.display = 'inline-flex';
     });
   });
 
   nextBtn?.addEventListener('click', () => {
-    qIndex += 1;
+    qIndex++;
+    answered = false;
     renderLearnQuiz();
   });
 }
@@ -2729,7 +2757,7 @@ document.querySelectorAll('#learnTracks .track-btn').forEach(btn => {
   btn.addEventListener('click', () => {
     document.querySelectorAll('#learnTracks .track-btn').forEach(b => b.classList.remove('active'));
     btn.classList.add('active');
-    activeTrack = btn.dataset.track || 'finance';
+    activeTrack = btn.getAttribute('data-track') || 'finance';
     qIndex = 0;
     score = 0;
     answered = false;
@@ -2740,46 +2768,33 @@ document.querySelectorAll('#learnTracks .track-btn').forEach(btn => {
 /* =========================================================
    MODAL KALKULATOR, FINORATOOLS & FINORAWEB
    ========================================================= */
-const CT_KEY = 'finora_calc_modal_v1';
-const CT_DEFAULT = { capital: 12450000, pct: 15, roe: 18, per: 11.5, pbv: 1.5, der: 0.45 };
-
-try {
-  const saved = JSON.parse(localStorage.getItem(CT_KEY) || 'null');
-  const d = { ...CT_DEFAULT, ...(saved || {}) };
-  document.getElementById('ctCapital').value = d.capital;
-  document.getElementById('ctPct').value = d.pct;
-  document.getElementById('ctRoe').value = d.roe;
-  document.getElementById('ctPer').value = d.per;
-  document.getElementById('ctPbv').value = d.pbv;
-  document.getElementById('ctDer').value = d.der;
-} catch {}
-
 function hitungCalcModal(){
-  const capital = parseFloat(document.getElementById('ctCapital')?.value) || 0;
+  const cap = parseFloat(document.getElementById('ctCapital')?.value) || 0;
   const pct = parseFloat(document.getElementById('ctPct')?.value) || 0;
   const roe = parseFloat(document.getElementById('ctRoe')?.value) || 0;
   const per = parseFloat(document.getElementById('ctPer')?.value) || 0;
   const pbv = parseFloat(document.getElementById('ctPbv')?.value) || 0;
   const der = parseFloat(document.getElementById('ctDer')?.value) || 0;
 
-  localStorage.setItem(CT_KEY, JSON.stringify({ capital, pct, roe, per, pbv, der }));
+  const finalVal = cap * (1 + pct / 100);
+  const diffVal = finalVal - cap;
 
-  const diff = capital * (pct / 100);
-  const endVal = capital + diff;
-  let scoreCalc = 0;
-  if (roe >= 15) scoreCalc++;
-  if (per > 0 && per <= 15) scoreCalc++;
-  if (pbv > 0 && pbv <= 2) scoreCalc++;
-  if (der <= 1) scoreCalc++;
+  let pass = 0;
+  if (roe >= 15) pass++;
+  if (per > 0 && per <= 15) pass++;
+  if (pbv > 0 && pbv <= 2) pass++;
+  if (der >= 0 && der <= 1) pass++;
 
   const out = document.getElementById('ctOutput');
   if (out) {
     out.innerHTML = `
-      <div style="font-weight:700;font-size:1rem;margin-bottom:6px">
-        Estimasi Akhir: ${fmt(endVal)} (${diff >= 0 ? '+' : ''}${fmt(diff)} / ${pct >= 0 ? '+' : ''}${pct}%)
+      <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px">
+        <span>Estimasi Nilai Akhir: <strong style="color:var(--brand)">${fmt(finalVal)}</strong></span>
+        <span>Selisih: <strong style="color:${diffVal >= 0 ? '#34d399' : '#f87171'}">${diffVal >= 0 ? '+' : ''}${fmt(diffVal)}</strong></span>
       </div>
-      <div class="muted" style="font-size:.82rem">
-        Skor Rasio: <strong style="color:var(--text)">${scoreCalc}/4</strong> &bull; ROE ${roe}% &bull; PER ${per}x &bull; PBV ${pbv}x &bull; DER ${der}x
+      <div style="font-size:.82rem;color:var(--muted)">
+        Skor Kriteria Rasio: <strong style="color:var(--text)">${pass}/4 terpenuhi</strong>
+        (Acuan: ROE ≥ 15%, PER ≤ 15x, PBV ≤ 2x, DER ≤ 1x)
       </div>
     `;
   }
@@ -2790,117 +2805,99 @@ function hitungCalcModal(){
 });
 
 document.getElementById('ctResetBtn')?.addEventListener('click', () => {
-  localStorage.removeItem(CT_KEY);
-  document.getElementById('ctCapital').value = CT_DEFAULT.capital;
-  document.getElementById('ctPct').value = CT_DEFAULT.pct;
-  document.getElementById('ctRoe').value = CT_DEFAULT.roe;
-  document.getElementById('ctPer').value = CT_DEFAULT.per;
-  document.getElementById('ctPbv').value = CT_DEFAULT.pbv;
-  document.getElementById('ctDer').value = CT_DEFAULT.der;
+  document.getElementById('ctCapital').value = 12450000;
+  document.getElementById('ctPct').value = 15;
+  document.getElementById('ctRoe').value = 18;
+  document.getElementById('ctPer').value = 11.5;
+  document.getElementById('ctPbv').value = 1.5;
+  document.getElementById('ctDer').value = 0.45;
   hitungCalcModal();
-  window.showToast('Kalkulator direset');
 });
-hitungCalcModal();
-
-const fdModeEl = document.getElementById('fdMode');
-const fdAmountEl = document.getElementById('fdAmount');
-const fdExtraEl = document.getElementById('fdExtra');
-const fdExtraLabelEl = document.getElementById('fdExtraLabel');
 
 function hitungToolsDemo(){
-  const mode = fdModeEl?.value || 'split';
-  const amount = parseFloat(fdAmountEl?.value) || 0;
-  const extra = parseFloat(fdExtraEl?.value) || 0;
-  const out = document.getElementById('fdOutput');
-  if (!out) return;
+  const mode = document.getElementById('fdMode')?.value || 'split';
+  const amount = parseFloat(document.getElementById('fdAmount')?.value) || 0;
+  const extra = parseFloat(document.getElementById('fdExtra')?.value) || 0;
+  const labelEl = document.getElementById('fdExtraLabel');
+  const outEl = document.getElementById('fdOutput');
+  if (!outEl) return;
 
   if (mode === 'split') {
-    if (fdExtraLabelEl) fdExtraLabelEl.textContent = 'Jumlah Bagian / Orang';
-    const parts = Math.max(1, extra);
-    out.innerHTML = `
-      <div style="font-weight:700;font-size:1rem;margin-bottom:4px">Per Bagian: ${fmt(amount / parts)}</div>
-      <div class="muted" style="font-size:.82rem">Total ${fmt(amount)} dibagi ${parts} bagian.</div>
+    if (labelEl) labelEl.textContent = 'Jumlah Bagian / Orang';
+    const parts = Math.max(1, Math.round(extra) || 1);
+    const perPart = amount / parts;
+    outEl.innerHTML = `
+      <div>Nominal per bagian (${parts} bagian): <strong style="color:var(--brand)">${fmt(perPart)}</strong></div>
+      <div style="font-size:.8rem;color:var(--muted);margin-top:4px">Total dana terbagi: ${fmt(amount)}</div>
     `;
   } else {
-    if (fdExtraLabelEl) fdExtraLabelEl.textContent = 'Persentase Target (%)';
-    const targetVal = amount + amount * (extra / 100);
-    out.innerHTML = `
-      <div style="font-weight:700;font-size:1rem;margin-bottom:4px">Hasil Target: ${fmt(targetVal)}</div>
-      <div class="muted" style="font-size:.82rem">Dari ${fmt(amount)} dengan perubahan ${extra}%.</div>
+    if (labelEl) labelEl.textContent = 'Target Nominal (Rp)';
+    const diff = extra - amount;
+    const pct = amount > 0 ? ((diff / amount) * 100).toFixed(2) : '0.00';
+    outEl.innerHTML = `
+      <div>Selisih terhadap target: <strong style="color:${diff >= 0 ? '#34d399' : '#f87171'}">${diff >= 0 ? '+' : ''}${fmt(diff)} (${pct}%)</strong></div>
+      <div style="font-size:.8rem;color:var(--muted);margin-top:4px">Perbandingan ${fmt(amount)} menuju ${fmt(extra)}</div>
     `;
   }
 }
 
-[fdModeEl, fdAmountEl, fdExtraEl].forEach(el => {
-  el?.addEventListener('input', hitungToolsDemo);
-  el?.addEventListener('change', hitungToolsDemo);
+document.getElementById('fdMode')?.addEventListener('change', () => {
+  const mode = document.getElementById('fdMode')?.value;
+  const extraInput = document.getElementById('fdExtra');
+  if (extraInput) extraInput.value = mode === 'split' ? 4 : 1250000;
+  hitungToolsDemo();
 });
-hitungToolsDemo();
-
-const fwTemplateEl = document.getElementById('fwTemplate');
-const fwAccentEl = document.getElementById('fwAccent');
-const fwBrandEl = document.getElementById('fwBrand');
-const fwTaglineEl = document.getElementById('fwTagline');
-const fwPreviewEl = document.getElementById('fwPreview');
-
-function buildWebDemoHtml(){
-  const mode = fwTemplateEl?.value || 'landing';
-  const accent = fwAccentEl?.value || '#38bdf8';
-  const brand = escapeHtml((fwBrandEl?.value || 'Brand Anda').trim() || 'Brand Anda');
-  const tagline = escapeHtml((fwTaglineEl?.value || 'Deskripsi singkat halaman web.').trim() || 'Deskripsi singkat halaman web.');
-
-  const ctaLabel = mode === 'portfolio' ? 'Lihat Karya' : mode === 'promo' ? 'Ambil Promo' : 'Hubungi Kami';
-  const subInfo = mode === 'portfolio'
-    ? 'Profil singkat, daftar proyek, dan kontak langsung.'
-    : mode === 'promo'
-      ? 'Sorotan keunggulan produk, harga jelas, dan tombol aksi.'
-      : 'Halaman utama responsif untuk ponsel maupun desktop.';
-
-  return { brand, tagline, accent, ctaLabel, subInfo };
-}
+document.getElementById('fdAmount')?.addEventListener('input', hitungToolsDemo);
+document.getElementById('fdExtra')?.addEventListener('input', hitungToolsDemo);
 
 function renderWebDemo(){
-  if (!fwPreviewEl) return;
-  const d = buildWebDemoHtml();
-  fwPreviewEl.innerHTML = `
-    <div style="font-size:.7rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:8px">Pratinjau Langsung</div>
-    <div style="background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:16px">
-      <div style="font-size:.74rem;font-weight:700;color:${escapeAttr(d.accent)};margin-bottom:4px">FINORAWEB PREVIEW</div>
-      <div style="font-size:1.15rem;font-weight:800;margin-bottom:4px">${d.brand}</div>
-      <div style="font-size:.86rem;color:var(--text);margin-bottom:6px">${d.tagline}</div>
-      <div style="font-size:.78rem;color:var(--muted);margin-bottom:12px">${d.subInfo}</div>
-      <span style="display:inline-block;padding:7px 14px;border-radius:999px;background:${escapeAttr(d.accent)};color:#07090d;font-size:.78rem;font-weight:700">${d.ctaLabel} ↗</span>
-    </div>
-  `;
+  const tpl = document.getElementById('fwTemplate')?.value || 'landing';
+  const accent = document.getElementById('fwAccent')?.value || '#38bdf8';
+  const brand = document.getElementById('fwBrand')?.value.trim() || 'Usaha Maju Jaya';
+  const tag = document.getElementById('fwTagline')?.value.trim() || 'Layanan cepat, rapi, dan siap pakai.';
+  const badgeText = tpl === 'portfolio' ? 'PORTOFOLIO' : tpl === 'promo' ? 'PENAWARAN SPESIAL' : 'LANDING PAGE';
+
+  const prev = document.getElementById('fwPreview');
+  if (prev) {
+    prev.innerHTML = `
+      <div style="border-left:3px solid ${escapeAttr(accent)};padding-left:12px">
+        <div style="font-size:.68rem;font-weight:700;letter-spacing:.08em;color:${escapeAttr(accent)}">${badgeText}</div>
+        <div style="font-size:1.05rem;font-weight:700;margin:4px 0">${escapeHtml(brand)}</div>
+        <div style="font-size:.84rem;color:var(--muted);margin-bottom:10px">${escapeHtml(tag)}</div>
+        <span style="display:inline-block;padding:5px 12px;border-radius:999px;background:${escapeAttr(accent)};color:#07090d;font-size:.76rem;font-weight:700">Mulai Sekarang</span>
+      </div>
+    `;
+  }
 }
 
-[fwTemplateEl, fwAccentEl, fwBrandEl, fwTaglineEl].forEach(el => {
-  el?.addEventListener('input', renderWebDemo);
-  el?.addEventListener('change', renderWebDemo);
+['fwTemplate', 'fwAccent', 'fwBrand', 'fwTagline'].forEach(id => {
+  document.getElementById(id)?.addEventListener('input', renderWebDemo);
+  document.getElementById(id)?.addEventListener('change', renderWebDemo);
 });
 
 document.getElementById('fwCopyBtn')?.addEventListener('click', () => {
-  const d = buildWebDemoHtml();
-  const snippet = `<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>${d.brand}</title></head><body style="font-family:sans-serif;background:#07090d;color:#f8fafc;padding:32px;text-align:center"><h1 style="color:${d.accent}">${d.brand}</h1><p>${d.tagline}</p><p style="color:#94a3b8">${d.subInfo}</p></body></html>`;
+  const brand = document.getElementById('fwBrand')?.value.trim() || 'Usaha Maju Jaya';
+  const tag = document.getElementById('fwTagline')?.value.trim() || 'Layanan cepat, rapi, dan siap pakai.';
+  const snippet = `<section style="padding:48px 20px;text-align:center">\n  <h1>${brand}</h1>\n  <p>${tag}</p>\n</section>`;
   if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(snippet).then(() => window.showToast('Kode HTML disalin'));
+    navigator.clipboard.writeText(snippet).then(() => window.showToast('Kerangka HTML disalin'));
   }
 });
 
 document.getElementById('fwOrderBtn')?.addEventListener('click', () => {
-  const d = buildWebDemoHtml();
-  if (contactSubjectInput) {
-    contactSubjectInput.value = `Minat FinoraWeb (${d.brand})`;
-  }
   document.getElementById('webDemoModal')?.classList.remove('show');
 });
-renderWebDemo();
 
-/* Inisialisasi awal seluruh modul */
+/* =========================================================
+   INISIALISASI AWAL
+   ========================================================= */
 updateHeroStage('keuangan', false);
-renderLearnQuiz();
 renderNews();
 loadProductsRealtime();
+renderLearnQuiz();
+hitungCalcModal();
+hitungToolsDemo();
+renderWebDemo();
 refreshWipeNodes();
 refreshMorphNodes();
 </script>
