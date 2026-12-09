@@ -3,13 +3,16 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>FINORATECH — Satu Ekosistem. Kendali Penuh.</title>
+<meta name="theme-color" content="#07090d">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>FINORATECH — Semua Urusan Harian dalam Satu Ruang.</title>
 <meta name="description" content="FINORATECH menyatukan keuangan, jadwal shift, catatan fokus, pembelajaran, dan utilitas digital dalam satu ruang kerja.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="id_ID">
-<meta property="og:title" content="FINORATECH — Satu Ekosistem. Kendali Penuh.">
+<meta property="og:title" content="FINORATECH — Semua Urusan Harian dalam Satu Ruang.">
 <meta property="og:description" content="Satu ruang digital terpadu untuk keuangan, jadwal shift, catatan, pembelajaran, dan utilitas harian.">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230b0e14'/><path d='M32 26h38v12H45v10h20v12H45v16H32V26z' fill='%2338bdf8'/></svg>">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230b0e14'/><path d='M8 10.2L13.4 7.6v19.2L8 29.5z' fill='%232563eb'/><path d='M8 10.2L24.5 2.5v5.1L8 15.3z' fill='%23ffffff'/><path d='M8 18.2L20.5 12.3v4.8L8 23z' fill='%23bae6fd'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
 <style>
@@ -26,7 +29,8 @@
     --accent:#ffffff;
     --brand:#38bdf8;
     --brand-2:#2563eb;
-    --brand-glow:rgba(56,189,248,.24);
+    --emerald:#10b981;
+    --danger:#ef4444;
     --btn-ink:#07090d;
     --light-bg:#f2f4f7;
     --light-card:#e6e9ef;
@@ -51,7 +55,6 @@
     --accent:#0f131a;
     --brand:#0284c7;
     --brand-2:#1d4ed8;
-    --brand-glow:rgba(2,132,199,.16);
     --btn-ink:#ffffff;
   }
 
@@ -85,7 +88,7 @@
     transition:width .12s linear;
   }
 
-  /* Floating Pill Navbar ala Taste Skill dengan Warna Abu-Abu Graphite FINORATECH */
+  /* Floating Pill Navbar */
   .nav-wrap{
     position:fixed;
     top:12px;
@@ -127,16 +130,23 @@
     text-transform:uppercase;
   }
   .logo-badge{
-    width:30px;
-    height:30px;
-    border-radius:9px;
-    background:linear-gradient(135deg,rgba(56,189,248,.22),rgba(37,99,235,.28));
-    border:1px solid rgba(56,189,248,.35);
+    width:28px;
+    height:28px;
     display:inline-grid;
     place-items:center;
     flex-shrink:0;
+    background:transparent;
+    border:none;
   }
-  .logo-badge svg{width:16px;height:16px;fill:var(--brand)}
+  .logo-badge svg{
+    width:24px;
+    height:24px;
+    display:block;
+    filter:drop-shadow(0 2px 6px rgba(56,189,248,.25));
+  }
+  [data-theme="light"] .logo-ribbon-top{fill:#0f172a}
+  [data-theme="light"] .logo-ribbon-mid{fill:#0284c7}
+
   .nav-right{display:flex;align-items:center;gap:8px}
   .nav-stat-pill{
     display:inline-flex;
@@ -155,7 +165,7 @@
   }
   .nav-stat-pill:hover{transform:translateY(-1px);opacity:.92}
   .nav-stat-dot{
-    width:7px;height:7px;border-radius:50%;background:#10b981;
+    width:7px;height:7px;border-radius:50%;background:var(--emerald);
     box-shadow:0 0 0 3px rgba(16,185,129,.25);
   }
   .menu-toggle{
@@ -190,7 +200,7 @@
     position:absolute;
     top:64px;
     right:0;
-    min-width:236px;
+    min-width:244px;
     flex-direction:column;
     gap:2px;
     list-style:none;
@@ -201,7 +211,13 @@
     box-shadow:0 24px 54px rgba(0,0,0,.5);
   }
   .nav-links.open{display:flex}
-  .nav-links a{
+  .nav-links a,.nav-links .menu-action-link{
+    width:100%;
+    text-align:left;
+    background:none;
+    border:0;
+    font-family:inherit;
+    cursor:pointer;
     color:var(--muted);
     text-decoration:none;
     font-size:.88rem;
@@ -211,7 +227,7 @@
     border-radius:10px;
     display:block;
   }
-  .nav-links a:hover,.nav-links a.active{color:var(--text);background:var(--surface)}
+  .nav-links a:hover,.nav-links a.active,.nav-links .menu-action-link:hover{color:var(--text);background:var(--surface)}
   .menu-theme-item{
     margin-top:6px;
     padding-top:8px;
@@ -235,7 +251,7 @@
   }
   .menu-theme-btn:hover{border-color:var(--brand);background:var(--surface-hover)}
 
-  /* Hero dengan Ambient Glow Khas FINORATECH (Cyan-Sapphire & Deep Graphite) */
+  /* Hero */
   .hero-shell{
     position:relative;
     padding:104px 0 64px;
@@ -275,6 +291,8 @@
     text-decoration:none;
     margin-bottom:22px;
     backdrop-filter:blur(10px);
+    cursor:pointer;
+    font-family:inherit;
     transition:border-color .25s,transform .25s var(--ease-silk);
   }
   [data-theme="light"] .hero-announce{background:rgba(255,255,255,.88)}
@@ -284,11 +302,11 @@
     background:rgba(56,189,248,.18);color:var(--brand);
     display:inline-grid;place-items:center;font-size:.72rem;font-weight:800;
   }
-  .hero h1{
-    font-size:clamp(2.45rem,6.6vw,4.45rem);
+  .hero-shell h1{
+    font-size:clamp(2.35rem,6.2vw,4.25rem);
     font-weight:700;
     letter-spacing:-.04em;
-    line-height:1.05;
+    line-height:1.06;
     margin-bottom:18px;
   }
   .hero-sub{
@@ -300,7 +318,6 @@
   }
   .hero-sub strong{color:var(--text);font-weight:600}
 
-  /* Quick-Access Command Bar ala Taste Skill */
   .cmd-bar{
     max-width:480px;
     margin:0 auto 14px;
@@ -340,16 +357,20 @@
   }
   .cmd-copy:hover{border-color:var(--brand);background:var(--surface-hover)}
 
-  .hero-cta-main{
+  .hero-cta-row{
     max-width:480px;
-    width:100%;
-    height:48px;
     margin:0 auto 36px;
+    display:grid;
+    grid-template-columns:1.35fr .85fr;
+    gap:10px;
+  }
+  .hero-cta-row .btn{
+    height:48px;
     border-radius:14px;
-    font-size:.92rem;
+    font-size:.9rem;
+    padding:0 18px;
   }
 
-  /* Segmented Tab Bar & Preview Showcase ala Taste Skill */
   .showcase-wrap{
     max-width:780px;
     margin:0 auto;
@@ -400,18 +421,21 @@
     align-items:center;
     justify-content:space-between;
     gap:10px;
-    margin-bottom:16px;
+    margin-bottom:14px;
     flex-wrap:wrap;
   }
   .showcase-pill{
     display:inline-flex;align-items:center;gap:8px;
     font-size:.76rem;font-weight:600;color:var(--brand);
   }
-  .showcase-pill i{width:8px;height:8px;border-radius:50%;background:#10b981;display:inline-block}
-  .showcase-tag{
-    font-size:.72rem;font-weight:600;color:var(--muted);
-    padding:4px 10px;border-radius:999px;border:1px solid var(--line);background:var(--surface);
+  .showcase-pill i{width:8px;height:8px;border-radius:50%;background:var(--emerald);display:inline-block}
+  .showcase-launch{
+    font-size:.76rem;font-weight:700;color:var(--text);
+    padding:6px 12px;border-radius:999px;border:1px solid var(--line);
+    background:var(--surface);cursor:pointer;font-family:inherit;
+    transition:border-color .22s,background .22s,transform .22s;
   }
+  .showcase-launch:hover{border-color:var(--brand);background:var(--surface-hover);transform:translateY(-1px)}
   .showcase-headline{
     font-size:clamp(1.15rem,2.4vw,1.45rem);
     font-weight:700;
@@ -430,7 +454,7 @@
     padding:14px;
   }
   .stage-metric small{display:block;font-size:.72rem;color:var(--muted)}
-  .stage-metric b{display:block;font-size:1.08rem;margin-top:3px;color:var(--text)}
+  .stage-metric b{display:block;font-size:1.05rem;margin-top:3px;color:var(--text)}
 
   .btn{
     display:inline-flex;align-items:center;justify-content:center;gap:8px;
@@ -443,7 +467,7 @@
   .btn-primary:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 12px 30px rgba(0,0,0,.35)}
   .btn:active:not(:disabled){transform:translateY(0) scale(.98)}
   .btn:disabled{opacity:.55;cursor:not-allowed}
-  .btn-ghost{background:transparent;border-color:var(--line);color:var(--text)}
+  .btn-ghost{background:rgba(255,255,255,.04);border-color:var(--line);color:var(--text)}
   .btn-ghost:hover{border-color:var(--brand);transform:translateY(-2px)}
   .btn-sm{padding:7px 14px;font-size:.78rem;border-radius:999px}
 
@@ -507,8 +531,10 @@
   .pill-tag{
     font-size:.66rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
     padding:4px 9px;border-radius:6px;border:1px solid var(--line);
-    background:rgba(56,189,248,.08);color:var(--brand);white-space:nowrap;
+    background:rgba(56,189,248,.1);color:var(--brand);white-space:nowrap;
   }
+  .pill-tag.live{background:rgba(16,185,129,.12);color:#34d399;border-color:rgba(16,185,129,.28)}
+  [data-theme="light"] .pill-tag.live{color:#047857}
   .card p{color:var(--muted);font-size:.9rem;line-height:1.58}
   .card-actions{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:auto;padding-top:18px}
   .card-link{display:inline-flex;align-items:center;gap:6px;font-size:.84rem;font-weight:600;color:var(--text);text-decoration:none;transition:gap .28s var(--ease-silk);background:none;border:0;padding:0;cursor:pointer;font-family:inherit}
@@ -547,13 +573,21 @@
   .light-band .btn-dark{background:#0f131a;color:#ffffff;border-color:#0f131a}
   .light-band .btn-dark:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(15,19,26,.22)}
 
-  .demo-panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;transition:transform .45s var(--ease-silk),border-color .35s}
+  .demo-panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;transition:transform .45s var(--ease-silk),border-color .35s;display:flex;flex-direction:column}
   .demo-panel:hover{transform:translateY(-4px);border-color:var(--brand)}
-  .demo-head{padding:14px 18px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px;font-size:.85rem;font-weight:600}
-  .pulse{width:8px;height:8px;border-radius:50%;background:#10b981;animation:pulse 2.2s infinite}
+  .demo-head{padding:14px 18px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:.85rem;font-weight:600}
+  .demo-head-left{display:flex;align-items:center;gap:10px}
+  .pulse{width:8px;height:8px;border-radius:50%;background:var(--emerald);animation:pulse 2.2s infinite}
   @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(16,185,129,.55)}50%{box-shadow:0 0 0 8px rgba(16,185,129,0)}}
-  .chat{height:240px;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px}
-  .msg{max-width:82%;padding:10px 14px;border-radius:14px;font-size:.85rem;line-height:1.5;animation:msgSmooth .45s var(--ease-silk) both}
+  .quick-prompts{display:flex;gap:6px;flex-wrap:wrap;padding:10px 14px;border-bottom:1px solid var(--line);background:var(--bg-2)}
+  .qp-btn{
+    padding:5px 10px;border-radius:999px;border:1px solid var(--line);
+    background:var(--surface);color:var(--muted);font-family:inherit;
+    font-size:.73rem;font-weight:600;cursor:pointer;transition:all .2s;
+  }
+  .qp-btn:hover{border-color:var(--brand);color:var(--text)}
+  .chat{height:230px;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px;flex:1}
+  .msg{max-width:84%;padding:10px 14px;border-radius:14px;font-size:.85rem;line-height:1.5;animation:msgSmooth .45s var(--ease-silk) both}
   @keyframes msgSmooth{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
   .msg.bot{background:var(--bg-2);border:1px solid var(--line);align-self:flex-start;border-bottom-left-radius:4px}
   .msg.user{background:var(--brand);color:#06090f;font-weight:600;align-self:flex-end;border-bottom-right-radius:4px}
@@ -564,12 +598,17 @@
 
   .calc{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;transition:transform .45s var(--ease-silk),border-color .35s}
   .calc:hover{transform:translateY(-4px);border-color:var(--brand)}
+  .calc-row-2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
   .calc label{display:block;font-size:.8rem;color:var(--muted);margin:12px 0 6px;font-weight:600}
   .calc input{width:100%;padding:11px 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg-2);color:var(--text);font-family:inherit;font-size:.92rem}
   .calc input:focus{outline:none;border-color:var(--brand)}
   .calc-result{margin-top:16px;padding:16px;border-radius:12px;background:var(--bg-2);border:1px solid var(--line)}
   .calc-result small{font-size:.72rem;color:var(--muted);display:block}
-  .calc-result b{font-size:1.4rem;color:var(--brand)}
+  .calc-result b{font-size:1.38rem;color:var(--brand);display:block;margin-bottom:8px}
+  .calc-bar{height:8px;border-radius:999px;background:var(--surface);overflow:hidden;display:flex;margin:8px 0}
+  .calc-bar-principal{background:var(--brand);height:100%;transition:width .35s var(--ease-silk)}
+  .calc-bar-yield{background:var(--emerald);height:100%;transition:width .35s var(--ease-silk)}
+  .calc-breakdown{display:flex;justify-content:space-between;gap:8px;font-size:.74rem;color:var(--muted);flex-wrap:wrap}
 
   .learn-panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-top:24px}
   .learn-top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:18px}
@@ -585,8 +624,8 @@
   .quiz-options{display:grid;gap:10px}
   .quiz-opt{width:100%;text-align:left;padding:12px 14px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--text);font-family:inherit;font-size:.86rem;cursor:pointer;transition:transform .25s var(--ease-silk),border-color .25s}
   .quiz-opt:hover:not(:disabled){border-color:var(--brand);transform:translateX(4px)}
-  .quiz-opt.correct{border-color:#10b981;background:rgba(16,185,129,.16);color:#6ee7b7}
-  .quiz-opt.wrong{border-color:#ef4444;background:rgba(239,68,68,.16);color:#fca5a5}
+  .quiz-opt.correct{border-color:var(--emerald);background:rgba(16,185,129,.16);color:#6ee7b7}
+  .quiz-opt.wrong{border-color:var(--danger);background:rgba(239,68,68,.16);color:#fca5a5}
   [data-theme="light"] .quiz-opt.correct{color:#047857}
   [data-theme="light"] .quiz-opt.wrong{color:#b91c1c}
   .quiz-feedback{margin-top:12px;font-size:.84rem;color:var(--muted);min-height:20px}
@@ -670,33 +709,58 @@
     will-change:opacity,transform;
   }
 
-  .modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.8);backdrop-filter:blur(8px);z-index:300;display:none;place-items:center;padding:20px;overflow-y:auto}
+  /* Modals */
+  .modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.82);backdrop-filter:blur(8px);z-index:300;display:none;place-items:center;padding:16px;overflow-y:auto}
   .modal-overlay.show{display:grid}
   .modal-overlay.show .modal{animation:msgSmooth .4s var(--ease-silk) both}
-  .modal{background:var(--bg-2);border:1px solid var(--line);border-radius:20px;padding:30px;max-width:420px;width:100%;box-shadow:0 30px 80px rgba(0,0,0,.6);margin:auto}
+  .modal{background:var(--bg-2);border:1px solid var(--line);border-radius:22px;padding:26px;max-width:440px;width:100%;box-shadow:0 30px 80px rgba(0,0,0,.65);margin:auto}
   .modal.detail-modal{max-width:560px}
-  .modal.tool-modal{max-width:580px}
-  .modal h3{margin-bottom:6px}
-  .modal p.muted{font-size:.85rem;margin-bottom:20px}
-  .detail-meta{font-size:.74rem;color:var(--brand);font-weight:700;text-transform:uppercase;letter-spacing:.08em;margin-bottom:8px}
+  .modal.tool-modal{max-width:640px}
+  .modal-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:8px}
+  .modal-x{width:32px;height:32px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--text);cursor:pointer;font-size:1rem;display:grid;place-items:center;flex-shrink:0}
+  .modal-x:hover{border-color:var(--brand)}
+  .modal h3{margin-bottom:4px}
+  .modal p.muted{font-size:.85rem;margin-bottom:16px}
+  .detail-meta{font-size:.72rem;color:var(--brand);font-weight:700;text-transform:uppercase;letter-spacing:.08em;margin-bottom:6px}
   .detail-body{color:var(--muted);font-size:.9rem;line-height:1.65;margin-bottom:16px}
   .detail-list{list-style:none;display:grid;gap:8px;margin-bottom:20px}
   .detail-list li{font-size:.85rem;color:var(--text);padding:10px 12px;border-radius:10px;background:var(--surface);border:1px solid var(--line)}
-  .modal-actions{display:flex;gap:10px;margin-top:8px;flex-wrap:wrap}
-  .modal-actions .btn{flex:1}
+  .modal-actions{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+  .modal-actions .btn{flex:1;min-width:110px}
 
-  .calc-grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:14px}
-  @media(max-width:520px){.calc-grid-2{grid-template-columns:1fr}}
-  .calc-field label{display:block;font-size:.76rem;color:var(--muted);margin-bottom:4px;font-weight:600}
-  .calc-field input,.calc-field select{
+  .calc-grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:12px}
+  .calc-grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+  @media(max-width:560px){.calc-grid-2,.calc-grid-3{grid-template-columns:1fr}}
+  .calc-field label{display:block;font-size:.75rem;color:var(--muted);margin-bottom:4px;font-weight:600}
+  .calc-field input,.calc-field select,.calc-field textarea{
     width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--line);
-    background:var(--surface);color:var(--text);font-family:inherit;font-size:.88rem
+    background:var(--surface);color:var(--text);font-family:inherit;font-size:.86rem
   }
-  .calc-field input:focus,.calc-field select:focus{outline:none;border-color:var(--brand)}
+  .calc-field input:focus,.calc-field select:focus,.calc-field textarea:focus{outline:none;border-color:var(--brand)}
   .tool-output{
     background:var(--surface);border:1px solid var(--line);border-radius:14px;
-    padding:14px;font-size:.86rem;margin-bottom:14px
+    padding:14px;font-size:.86rem;margin-bottom:12px
   }
+  .app-list{display:grid;gap:8px;max-height:240px;overflow-y:auto;margin-bottom:12px;padding-right:2px}
+  .app-row{
+    display:flex;align-items:center;justify-content:space-between;gap:10px;
+    padding:10px 12px;border-radius:12px;background:var(--surface);border:1px solid var(--line);
+  }
+  .app-row-main{min-width:0;flex:1}
+  .app-row-title{font-size:.86rem;font-weight:600;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .app-row-sub{font-size:.74rem;color:var(--muted)}
+  .app-row-actions{display:flex;align-items:center;gap:6px;flex-shrink:0}
+  .icon-chip{
+    padding:5px 9px;border-radius:8px;border:1px solid var(--line);
+    background:var(--bg-2);color:var(--muted);font-size:.74rem;font-weight:600;cursor:pointer;font-family:inherit;
+  }
+  .icon-chip:hover{border-color:var(--brand);color:var(--text)}
+  .icon-chip.del:hover{border-color:var(--danger);color:#fca5a5}
+  .amt-pos{color:#34d399;font-weight:700;font-size:.84rem}
+  .amt-neg{color:#f87171;font-weight:700;font-size:.84rem}
+  [data-theme="light"] .amt-pos{color:#047857}
+  [data-theme="light"] .amt-neg{color:#b91c1c}
+  .io-bar{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
 
   .toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(100px);background:#0f766e;color:#fff;padding:12px 24px;border-radius:12px;font-weight:600;font-size:.88rem;z-index:400;transition:transform .38s var(--ease-silk);max-width:90vw;text-align:center}
   .toast.show{transform:translateX(-50%) translateY(0)}
@@ -715,6 +779,7 @@
   }
   @media(max-width:520px){
     .footer-grid{grid-template-columns:1fr}
+    .hero-cta-row,.calc-row-2{grid-template-columns:1fr}
     section{padding:64px 0}
     #news,#pricing,#faq,#contact{padding-top:88px}
     .hero-shell{padding:92px 0 54px}
@@ -726,12 +791,25 @@
 
 <div id="progress"></div>
 
-<!-- Floating Pill Header ala Taste Skill dengan Nuansa Abu-Abu Graphite FINORATECH -->
+<!-- Floating Pill Header -->
 <div class="nav-wrap">
   <header class="nav-pill" id="mainHeader">
     <a href="#" class="logo">
       <span class="logo-badge" aria-hidden="true">
-        <svg viewBox="0 0 24 24"><path d="M5 3h14v3.6H9v3.8h7.5V14H9v7H5V3z"/></svg>
+        <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="finoraStemHead" x1="8" y1="8" x2="14" y2="29" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#38bdf8"/>
+              <stop offset="55%" stop-color="#2563eb"/>
+              <stop offset="100%" stop-color="#1d4ed8"/>
+            </linearGradient>
+          </defs>
+          <path d="M8 10.2L13.4 7.6V26.8L8 29.5V10.2Z" fill="url(#finoraStemHead)"/>
+          <path d="M8 15.3L13.4 12.8V16.2L8 18.7V15.3Z" fill="#1e3a8a" opacity="0.65"/>
+          <path d="M8 23.0L13.4 20.5V23.8L8 26.3V23.0Z" fill="#1e3a8a" opacity="0.65"/>
+          <path class="logo-ribbon-top" d="M8 10.2L24.5 2.5V7.6L8 15.3V10.2Z" fill="#ffffff"/>
+          <path class="logo-ribbon-mid" d="M8 18.2L20.5 12.3V17.1L8 23.0V18.2Z" fill="#e0f2fe"/>
+        </svg>
       </span>
       <span>FINORATECH</span>
     </a>
@@ -739,7 +817,7 @@
     <div class="nav-right">
       <a href="#products" class="nav-stat-pill">
         <span class="nav-stat-dot"></span>
-        <span>8 Modul</span>
+        <span>8 Modul Aktif</span>
       </a>
       <button class="menu-toggle" id="menuToggle" aria-label="Buka menu navigasi" aria-expanded="false">
         <span></span>
@@ -748,14 +826,15 @@
     </div>
 
     <ul class="nav-links" id="navLinks">
-      <li><a href="#products">Produk</a></li>
+      <li><a href="#products">Produk &amp; Aplikasi</a></li>
       <li><a href="#keunggulan">Keunggulan</a></li>
-      <li><a href="#demo">Demo</a></li>
+      <li><a href="#demo">Simulasi &amp; AI</a></li>
       <li><a href="#testimoni">Testimoni</a></li>
       <li><a href="#news">Berita</a></li>
       <li><a href="#pricing">Harga</a></li>
       <li><a href="#faq">FAQ</a></li>
       <li><a href="#contact">Kontak</a></li>
+      <li><button type="button" class="menu-action-link" id="openDocsNavBtn">Panduan Penggunaan</button></li>
       <li class="menu-theme-item">
         <button type="button" class="menu-theme-btn" id="themeToggle" aria-label="Ganti tema tampilan">
           <span id="themeLabel">Tema: Gelap</span>
@@ -769,15 +848,15 @@
 <section class="hero-shell">
   <div class="hero-glow" aria-hidden="true"></div>
   <div class="container hero-center">
-    <a href="#products" class="hero-announce type-wipe" style="--wipe-delay:60ms">
+    <button type="button" class="hero-announce type-wipe" id="openDocsHeroBtn" style="--wipe-delay:60ms">
       <span class="hero-announce-icon">✦</span>
-      <span>Ekosistem Digital FINORATECH 2026 →</span>
-    </a>
+      <span>FINORATECH 2026 · 8 Modul Siap Pakai di Browser →</span>
+    </button>
 
-    <h1 class="type-wipe" id="heroTitle" style="--wipe-delay:140ms">Satu Ekosistem. Kendali Penuh.</h1>
+    <h1 class="type-wipe" id="heroTitle" style="--wipe-delay:140ms">Semua Urusan Harian dalam Satu Ruang.</h1>
 
     <p class="hero-sub type-wipe" style="--wipe-delay:260ms">
-      FINORATECH menyatukan pengelolaan keuangan, jadwal shift, catatan kerja, pembelajaran, dan utilitas harian. <strong>Ringkas, terhubung, dan siap dipakai setiap hari.</strong>
+      FINORATECH menyatukan pengelolaan keuangan, jadwal shift, catatan kerja, pembelajaran, dan utilitas harian. <strong>Ringkas, terhubung, dan langsung berjalan tanpa instalasi rumit.</strong>
     </p>
 
     <div class="cmd-bar type-wipe" style="--wipe-delay:360ms">
@@ -785,7 +864,10 @@
       <button type="button" class="cmd-copy" id="copyUrlBtn">Salin</button>
     </div>
 
-    <a href="#pricing" class="btn btn-primary hero-cta-main type-wipe" style="--wipe-delay:440ms">Mulai Gratis Sekarang →</a>
+    <div class="hero-cta-row type-wipe" style="--wipe-delay:440ms">
+      <a href="#products" class="btn btn-primary">Buka Aplikasi →</a>
+      <button type="button" class="btn btn-ghost" id="openDocsCtaBtn">Panduan Cepat</button>
+    </div>
 
     <div class="showcase-wrap scroll-morph" id="heroStage">
       <div class="seg-tabs" id="stageTabs">
@@ -797,16 +879,12 @@
 
       <div class="showcase-card" id="stageBody">
         <div class="showcase-top">
-          <div class="showcase-pill"><i></i> <span id="stageStatus">Ringkasan Aktif · Finora Keuangan</span></div>
-          <span class="showcase-tag" id="stageTag">Arus Kas &amp; Tabungan</span>
+          <div class="showcase-pill"><i></i> <span id="stageStatus">Modul Aktif · Finora Keuangan</span></div>
+          <button type="button" class="showcase-launch" id="stageLaunchBtn">Buka Finora Keuangan ↗</button>
         </div>
         <div class="showcase-headline" id="stageHeadline">Pantau pemasukan, batas belanja, dan target tabungan bulanan</div>
-        <p class="showcase-desc" id="stageDesc">Dirancang ringan dan bebas gangguan agar evaluasi keuangan harian selesai dalam hitungan detik.</p>
-        <div class="stage-metrics" id="stageMetrics">
-          <div class="stage-metric"><small>Total Saldo</small><b>Rp 12.450.000</b></div>
-          <div class="stage-metric"><small>Pemasukan</small><b>+Rp 5.300.000</b></div>
-          <div class="stage-metric"><small>Tersimpan</small><b>28% / bulan</b></div>
-        </div>
+        <p class="showcase-desc" id="stageDesc">Catat transaksi harian secara langsung di browser dengan cadangan file JSON kapan saja.</p>
+        <div class="stage-metrics" id="stageMetrics"></div>
       </div>
     </div>
   </div>
@@ -815,13 +893,12 @@
 <section id="products" class="container">
   <div class="section-head">
     <h2 class="type-wipe">Satu ruang untuk kebutuhan harian Anda</h2>
-    <p class="muted type-wipe" style="--wipe-delay:180ms">Pilih aplikasi atau demo interaktif sesuai aktivitas yang sedang Anda jalankan.</p>
+    <p class="muted type-wipe" style="--wipe-delay:180ms">Semua modul aktif dan bisa langsung dijalankan di browser maupun dicadangkan ke perangkat.</p>
   </div>
   <div class="product-filters scroll-morph" id="productFilters">
-    <button type="button" class="filter-btn active" data-filter="all">Semua</button>
-    <button type="button" class="filter-btn" data-filter="available">APK / Tersedia</button>
-    <button type="button" class="filter-btn" data-filter="demo">Demo</button>
-    <button type="button" class="filter-btn" data-filter="soon">Segera Hadir</button>
+    <button type="button" class="filter-btn active" data-filter="all">Semua (8)</button>
+    <button type="button" class="filter-btn" data-filter="app">Aplikasi Web</button>
+    <button type="button" class="filter-btn" data-filter="tool">Kalkulator, AI &amp; Belajar</button>
   </div>
   <div class="grid grid-3" id="productGrid">
     <div class="card"><p class="muted">Memuat daftar produk...</p></div>
@@ -844,12 +921,12 @@
       <div class="light-card scroll-morph">
         <div class="step-num">02</div>
         <h3>Penjadwalan Shift Kerja</h3>
-        <p class="muted" style="margin-top:8px">Atur jadwal giliran tim dengan lebih terstruktur agar pergantian shift berjalan mulus dan terpantau.</p>
+        <p class="muted" style="margin-top:8px">Atur jadwal giliran tim dengan lebih terstruktur dan salin ringkasan jadwal ke WhatsApp dalam sekali klik.</p>
       </div>
       <div class="light-card scroll-morph">
         <div class="step-num">03</div>
         <h3>Catatan &amp; Dokumentasi Fokus</h3>
-        <p class="muted" style="margin-top:8px">Simpan ide, poin rapat, dan rencana kerja harian di satu tempat tanpa gangguan visual berlebihan.</p>
+        <p class="muted" style="margin-top:8px">Simpan ide, poin rapat, dan rencana kerja harian di satu tempat dengan fitur sematkan catatan penting.</p>
       </div>
       <div class="light-card scroll-morph">
         <div class="step-num">04</div>
@@ -866,27 +943,53 @@
 <section id="demo" class="container">
   <div class="section-head">
     <h2 class="type-wipe">Coba langsung tanpa akun</h2>
-    <p class="muted type-wipe" style="--wipe-delay:180ms">Hitung estimasi tabungan atau uji tanya jawab singkat bersama asisten demo.</p>
+    <p class="muted type-wipe" style="--wipe-delay:180ms">Hitung proyeksi tabungan dengan imbal hasil atau uji tanya jawab singkat bersama FinoraAI.</p>
   </div>
   <div class="grid grid-2">
     <div class="calc scroll-morph">
-      <h3 style="margin-bottom:4px">Simulasi Tabungan</h3>
-      <p class="muted" style="font-size:.82rem;margin-bottom:8px">Hitung perkiraan akumulasi tabungan secara instan.</p>
+      <h3 style="margin-bottom:4px">Simulasi Tabungan &amp; Imbal Hasil</h3>
+      <p class="muted" style="font-size:.82rem;margin-bottom:8px">Bandingkan total pokok setoran dengan perkiraan pertumbuhan tahunan.</p>
       <label for="calcInitial">Setoran Awal (Rp)</label>
       <input type="text" inputmode="numeric" id="calcInitial" value="1.000.000" placeholder="1.000.000">
       <label for="calcMonthly">Setoran Bulanan (Rp)</label>
       <input type="text" inputmode="numeric" id="calcMonthly" value="500.000" placeholder="500.000">
-      <label for="calcYears">Jangka Waktu (tahun)</label>
-      <input type="number" id="calcYears" value="5" min="1" max="50">
+      <div class="calc-row-2">
+        <div>
+          <label for="calcYears">Jangka Waktu (tahun)</label>
+          <input type="number" id="calcYears" value="5" min="1" max="50">
+        </div>
+        <div>
+          <label for="calcRate">Imbal Hasil (%/tahun)</label>
+          <input type="number" id="calcRate" value="6" min="0" max="50" step="0.5">
+        </div>
+      </div>
       <div class="calc-result">
-        <small>Perkiraan total tabungan</small>
+        <small>Perkiraan total akumulasi</small>
         <b id="calcResult">Rp 0</b>
+        <div class="calc-bar" aria-hidden="true">
+          <div class="calc-bar-principal" id="calcBarPrincipal" style="width:85%"></div>
+          <div class="calc-bar-yield" id="calcBarYield" style="width:15%"></div>
+        </div>
+        <div class="calc-breakdown">
+          <span id="calcPrincipalText">Pokok: Rp 0</span>
+          <span id="calcYieldText" style="color:#34d399">Imbal hasil: Rp 0</span>
+        </div>
       </div>
     </div>
+
     <div class="demo-panel scroll-morph">
-      <div class="demo-head"><span class="pulse"></span> FinoraAI · Demo</div>
+      <div class="demo-head">
+        <div class="demo-head-left"><span class="pulse"></span> FinoraAI · Asisten Cepat</div>
+        <button type="button" class="icon-chip" id="clearChatBtn">Bersihkan</button>
+      </div>
+      <div class="quick-prompts" id="quickPrompts">
+        <button type="button" class="qp-btn" data-prompt="Bagaimana cara mengatur anggaran hemat?">Atur anggaran</button>
+        <button type="button" class="qp-btn" data-prompt="Cara membagi jadwal shift 3 tim?">Jadwal shift</button>
+        <button type="button" class="qp-btn" data-prompt="Tips mencatat pekerjaan harian agar fokus">Catatan fokus</button>
+        <button type="button" class="qp-btn" data-prompt="Bagaimana cara backup data Finora?">Backup data</button>
+      </div>
       <div class="chat" id="chatBox">
-        <div class="msg bot">Halo! Coba ketik kata kunci seperti "hemat", "keuangan", "shift", atau "catatan".</div>
+        <div class="msg bot">Halo! Pilih topik cepat di atas atau ketik pertanyaan seputar keuangan, shift, catatan, dan backup data.</div>
       </div>
       <form class="chat-input" id="chatForm">
         <input type="text" id="chatInput" placeholder="Tanyakan sesuatu..." autocomplete="off">
@@ -898,7 +1001,7 @@
   <div id="learn-demo" class="learn-panel scroll-morph">
     <div class="learn-top">
       <div>
-        <span class="eyebrow" style="margin-bottom:8px">FinoraLearn · Demo</span>
+        <span class="eyebrow" style="margin-bottom:8px">FinoraLearn · Latihan</span>
         <h3 style="font-size:1.25rem">Latihan Kilat &amp; Jalur Belajar</h3>
       </div>
       <div class="learn-tracks" id="learnTracks">
@@ -934,7 +1037,7 @@
       </div>
     </div>
     <div class="testi-card scroll-morph">
-      <p>"Jadwal shift tim lebih tertata dan mudah dibagikan. Pergantian jam kerja mingguan jadi lebih jelas."</p>
+      <p>"Jadwal shift tim lebih tertata dan tinggal salin untuk dibagikan ke grup. Pergantian jam kerja mingguan jadi lebih jelas."</p>
       <div class="testi-meta">
         <div class="testi-av">ND</div>
         <div><b>Nadia D.</b><span>Koordinator Jadwal ShiftKu</span></div>
@@ -967,19 +1070,19 @@
     <div class="price-card scroll-morph">
       <span class="plan">Gratis</span>
       <div class="price">Rp0 <small>/bulan</small></div>
-      <ul><li>Akses 2 produk dasar</li><li>Penyimpanan 1 GB</li><li>Dukungan komunitas</li></ul>
-      <a href="#contact" class="btn btn-ghost" style="width:100%" data-subject="Minat Paket Gratis">Mulai Gratis</a>
+      <ul><li>Akses penuh 8 modul web</li><li>Penyimpanan lokal &amp; ekspor JSON</li><li>Dukungan komunitas</li></ul>
+      <a href="#products" class="btn btn-ghost" style="width:100%">Gunakan Sekarang</a>
     </div>
     <div class="price-card featured scroll-morph">
       <span class="plan">Pro</span>
       <div class="price">Rp49rb <small>/bulan</small></div>
-      <ul><li>Akses semua produk</li><li>Penyimpanan 50 GB</li><li>Dukungan prioritas</li></ul>
+      <ul><li>Sinkronisasi cloud multi-perangkat</li><li>Penyimpanan 50 GB</li><li>Dukungan prioritas</li></ul>
       <a href="#contact" class="btn btn-primary" style="width:100%" data-subject="Minat Paket Pro (Rp49rb/bulan)">Pilih Pro</a>
     </div>
     <div class="price-card scroll-morph">
       <span class="plan">Bisnis</span>
       <div class="price">Custom</div>
-      <ul><li>Semua fitur Pro</li><li>Penyimpanan tak terbatas</li><li>Pendampingan tim</li></ul>
+      <ul><li>Semua fitur Pro</li><li>Manajemen tim &amp; shift skala besar</li><li>Pendampingan khusus</li></ul>
       <a href="#contact" class="btn btn-ghost" style="width:100%" data-subject="Konsultasi Paket Bisnis">Hubungi Tim</a>
     </div>
   </div>
@@ -989,24 +1092,20 @@
   <div class="section-head"><h2 class="type-wipe">Pertanyaan Umum</h2></div>
   <div style="max-width:780px;margin:0 auto">
     <div class="faq-item scroll-morph">
-      <button class="faq-q" aria-expanded="false">Apakah aplikasi tetap bisa diakses saat offline? <span class="plus">+</span></button>
-      <div class="faq-a"><p>Fitur utama dan salinan lokal tetap dapat dibuka di perangkat, lalu disinkronkan kembali saat koneksi internet aktif.</p></div>
+      <button class="faq-q" aria-expanded="false">Apakah semua modul bisa langsung dipakai tanpa login? <span class="plus">+</span></button>
+      <div class="faq-a"><p>Ya. Seluruh 8 modul (Finora Keuangan, ShiftKu, Catatan Pro, FinoraLearn, FinoraAI, Kalkulator, FinoraTools, dan FinoraWeb) langsung berjalan di browser Anda dan menyimpan data secara lokal.</p></div>
     </div>
     <div class="faq-item scroll-morph">
-      <button class="faq-q" aria-expanded="false">Di mana data disimpan dan bagaimana keamanannya? <span class="plus">+</span></button>
-      <div class="faq-a"><p>Data awan dikelola melalui infrastruktur Firebase / Google Cloud di kawasan Asia Tenggara (Singapura) dengan enkripsi HTTPS/TLS serta perlindungan PIN/sandi. Data pengguna tidak diperjualbelikan.</p></div>
+      <button class="faq-q" aria-expanded="false">Bagaimana cara mencadangkan atau memindahkan data saya? <span class="plus">+</span></button>
+      <div class="faq-a"><p>Di dalam setiap aplikasi web (Keuangan, ShiftKu, Catatan Pro) tersedia tombol Ekspor JSON untuk mengunduh cadangan data, dan Impor JSON untuk memulihkannya di perangkat lain.</p></div>
     </div>
     <div class="faq-item scroll-morph">
       <button class="faq-q" aria-expanded="false">Apakah perlu menghubungkan akun rekening bank? <span class="plus">+</span></button>
       <div class="faq-a"><p>Tidak. Demi menjaga keamanan kredensial perbankan Anda, FINORATECH tidak meminta login rekening bank—pencatatan dilakukan mandiri secara cepat dan aman.</p></div>
     </div>
     <div class="faq-item scroll-morph">
-      <button class="faq-q" aria-expanded="false">Apakah ada paket gratis yang bisa dicoba? <span class="plus">+</span></button>
-      <div class="faq-a"><p>Ya, Paket Gratis tersedia untuk mencoba fitur inti ekosistem FINORATECH.</p></div>
-    </div>
-    <div class="faq-item scroll-morph">
-      <button class="faq-q" aria-expanded="false">Di mana saya bisa mengunduh aplikasi? <span class="plus">+</span></button>
-      <div class="faq-a"><p>Aplikasi yang sudah rilis memiliki tombol unduh pada bagian Produk, sedangkan modul lainnya dapat dicoba melalui demo interaktif.</p></div>
+      <button class="faq-q" aria-expanded="false">Apakah situs ini bisa dipasang seperti aplikasi di HP? <span class="plus">+</span></button>
+      <div class="faq-a"><p>Bisa. Buka menu browser di ponsel Anda lalu pilih "Tambahkan ke Layar Utama" (Add to Home Screen) untuk mengakses FINORATECH layar penuh layaknya aplikasi.</p></div>
     </div>
   </div>
 </section>
@@ -1041,7 +1140,7 @@
     </div>
     <div class="contact-info scroll-morph">
       <div class="info-item"><b>Email Resmi</b><a href="mailto:finoratech6@gmail.com">finoratech6@gmail.com</a></div>
-      <div class="info-item"><b>Asisten Demo</b><span>Aktif 24/7 di bagian Demo</span></div>
+      <div class="info-item"><b>Status Ekosistem</b><span>8 Modul Aktif · Mode Offline &amp; Cloud Siap</span></div>
       <div class="info-item"><b>Server Cloud</b><span>Asia Tenggara (asia-southeast1) · Terenkripsi</span></div>
       <div class="info-item"><b>Jam Layanan</b><span>Senin–Jumat, 09.00–18.00 WIB</span></div>
       <div class="badges"><span class="badge">🔒 SSL Secured</span><span class="badge">🛡️ Privasi Terjaga</span><span class="badge">🌏 Google Cloud SG</span></div>
@@ -1053,13 +1152,44 @@
   <div class="container">
     <div class="footer-grid">
       <div>
-        <div class="logo" style="margin-bottom:12px">FINORATECH</div>
+        <a href="#" class="logo" style="margin-bottom:12px">
+          <span class="logo-badge" aria-hidden="true">
+            <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="finoraStemFoot" x1="8" y1="8" x2="14" y2="29" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#38bdf8"/>
+                  <stop offset="55%" stop-color="#2563eb"/>
+                  <stop offset="100%" stop-color="#1d4ed8"/>
+                </linearGradient>
+              </defs>
+              <path d="M8 10.2L13.4 7.6V26.8L8 29.5V10.2Z" fill="url(#finoraStemFoot)"/>
+              <path d="M8 15.3L13.4 12.8V16.2L8 18.7V15.3Z" fill="#1e3a8a" opacity="0.65"/>
+              <path d="M8 23.0L13.4 20.5V23.8L8 26.3V23.0Z" fill="#1e3a8a" opacity="0.65"/>
+              <path class="logo-ribbon-top" d="M8 10.2L24.5 2.5V7.6L8 15.3V10.2Z" fill="#ffffff"/>
+              <path class="logo-ribbon-mid" d="M8 18.2L20.5 12.3V17.1L8 23.0V18.2Z" fill="#e0f2fe"/>
+            </svg>
+          </span>
+          <span>FINORATECH</span>
+        </a>
         <p class="muted" style="font-size:.83rem;max-width:280px">Ekosistem aplikasi digital untuk keuangan, jadwal shift, catatan fokus, dan pembelajaran.</p>
       </div>
-      <div><h5>Produk</h5><a href="#products">Finora Keuangan</a><a href="#products">Catatan Pro</a><a href="#products">ShiftKu</a><a href="#products">FinoraLearn</a></div>
-      <div><h5>Navigasi</h5><a href="#keunggulan">Keunggulan</a><a href="#news">Berita</a><a href="#pricing">Harga</a><a href="#contact">Kontak</a></div>
       <div>
-        <h5>Legal</h5>
+        <h5>Aplikasi</h5>
+        <a href="#finora-keuangan-app">Finora Keuangan</a>
+        <a href="#catatan-pro-app">Catatan Pro</a>
+        <a href="#shiftku-app">ShiftKu</a>
+        <a href="#learn-demo">FinoraLearn</a>
+      </div>
+      <div>
+        <h5>Navigasi</h5>
+        <a href="#keunggulan">Keunggulan</a>
+        <a href="#news">Berita</a>
+        <a href="#pricing">Harga</a>
+        <a href="#contact">Kontak</a>
+      </div>
+      <div>
+        <h5>Dokumentasi &amp; Legal</h5>
+        <button type="button" class="footer-doc-link" id="openDocsFootBtn">Panduan Penggunaan</button>
         <button type="button" class="footer-doc-link" id="openPrivacyBtn">Kebijakan Privasi</button>
         <button type="button" class="footer-doc-link" id="openTermsBtn">Syarat &amp; Ketentuan</button>
       </div>
@@ -1073,10 +1203,16 @@
 
 <button id="backTop" aria-label="Kembali ke bagian atas">↑</button>
 
+<!-- Modal Detail Berita / Legal / Panduan -->
 <div class="modal-overlay" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
   <div class="modal detail-modal">
-    <div class="detail-meta" id="detailMeta">INFO</div>
-    <h3 id="detailTitle">Artikel</h3>
+    <div class="modal-head">
+      <div>
+        <div class="detail-meta" id="detailMeta">INFO</div>
+        <h3 id="detailTitle">Artikel</h3>
+      </div>
+      <button type="button" class="modal-x" id="detailTopCloseBtn" aria-label="Tutup">✕</button>
+    </div>
     <p class="detail-body" id="detailBody"></p>
     <ul class="detail-list" id="detailHighlights"></ul>
     <div class="modal-actions" id="detailActions">
@@ -1085,12 +1221,177 @@
   </div>
 </div>
 
+<!-- Modal Aplikasi: Finora Keuangan -->
+<div class="modal-overlay" id="keuanganAppModal" role="dialog" aria-modal="true" aria-labelledby="keuanganAppTitle">
+  <div class="modal tool-modal">
+    <div class="modal-head">
+      <div>
+        <div class="detail-meta">FINORATECH · FINORA KEUANGAN</div>
+        <h3 id="keuanganAppTitle">Catatan Arus Kas &amp; Saldo</h3>
+      </div>
+      <button type="button" class="modal-x" data-close-modal="keuanganAppModal" aria-label="Tutup">✕</button>
+    </div>
+    <p class="muted" style="font-size:.83rem;margin-bottom:12px">Data tersimpan otomatis di browser Anda. Gunakan Ekspor JSON untuk mencadangkan.</p>
+
+    <div class="stage-metrics" id="fkSummaryGrid" style="margin-bottom:14px"></div>
+
+    <form id="fkForm" class="calc-grid-2">
+      <div class="calc-field">
+        <label for="fkType">Jenis Transaksi</label>
+        <select id="fkType">
+          <option value="in">Pemasukan (+)</option>
+          <option value="out" selected>Pengeluaran (-)</option>
+        </select>
+      </div>
+      <div class="calc-field">
+        <label for="fkAmount">Nominal (Rp)</label>
+        <input type="text" inputmode="numeric" id="fkAmount" placeholder="Contoh: 50.000" required>
+      </div>
+      <div class="calc-field">
+        <label for="fkTitle">Keterangan</label>
+        <input type="text" id="fkTitle" placeholder="Contoh: Makan siang / Gaji" required>
+      </div>
+      <div class="calc-field">
+        <label for="fkCat">Kategori</label>
+        <select id="fkCat">
+          <option value="Harian">Kebutuhan Harian</option>
+          <option value="Gaji">Gaji &amp; Pemasukan</option>
+          <option value="Tagihan">Tagihan &amp; Rutin</option>
+          <option value="Tabungan">Tabungan</option>
+        </select>
+      </div>
+      <div style="grid-column:1/-1">
+        <button type="submit" class="btn btn-primary btn-sm" style="width:100%;height:40px;border-radius:10px">+ Tambah Transaksi</button>
+      </div>
+    </form>
+
+    <div class="app-list" id="fkList"></div>
+
+    <div class="io-bar">
+      <button type="button" class="icon-chip" id="fkExportBtn">Ekspor JSON</button>
+      <button type="button" class="icon-chip" id="fkImportBtn">Impor JSON</button>
+      <input type="file" id="fkImportFile" accept=".json" hidden>
+    </div>
+
+    <div class="modal-actions">
+      <button type="button" class="btn btn-primary" data-close-modal="keuanganAppModal">Selesai</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Aplikasi: ShiftKu -->
+<div class="modal-overlay" id="shiftAppModal" role="dialog" aria-modal="true" aria-labelledby="shiftAppTitle">
+  <div class="modal tool-modal">
+    <div class="modal-head">
+      <div>
+        <div class="detail-meta">FINORATECH · SHIFTKU</div>
+        <h3 id="shiftAppTitle">Penjadwalan Shift Tim</h3>
+      </div>
+      <button type="button" class="modal-x" data-close-modal="shiftAppModal" aria-label="Tutup">✕</button>
+    </div>
+    <p class="muted" style="font-size:.83rem;margin-bottom:12px">Susun pembagian shift lalu salin langsung ke grup WhatsApp.</p>
+
+    <form id="skForm" class="calc-grid-3">
+      <div class="calc-field">
+        <label for="skName">Nama Anggota</label>
+        <input type="text" id="skName" placeholder="Contoh: Nadia" required>
+      </div>
+      <div class="calc-field">
+        <label for="skDay">Hari / Tanggal</label>
+        <input type="text" id="skDay" placeholder="Contoh: Senin, 14 Des" required>
+      </div>
+      <div class="calc-field">
+        <label for="skSlot">Sesi Shift</label>
+        <select id="skSlot">
+          <option value="Pagi (07:00–15:00)">Pagi (07:00–15:00)</option>
+          <option value="Siang (14:00–22:00)">Siang (14:00–22:00)</option>
+          <option value="Malam (22:00–07:00)">Malam (22:00–07:00)</option>
+          <option value="Libur / Off">Libur / Off</option>
+        </select>
+      </div>
+      <div style="grid-column:1/-1">
+        <button type="submit" class="btn btn-primary btn-sm" style="width:100%;height:40px;border-radius:10px">+ Tambah Jadwal Shift</button>
+      </div>
+    </form>
+
+    <div class="app-list" id="skList"></div>
+
+    <div class="io-bar">
+      <button type="button" class="icon-chip" id="skCopyWaBtn">Salin Jadwal WA</button>
+      <button type="button" class="icon-chip" id="skExportBtn">Ekspor JSON</button>
+      <button type="button" class="icon-chip" id="skImportBtn">Impor JSON</button>
+      <input type="file" id="skImportFile" accept=".json" hidden>
+    </div>
+
+    <div class="modal-actions">
+      <button type="button" class="btn btn-primary" data-close-modal="shiftAppModal">Selesai</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Aplikasi: Catatan Pro -->
+<div class="modal-overlay" id="notesAppModal" role="dialog" aria-modal="true" aria-labelledby="notesAppTitle">
+  <div class="modal tool-modal">
+    <div class="modal-head">
+      <div>
+        <div class="detail-meta">FINORATECH · CATATAN PRO</div>
+        <h3 id="notesAppTitle">Catatan Kerja &amp; Fokus</h3>
+      </div>
+      <button type="button" class="modal-x" data-close-modal="notesAppModal" aria-label="Tutup">✕</button>
+    </div>
+
+    <div class="calc-field" style="margin-bottom:10px">
+      <input type="text" id="cpSearch" placeholder="Cari judul atau isi catatan...">
+    </div>
+
+    <form id="cpForm" class="calc-grid-2">
+      <div class="calc-field">
+        <label for="cpTitle">Judul Catatan</label>
+        <input type="text" id="cpTitle" placeholder="Contoh: Rencana Target Minggu Ini" required>
+      </div>
+      <div class="calc-field">
+        <label for="cpTag">Label</label>
+        <select id="cpTag">
+          <option value="Kerja">Kerja</option>
+          <option value="Ide">Ide</option>
+          <option value="Keuangan">Keuangan</option>
+          <option value="Pribadi">Pribadi</option>
+        </select>
+      </div>
+      <div class="calc-field" style="grid-column:1/-1">
+        <label for="cpBody">Isi Catatan</label>
+        <textarea id="cpBody" rows="2" placeholder="Tulis poin penting di sini..." required></textarea>
+      </div>
+      <div style="grid-column:1/-1">
+        <button type="submit" class="btn btn-primary btn-sm" style="width:100%;height:40px;border-radius:10px">+ Simpan Catatan</button>
+      </div>
+    </form>
+
+    <div class="app-list" id="cpList"></div>
+
+    <div class="io-bar">
+      <button type="button" class="icon-chip" id="cpExportBtn">Ekspor JSON</button>
+      <button type="button" class="icon-chip" id="cpImportBtn">Impor JSON</button>
+      <input type="file" id="cpImportFile" accept=".json" hidden>
+    </div>
+
+    <div class="modal-actions">
+      <button type="button" class="btn btn-primary" data-close-modal="notesAppModal">Selesai</button>
+    </div>
+  </div>
+</div>
+
 <!-- Modal Kalkulator -->
 <div class="modal-overlay" id="calcToolModal" role="dialog" aria-modal="true" aria-labelledby="calcToolTitle">
   <div class="modal tool-modal">
-    <div class="detail-meta">FINORATECH · KALKULATOR</div>
-    <h3 id="calcToolTitle">Kalkulator Proyeksi &amp; Rasio</h3>
-    <p class="muted" style="font-size:.84rem;margin-bottom:16px">Hitung estimasi nilai akhir dan evaluasi rasio langsung di browser.</p>
+    <div class="modal-head">
+      <div>
+        <div class="detail-meta">FINORATECH · KALKULATOR</div>
+        <h3 id="calcToolTitle">Kalkulator Proyeksi &amp; Rasio</h3>
+      </div>
+      <button type="button" class="modal-x" data-close-modal="calcToolModal" aria-label="Tutup">✕</button>
+    </div>
+    <p class="muted" style="font-size:.84rem;margin-bottom:14px">Hitung estimasi nilai akhir dan evaluasi rasio langsung di browser.</p>
 
     <div class="calc-grid-2">
       <div class="calc-field">
@@ -1123,7 +1424,7 @@
 
     <div class="modal-actions">
       <button type="button" class="btn btn-ghost" id="ctResetBtn">Reset</button>
-      <button type="button" class="btn btn-primary" id="ctCloseBtn">Tutup</button>
+      <button type="button" class="btn btn-primary" data-close-modal="calcToolModal">Tutup</button>
     </div>
   </div>
 </div>
@@ -1131,9 +1432,14 @@
 <!-- Modal FinoraTools Demo -->
 <div class="modal-overlay" id="toolsDemoModal" role="dialog" aria-modal="true" aria-labelledby="toolsDemoTitle">
   <div class="modal tool-modal">
-    <div class="detail-meta">FINORATECH · FINORATOOLS DEMO</div>
-    <h3 id="toolsDemoTitle">FinoraTools · Demo Utilitas Cepat</h3>
-    <p class="muted" style="font-size:.84rem;margin-bottom:16px">Utilitas harian yang berjalan langsung di browser tanpa ketergantungan server.</p>
+    <div class="modal-head">
+      <div>
+        <div class="detail-meta">FINORATECH · FINORATOOLS</div>
+        <h3 id="toolsDemoTitle">FinoraTools · Utilitas Cepat</h3>
+      </div>
+      <button type="button" class="modal-x" data-close-modal="toolsDemoModal" aria-label="Tutup">✕</button>
+    </div>
+    <p class="muted" style="font-size:.84rem;margin-bottom:14px">Utilitas harian yang berjalan langsung di browser tanpa ketergantungan server.</p>
 
     <div class="calc-grid-2">
       <div class="calc-field">
@@ -1156,7 +1462,7 @@
     <div class="tool-output" id="fdOutput"></div>
 
     <div class="modal-actions">
-      <button type="button" class="btn btn-primary" id="fdCloseBtn">Tutup</button>
+      <button type="button" class="btn btn-primary" data-close-modal="toolsDemoModal">Tutup</button>
     </div>
   </div>
 </div>
@@ -1164,9 +1470,14 @@
 <!-- Modal FinoraWeb Demo -->
 <div class="modal-overlay" id="webDemoModal" role="dialog" aria-modal="true" aria-labelledby="webDemoTitle">
   <div class="modal tool-modal">
-    <div class="detail-meta">FINORATECH · FINORAWEB DEMO</div>
-    <h3 id="webDemoTitle">FinoraWeb · Builder &amp; Pratinjau Cepat</h3>
-    <p class="muted" style="font-size:.84rem;margin-bottom:16px">Uji coba tampilan halaman web langsung di browser dan salin kerangka HTML-nya.</p>
+    <div class="modal-head">
+      <div>
+        <div class="detail-meta">FINORATECH · FINORAWEB</div>
+        <h3 id="webDemoTitle">FinoraWeb · Builder &amp; Pratinjau Cepat</h3>
+      </div>
+      <button type="button" class="modal-x" data-close-modal="webDemoModal" aria-label="Tutup">✕</button>
+    </div>
+    <p class="muted" style="font-size:.84rem;margin-bottom:14px">Uji coba tampilan halaman web langsung di browser dan salin kerangka HTML-nya.</p>
 
     <div class="calc-grid-2">
       <div class="calc-field">
@@ -1200,7 +1511,7 @@
     <div class="modal-actions">
       <button type="button" class="btn btn-ghost" id="fwCopyBtn">Salin HTML</button>
       <a href="#contact" class="btn btn-ghost" id="fwOrderBtn" data-subject="Pesan Pembuatan Website via FinoraWeb">Pesan Web</a>
-      <button type="button" class="btn btn-primary" id="fwCloseBtn">Tutup</button>
+      <button type="button" class="btn btn-primary" data-close-modal="webDemoModal">Tutup</button>
     </div>
   </div>
 </div>
@@ -1244,6 +1555,19 @@ window.showToast = function(msg, isErr=false){
   toastTimer = setTimeout(() => t.classList.remove('show'), 3000);
 };
 
+const fmt = n => 'Rp ' + Math.round(n).toLocaleString('id-ID');
+function parseDots(val){
+  const digits = String(val || '').replace(/\D/g, '');
+  return digits ? parseInt(digits, 10) : 0;
+}
+function formatDots(num){
+  return num ? num.toLocaleString('id-ID') : '';
+}
+function escapeAttr(s){ return String(s||'').replace(/"/g,'&quot;'); }
+function escapeHtml(s){
+  return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
 /* Salin tautan cepat di Hero */
 document.getElementById('copyUrlBtn')?.addEventListener('click', () => {
   const text = document.getElementById('ecoUrlText')?.textContent?.trim() || 'finoratech6.github.io/keuangan-pribadi/';
@@ -1252,6 +1576,7 @@ document.getElementById('copyUrlBtn')?.addEventListener('click', () => {
   }
 });
 
+/* Animasi Wipe & Scroll Morph */
 let wipeNodes = [];
 function refreshWipeNodes(){
   wipeNodes = Array.from(document.querySelectorAll('.type-wipe'));
@@ -1319,96 +1644,451 @@ window.addEventListener('resize', () => {
   updateScrollMorph();
 }, { passive: true });
 
-/* Segmented Tabs Showcase ala Taste Skill */
-const STAGE_DATA = {
-  keuangan: {
-    status: 'Ringkasan Aktif · Finora Keuangan',
-    tag: 'Arus Kas & Tabungan',
-    headline: 'Pantau pemasukan, batas belanja, dan target tabungan bulanan',
-    desc: 'Dirancang ringan dan bebas gangguan agar evaluasi keuangan harian selesai dalam hitungan detik.',
-    metrics: [
-      { label: 'Total Saldo', val: 'Rp 12.450.000' },
-      { label: 'Pemasukan', val: '+Rp 5.300.000' },
-      { label: 'Tersimpan', val: '28% / bulan' }
-    ]
-  },
-  shiftku: {
-    status: 'Jadwal Terkini · ShiftKu',
-    tag: 'Rotasi Kerja Tim',
-    headline: 'Atur giliran shift harian dan mingguan tanpa jadwal bentrok',
-    desc: 'Pembagian sesi pagi, siang, dan malam tersusun rapi serta mudah dipantau seluruh tim.',
-    metrics: [
-      { label: 'Shift Aktif', val: 'Pagi · 08:00' },
-      { label: 'Tim Terjadwal', val: '12 Anggota' },
-      { label: 'Status', val: 'Tersinkron' }
-    ]
-  },
-  catatan: {
-    status: 'Ruang Fokus · Catatan Pro',
-    tag: 'Dokumentasi Cepat',
-    headline: 'Simpan ide, poin rapat, dan daftar prioritas dalam satu tempat',
-    desc: 'Antarmuka kontras tinggi yang nyaman dibaca serta mendukung pencadangan data lokal.',
-    metrics: [
-      { label: 'Catatan Aktif', val: '24 Dokumen' },
-      { label: 'Prioritas Hari Ini', val: '5 Selesai' },
-      { label: 'Cadangan', val: 'JSON Lokal' }
-    ]
-  },
-  learn: {
-    status: 'Latihan Kilat · FinoraLearn',
-    tag: 'Pembelajaran Bertahap',
-    headline: 'Asah literasi finansial, produktivitas, dan dasar digital',
-    desc: 'Kuis interaktif singkat dengan umpan balik langsung untuk membangun kebiasaan belajar konsisten.',
-    metrics: [
-      { label: 'Jalur Belajar', val: '3 Topik' },
-      { label: 'Durasi Sesi', val: '± 3 Menit' },
-      { label: 'Mode Akses', val: 'Tanpa Akun' }
-    ]
-  }
-};
+/* =========================================================
+   DATA APLIKASI WEB AKTIF (KEUANGAN, SHIFTKU, CATATAN PRO)
+   ========================================================= */
+const FK_STORAGE = 'finora_keuangan_items_v1';
+const SK_STORAGE = 'finora_shiftku_items_v1';
+const CP_STORAGE = 'finora_catatan_items_v1';
 
+let fkItems = [];
+let skItems = [];
+let cpItems = [];
+
+try {
+  fkItems = JSON.parse(localStorage.getItem(FK_STORAGE) || 'null') || [
+    { id: 1, type: 'in', title: 'Saldo Awal Bulanan', cat: 'Gaji', amount: 5300000, date: 'Hari ini' },
+    { id: 2, type: 'out', title: 'Belanja Kebutuhan Pokok', cat: 'Harian', amount: 850000, date: 'Hari ini' }
+  ];
+} catch { fkItems = []; }
+
+try {
+  skItems = JSON.parse(localStorage.getItem(SK_STORAGE) || 'null') || [
+    { id: 1, name: 'Nadia D.', day: 'Senin', slot: 'Pagi (07:00–15:00)' },
+    { id: 2, name: 'Arif R.', day: 'Senin', slot: 'Siang (14:00–22:00)' },
+    { id: 3, name: 'Bagus P.', day: 'Selasa', slot: 'Pagi (07:00–15:00)' }
+  ];
+} catch { skItems = []; }
+
+try {
+  cpItems = JSON.parse(localStorage.getItem(CP_STORAGE) || 'null') || [
+    { id: 1, title: 'Prioritas Minggu Ini', tag: 'Kerja', body: 'Evaluasi arus kas bulanan dan susun jadwal shift tim.', pinned: true },
+    { id: 2, title: 'Cadangan Dana Darurat', tag: 'Keuangan', body: 'Sisihkan minimal 20% pemasukan di awal bulan.', pinned: false }
+  ];
+} catch { cpItems = []; }
+
+function downloadJsonFile(filename, dataObj){
+  const blob = new Blob([JSON.stringify(dataObj, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  URL.revokeObjectURL(url);
+  window.showToast('File cadangan JSON diunduh');
+}
+
+/* --- Render & Logic Finora Keuangan --- */
+function getFkStats(){
+  let totalIn = 0, totalOut = 0;
+  fkItems.forEach(it => {
+    if (it.type === 'in') totalIn += Number(it.amount) || 0;
+    else totalOut += Number(it.amount) || 0;
+  });
+  return { totalIn, totalOut, balance: totalIn - totalOut };
+}
+
+function renderFkApp(){
+  localStorage.setItem(FK_STORAGE, JSON.stringify(fkItems));
+  const { totalIn, totalOut, balance } = getFkStats();
+  const sumEl = document.getElementById('fkSummaryGrid');
+  if (sumEl) {
+    sumEl.innerHTML = `
+      <div class="stage-metric"><small>Saldo Bersih</small><b>${fmt(balance)}</b></div>
+      <div class="stage-metric"><small>Total Pemasukan</small><b style="color:#34d399">+${fmt(totalIn)}</b></div>
+      <div class="stage-metric"><small>Total Pengeluaran</small><b style="color:#f87171">-${fmt(totalOut)}</b></div>
+    `;
+  }
+  const listEl = document.getElementById('fkList');
+  if (listEl) {
+    if (!fkItems.length) {
+      listEl.innerHTML = `<p class="muted" style="font-size:.84rem;text-align:center;padding:12px">Belum ada transaksi tercatat.</p>`;
+    } else {
+      listEl.innerHTML = fkItems.map(it => `
+        <div class="app-row">
+          <div class="app-row-main">
+            <div class="app-row-title">${escapeHtml(it.title)}</div>
+            <div class="app-row-sub">${escapeHtml(it.cat)} · ${escapeHtml(it.date || 'Baru saja')}</div>
+          </div>
+          <div class="app-row-actions">
+            <span class="${it.type === 'in' ? 'amt-pos' : 'amt-neg'}">${it.type === 'in' ? '+' : '-'}${fmt(it.amount)}</span>
+            <button type="button" class="icon-chip del" data-del-fk="${it.id}" aria-label="Hapus">✕</button>
+          </div>
+        </div>
+      `).join('');
+    }
+  }
+  updateHeroStage(activeStageKey, false);
+}
+
+const fkAmountInput = document.getElementById('fkAmount');
+fkAmountInput?.addEventListener('input', () => {
+  fkAmountInput.value = formatDots(parseDots(fkAmountInput.value));
+});
+
+document.getElementById('fkForm')?.addEventListener('submit', e => {
+  e.preventDefault();
+  const type = document.getElementById('fkType').value;
+  const amount = parseDots(fkAmountInput.value);
+  const title = document.getElementById('fkTitle').value.trim();
+  const cat = document.getElementById('fkCat').value;
+  if (!title || amount <= 0) {
+    window.showToast('Isi keterangan dan nominal yang valid', true);
+    return;
+  }
+  fkItems.unshift({
+    id: Date.now(),
+    type,
+    title,
+    cat,
+    amount,
+    date: new Date().toLocaleDateString('id-ID', { day: '2-digit', month: 'short' })
+  });
+  document.getElementById('fkTitle').value = '';
+  fkAmountInput.value = '';
+  renderFkApp();
+  window.showToast('Transaksi ditambahkan');
+});
+
+document.getElementById('fkList')?.addEventListener('click', e => {
+  const btn = e.target.closest('[data-del-fk]');
+  if (!btn) return;
+  const id = Number(btn.getAttribute('data-del-fk'));
+  fkItems = fkItems.filter(it => it.id !== id);
+  renderFkApp();
+});
+
+document.getElementById('fkExportBtn')?.addEventListener('click', () => {
+  downloadJsonFile('finora-keuangan-backup.json', fkItems);
+});
+document.getElementById('fkImportBtn')?.addEventListener('click', () => document.getElementById('fkImportFile')?.click());
+document.getElementById('fkImportFile')?.addEventListener('change', e => {
+  const file = e.target.files?.[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      const parsed = JSON.parse(String(reader.result));
+      if (Array.isArray(parsed)) {
+        fkItems = parsed;
+        renderFkApp();
+        window.showToast('Data keuangan dipulihkan');
+      } else throw new Error();
+    } catch { window.showToast('Format file JSON tidak sesuai', true); }
+  };
+  reader.readAsText(file);
+  e.target.value = '';
+});
+
+/* --- Render & Logic ShiftKu --- */
+function renderSkApp(){
+  localStorage.setItem(SK_STORAGE, JSON.stringify(skItems));
+  const listEl = document.getElementById('skList');
+  if (listEl) {
+    if (!skItems.length) {
+      listEl.innerHTML = `<p class="muted" style="font-size:.84rem;text-align:center;padding:12px">Belum ada jadwal shift.</p>`;
+    } else {
+      listEl.innerHTML = skItems.map(it => `
+        <div class="app-row">
+          <div class="app-row-main">
+            <div class="app-row-title">${escapeHtml(it.name)} · <span style="color:var(--brand)">${escapeHtml(it.day)}</span></div>
+            <div class="app-row-sub">${escapeHtml(it.slot)}</div>
+          </div>
+          <div class="app-row-actions">
+            <button type="button" class="icon-chip del" data-del-sk="${it.id}" aria-label="Hapus">✕</button>
+          </div>
+        </div>
+      `).join('');
+    }
+  }
+  updateHeroStage(activeStageKey, false);
+}
+
+document.getElementById('skForm')?.addEventListener('submit', e => {
+  e.preventDefault();
+  const name = document.getElementById('skName').value.trim();
+  const day = document.getElementById('skDay').value.trim();
+  const slot = document.getElementById('skSlot').value;
+  if (!name || !day) return;
+  skItems.push({ id: Date.now(), name, day, slot });
+  document.getElementById('skName').value = '';
+  document.getElementById('skDay').value = '';
+  renderSkApp();
+  window.showToast('Jadwal shift ditambahkan');
+});
+
+document.getElementById('skList')?.addEventListener('click', e => {
+  const btn = e.target.closest('[data-del-sk]');
+  if (!btn) return;
+  const id = Number(btn.getAttribute('data-del-sk'));
+  skItems = skItems.filter(it => it.id !== id);
+  renderSkApp();
+});
+
+document.getElementById('skCopyWaBtn')?.addEventListener('click', () => {
+  if (!skItems.length) {
+    window.showToast('Belum ada jadwal untuk disalin', true);
+    return;
+  }
+  const lines = ['*JADWAL SHIFT — SHIFTKU FINORATECH*', ''];
+  skItems.forEach((it, idx) => {
+    lines.push(`${idx + 1}. *${it.day}* — ${it.name} (${it.slot})`);
+  });
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(lines.join('\n')).then(() => window.showToast('Jadwal siap ditempel di WhatsApp'));
+  }
+});
+
+document.getElementById('skExportBtn')?.addEventListener('click', () => {
+  downloadJsonFile('finora-shiftku-backup.json', skItems);
+});
+document.getElementById('skImportBtn')?.addEventListener('click', () => document.getElementById('skImportFile')?.click());
+document.getElementById('skImportFile')?.addEventListener('change', e => {
+  const file = e.target.files?.[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      const parsed = JSON.parse(String(reader.result));
+      if (Array.isArray(parsed)) {
+        skItems = parsed;
+        renderSkApp();
+        window.showToast('Data shift dipulihkan');
+      } else throw new Error();
+    } catch { window.showToast('Format file JSON tidak sesuai', true); }
+  };
+  reader.readAsText(file);
+  e.target.value = '';
+});
+
+/* --- Render & Logic Catatan Pro --- */
+function renderCpApp(){
+  localStorage.setItem(CP_STORAGE, JSON.stringify(cpItems));
+  const query = (document.getElementById('cpSearch')?.value || '').trim().toLowerCase();
+  const listEl = document.getElementById('cpList');
+  if (listEl) {
+    const sorted = [...cpItems].sort((a, b) => Number(Boolean(b.pinned)) - Number(Boolean(a.pinned)));
+    const filtered = sorted.filter(it =>
+      !query || it.title.toLowerCase().includes(query) || it.body.toLowerCase().includes(query) || it.tag.toLowerCase().includes(query)
+    );
+    if (!filtered.length) {
+      listEl.innerHTML = `<p class="muted" style="font-size:.84rem;text-align:center;padding:12px">Catatan tidak ditemukan.</p>`;
+    } else {
+      listEl.innerHTML = filtered.map(it => `
+        <div class="app-row" style="align-items:flex-start">
+          <div class="app-row-main">
+            <div class="app-row-title">${it.pinned ? '📌 ' : ''}${escapeHtml(it.title)} <span class="pill-tag" style="margin-left:6px">${escapeHtml(it.tag)}</span></div>
+            <div class="app-row-sub" style="margin-top:4px;white-space:normal">${escapeHtml(it.body)}</div>
+          </div>
+          <div class="app-row-actions">
+            <button type="button" class="icon-chip" data-pin-cp="${it.id}">${it.pinned ? 'Lepas' : 'Pin'}</button>
+            <button type="button" class="icon-chip del" data-del-cp="${it.id}" aria-label="Hapus">✕</button>
+          </div>
+        </div>
+      `).join('');
+    }
+  }
+  updateHeroStage(activeStageKey, false);
+}
+
+document.getElementById('cpSearch')?.addEventListener('input', renderCpApp);
+document.getElementById('cpForm')?.addEventListener('submit', e => {
+  e.preventDefault();
+  const title = document.getElementById('cpTitle').value.trim();
+  const tag = document.getElementById('cpTag').value;
+  const body = document.getElementById('cpBody').value.trim();
+  if (!title || !body) return;
+  cpItems.unshift({ id: Date.now(), title, tag, body, pinned: false });
+  document.getElementById('cpTitle').value = '';
+  document.getElementById('cpBody').value = '';
+  renderCpApp();
+  window.showToast('Catatan tersimpan');
+});
+
+document.getElementById('cpList')?.addEventListener('click', e => {
+  const pinBtn = e.target.closest('[data-pin-cp]');
+  if (pinBtn) {
+    const id = Number(pinBtn.getAttribute('data-pin-cp'));
+    cpItems = cpItems.map(it => it.id === id ? { ...it, pinned: !it.pinned } : it);
+    renderCpApp();
+    return;
+  }
+  const delBtn = e.target.closest('[data-del-cp]');
+  if (delBtn) {
+    const id = Number(delBtn.getAttribute('data-del-cp'));
+    cpItems = cpItems.filter(it => it.id !== id);
+    renderCpApp();
+  }
+});
+
+document.getElementById('cpExportBtn')?.addEventListener('click', () => {
+  downloadJsonFile('finora-catatan-backup.json', cpItems);
+});
+document.getElementById('cpImportBtn')?.addEventListener('click', () => document.getElementById('cpImportFile')?.click());
+document.getElementById('cpImportFile')?.addEventListener('change', e => {
+  const file = e.target.files?.[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      const parsed = JSON.parse(String(reader.result));
+      if (Array.isArray(parsed)) {
+        cpItems = parsed;
+        renderCpApp();
+        window.showToast('Catatan dipulihkan');
+      } else throw new Error();
+    } catch { window.showToast('Format file JSON tidak sesuai', true); }
+  };
+  reader.readAsText(file);
+  e.target.value = '';
+});
+
+/* =========================================================
+   HERO SEGMENTED SHOWCASE (TERHUBUNG DENGAN DATA MODUL)
+   ========================================================= */
+let activeStageKey = 'keuangan';
 const stageBody = document.getElementById('stageBody');
 const stageStatus = document.getElementById('stageStatus');
-const stageTag = document.getElementById('stageTag');
+const stageLaunchBtn = document.getElementById('stageLaunchBtn');
 const stageHeadline = document.getElementById('stageHeadline');
 const stageDesc = document.getElementById('stageDesc');
 const stageMetrics = document.getElementById('stageMetrics');
 
+function getStagePayload(key){
+  if (key === 'shiftku') {
+    return {
+      status: 'Modul Aktif · ShiftKu',
+      cta: 'Buka ShiftKu ↗',
+      action: () => openAppRoute('#shiftku-app'),
+      headline: 'Atur giliran shift harian dan mingguan tanpa jadwal bentrok',
+      desc: 'Susun pembagian shift tim lalu salin ringkasannya ke WhatsApp dalam sekali klik.',
+      metrics: [
+        { label: 'Jadwal Terdaftar', val: `${skItems.length} Sesi` },
+        { label: 'Shift Pertama', val: skItems[0]?.slot.split(' ')[0] || 'Pagi' },
+        { label: 'Ekspor Cepat', val: 'WhatsApp & JSON' }
+      ]
+    };
+  }
+  if (key === 'catatan') {
+    const pinnedCount = cpItems.filter(c => c.pinned).length;
+    return {
+      status: 'Modul Aktif · Catatan Pro',
+      cta: 'Buka Catatan Pro ↗',
+      action: () => openAppRoute('#catatan-pro-app'),
+      headline: 'Simpan ide, poin rapat, dan daftar prioritas dalam satu tempat',
+      desc: 'Antarmuka kontras tinggi yang nyaman dibaca serta mendukung pencarian dan sematan catatan.',
+      metrics: [
+        { label: 'Catatan Tersimpan', val: `${cpItems.length} Dokumen` },
+        { label: 'Disematkan (Pin)', val: `${pinnedCount} Catatan` },
+        { label: 'Penyimpanan', val: 'Lokal & JSON' }
+      ]
+    };
+  }
+  if (key === 'learn') {
+    return {
+      status: 'Modul Aktif · FinoraLearn',
+      cta: 'Mulai Latihan ↗',
+      action: () => document.getElementById('learn-demo')?.scrollIntoView({ behavior: 'smooth' }),
+      headline: 'Asah literasi finansial, produktivitas, dan dasar digital',
+      desc: 'Kuis interaktif singkat dengan umpan balik langsung untuk membangun kebiasaan belajar konsisten.',
+      metrics: [
+        { label: 'Jalur Belajar', val: '3 Topik' },
+        { label: 'Durasi Sesi', val: '± 3 Menit' },
+        { label: 'Mode Akses', val: 'Tanpa Akun' }
+      ]
+    };
+  }
+  const { totalIn, totalOut, balance } = getFkStats();
+  return {
+    status: 'Modul Aktif · Finora Keuangan',
+    cta: 'Buka Finora Keuangan ↗',
+    action: () => openAppRoute('#finora-keuangan-app'),
+    headline: 'Pantau pemasukan, batas belanja, dan target tabungan bulanan',
+    desc: 'Catat transaksi harian secara langsung di browser dengan cadangan file JSON kapan saja.',
+    metrics: [
+      { label: 'Saldo Bersih', val: fmt(balance) },
+      { label: 'Pemasukan', val: `+${fmt(totalIn)}` },
+      { label: 'Pengeluaran', val: `-${fmt(totalOut)}` }
+    ]
+  };
+}
+
+function updateHeroStage(key, animate=true){
+  activeStageKey = key;
+  const data = getStagePayload(key);
+  if (!stageBody) return;
+  const apply = () => {
+    if (stageStatus) stageStatus.textContent = data.status;
+    if (stageLaunchBtn) {
+      stageLaunchBtn.textContent = data.cta;
+      stageLaunchBtn.onclick = data.action;
+    }
+    if (stageHeadline) stageHeadline.textContent = data.headline;
+    if (stageDesc) stageDesc.textContent = data.desc;
+    if (stageMetrics) {
+      stageMetrics.innerHTML = data.metrics.map(m =>
+        `<div class="stage-metric"><small>${m.label}</small><b>${m.val}</b></div>`
+      ).join('');
+    }
+    stageBody.classList.remove('switching');
+  };
+  if (animate) {
+    stageBody.classList.add('switching');
+    setTimeout(apply, 160);
+  } else {
+    apply();
+  }
+}
+
 document.querySelectorAll('#stageTabs .seg-tab').forEach(btn => {
   btn.addEventListener('click', () => {
-    const key = btn.dataset.stage;
-    const data = STAGE_DATA[key];
-    if (!data || !stageBody) return;
     document.querySelectorAll('#stageTabs .seg-tab').forEach(b => b.classList.remove('active'));
     btn.classList.add('active');
-    stageBody.classList.add('switching');
-    setTimeout(() => {
-      if (stageStatus) stageStatus.textContent = data.status;
-      if (stageTag) stageTag.textContent = data.tag;
-      if (stageHeadline) stageHeadline.textContent = data.headline;
-      if (stageDesc) stageDesc.textContent = data.desc;
-      if (stageMetrics) {
-        stageMetrics.innerHTML = data.metrics.map(m =>
-          `<div class="stage-metric"><small>${m.label}</small><b>${m.val}</b></div>`
-        ).join('');
-      }
-      stageBody.classList.remove('switching');
-    }, 180);
+    updateHeroStage(btn.dataset.stage || 'keuangan', true);
   });
 });
 
+/* =========================================================
+   KATALOG PRODUK (SEMUA 8 MODUL AKTIF)
+   ========================================================= */
 const DEFAULT_PRODUCTS = [
-  { id:'keuangan', icon:'💰', name:'Finora Keuangan', desc:'Catat arus kas, atur anggaran bulanan, dan pantau target tabungan dalam satu dasbor.', apk:'', type:'soon' },
-  { id:'catatan',  icon:'📒', name:'Catatan Pro',     desc:'Simpan ide, ringkasan kerja, dan daftar tugas harian dengan tampilan fokus bebas gangguan.', apk:'', type:'soon' },
-  { id:'shiftku',  icon:'📅', name:'ShiftKu',         desc:'Susun jadwal giliran kerja dan atur pembagian shift tim agar lebih rapi dan terukur.', apk:'', type:'soon' },
-  { id:'learn',    icon:'🎓', name:'FinoraLearn',     desc:'Pelajari konsep praktis lewat latihan interaktif bertahap sesuai ritme belajar Anda.', apk:'#learn-demo', type:'demo' },
-  { id:'ai',       icon:'🤖', name:'FinoraAI',        desc:'Asisten tanya jawab cepat untuk membantu merangkum ide, menyusun langkah kerja, dan mencari info dasar.', apk:'#demo', type:'demo' },
-  { id:'kalkulator', icon:'🧮', name:'Kalkulator',    desc:'Simulasi proyeksi nilai akhir dan pengecekan cepat rasio fundamental langsung di browser.', apk:'#kalkulator-modal', type:'demo' },
-  { id:'tools',    icon:'🛠️', name:'FinoraTools Demo', desc:'Uji coba utilitas harian seperti pembagian nominal dan selisih persentase langsung di browser.', apk:'#finoratools-demo', type:'demo' },
-  { id:'web',      icon:'🌐', name:'FinoraWeb',       desc:'Bangun halaman web yang ringan, responsif, dan rapi untuk kebutuhan personal maupun usaha.', apk:'#finoraweb-demo', type:'demo' }
+  { id:'keuangan', icon:'💰', name:'Finora Keuangan', desc:'Catat arus kas masuk & keluar, pantau saldo bersih otomatis, dan ekspor cadangan JSON.', apk:'#finora-keuangan-app', type:'app' },
+  { id:'catatan',  icon:'📒', name:'Catatan Pro',     desc:'Simpan ide, ringkasan kerja, dan daftar tugas harian dengan fitur semat (pin) dan pencarian instan.', apk:'#catatan-pro-app', type:'app' },
+  { id:'shiftku',  icon:'📅', name:'ShiftKu',         desc:'Susun jadwal giliran kerja tim lalu salin ringkasan jadwal siap kirim ke WhatsApp.', apk:'#shiftku-app', type:'app' },
+  { id:'web',      icon:'🌐', name:'FinoraWeb',       desc:'Bangun pratinjau halaman web yang ringan, responsif, dan salin kerangka HTML-nya secara instan.', apk:'#finoraweb-demo', type:'app' },
+  { id:'learn',    icon:'🎓', name:'FinoraLearn',     desc:'Pelajari konsep finansial, produktivitas, dan dasar digital lewat latihan interaktif bertahap.', apk:'#learn-demo', type:'tool' },
+  { id:'ai',       icon:'🤖', name:'FinoraAI',        desc:'Asisten tanya jawab cepat dengan pilihan topik instan seputar anggaran, shift, dan catatan.', apk:'#demo', type:'tool' },
+  { id:'kalkulator', icon:'🧮', name:'Kalkulator',    desc:'Simulasi proyeksi nilai akhir dan pengecekan cepat rasio fundamental langsung di browser.', apk:'#kalkulator-modal', type:'tool' },
+  { id:'tools',    icon:'🛠️', name:'FinoraTools',     desc:'Utilitas harian untuk membagi rata nominal tagihan dan menghitung selisih target persentase.', apk:'#finoratools-demo', type:'tool' }
 ];
 
 const NEWS_ARTICLES = [
+  {
+    id: 'rilis-v2-2026',
+    showThumb: true,
+    thumb: '🚀',
+    category: 'Rilis Ekosistem',
+    title: 'Pembaruan FINORATECH 2026: Seluruh 8 Modul Kini Aktif di Browser',
+    summary: 'Finora Keuangan, ShiftKu, dan Catatan Pro kini dapat dijalankan langsung lengkap dengan ekspor JSON.',
+    date: '10 Des 2026',
+    content: [
+      'Pengguna dapat langsung mencatat arus kas harian di Finora Keuangan tanpa perlu membuat akun terlebih dahulu.',
+      'ShiftKu kini dilengkapi tombol Salin Jadwal WA untuk mempercepat pembagian giliran kerja tim.',
+      'Gunakan fitur Ekspor & Impor JSON pada masing-masing modul untuk memindahkan data antar perangkat.'
+    ]
+  },
   {
     id: 'tips-keuangan',
     showThumb: true,
@@ -1416,47 +2096,43 @@ const NEWS_ARTICLES = [
     category: 'Keuangan',
     title: '5 Langkah Praktis Mengatur Anggaran Bulanan',
     summary: 'Mulai dari pos kebutuhan utama hingga evaluasi rutin tiap akhir bulan.',
-    date: '25 Nov 2025',
+    date: '25 Nov 2026',
     content: [
       'Pisahkan sejak awal antara kebutuhan pokok, tabungan/dana darurat, dan pengeluaran gaya hidup.',
       'Catat transaksi kecil harian agar pengeluaran berulang tetap terlihat jelas.',
       'Tinjau ulang anggaran setiap bulan agar target tabungan tetap realistis.'
     ]
-  },
-  {
-    id: 'finora-ai-harian',
-    showThumb: true,
-    thumb: '⚙️',
-    category: 'Produktivitas',
-    title: 'Menata Ritme Kerja Harian Agar Lebih Terarah',
-    summary: 'Memadukan catatan fokus, jadwal shift, dan evaluasi mingguan.',
-    date: '18 Nov 2025',
-    content: [
-      'Tetapkan prioritas utama harian agar pekerjaan penting selesai sebelum distraksi menumpuk.',
-      'Simpan ringkasan hasil kerja di satu tempat supaya mudah ditelusuri kembali.',
-      'Lakukan evaluasi jadwal mingguan secara berkala untuk menjaga keseimbangan waktu.'
-    ]
   }
 ];
 
 const LEGAL_DOCS = {
+  docs: {
+    meta: 'Dokumentasi · Panduan Cepat',
+    title: 'Panduan Penggunaan FINORATECH',
+    summary: 'Ringkasan cara menggunakan ekosistem aplikasi web FINORATECH di HP maupun desktop.',
+    points: [
+      '1. Aplikasi Web Aktif: Klik Finora Keuangan, ShiftKu, Catatan Pro, atau FinoraWeb pada bagian Produk untuk langsung membuka ruang kerjanya.',
+      '2. Simpan & Pulihkan Data: Semua catatan dan transaksi tersimpan otomatis di browser. Gunakan tombol Ekspor JSON secara berkala untuk menyimpan cadangan file.',
+      '3. Instal di Layar Utama HP: Buka menu browser (⋮ atau Share) lalu pilih "Tambahkan ke Layar Utama" agar FINORATECH terbuka layar penuh seperti aplikasi.'
+    ]
+  },
   privacy: {
     meta: 'Legal · Kebijakan Privasi',
     title: 'Kebijakan Privasi FINORATECH',
-    summary: 'Kami menghargai privasi Anda dan hanya memproses informasi yang Anda kirimkan secara sadar.',
+    summary: 'Kami menghargai privasi Anda dan menjaga data kerja harian tetap berada dalam kendali Anda.',
     points: [
-      'Data nama, email, subjek, dan isi pesan pada formulir kontak digunakan untuk menanggapi komunikasi Anda.',
-      'Kami tidak menjual atau menyewakan informasi kontak pengguna kepada pihak ketiga.',
-      'Preferensi tampilan seperti tema gelap atau terang disimpan secara lokal di browser Anda.'
+      'Data transaksi Keuangan, jadwal ShiftKu, dan Catatan Pro disimpan secara lokal di perangkat Anda dan tidak dikirim ke server tanpa tindakan Anda.',
+      'Data nama, email, subjek, dan isi pesan pada formulir kontak hanya digunakan untuk menanggapi komunikasi Anda.',
+      'Kami tidak menjual atau menyewakan informasi pengguna kepada pihak ketiga.'
     ]
   },
   terms: {
     meta: 'Legal · Syarat & Ketentuan',
     title: 'Syarat & Ketentuan Penggunaan',
-    summary: 'Ketentuan penggunaan situs dan fitur demo interaktif FINORATECH.',
+    summary: 'Ketentuan penggunaan situs dan modul interaktif FINORATECH.',
     points: [
-      'Simulasi tabungan, tanya jawab demo, dan latihan FinoraLearn disediakan untuk tujuan informasi dan demonstrasi.',
-      'Tautan unduhan aplikasi atau layanan terkait dikelola dan diperbarui oleh pengelola FINORATECH.',
+      'Simulasi tabungan, kalkulator rasio, dan latihan FinoraLearn disediakan untuk tujuan informasi, edukasi, dan produktivitas harian.',
+      'Pastikan Anda menyimpan salinan file Ekspor JSON secara berkala sebelum membersihkan data browser.',
       'Gunakan formulir kontak secara wajar dan hindari pengiriman konten yang melanggar hukum.'
     ]
   }
@@ -1467,11 +2143,6 @@ const MESSAGES_KEY = 'contact_messages';
 
 let productsCache = JSON.parse(JSON.stringify(DEFAULT_PRODUCTS));
 let activeProductFilter = 'all';
-
-function escapeAttr(s){ return String(s||'').replace(/"/g,'&quot;'); }
-function escapeHtml(s){
-  return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
-}
 
 const detailModal = document.getElementById('detailModal');
 const detailMeta = document.getElementById('detailMeta');
@@ -1484,6 +2155,7 @@ window.closeDetailModal = function(){
   detailModal?.classList.remove('show');
 };
 document.getElementById('detailCloseBtn')?.addEventListener('click', window.closeDetailModal);
+document.getElementById('detailTopCloseBtn')?.addEventListener('click', window.closeDetailModal);
 detailModal?.addEventListener('click', e => {
   if (e.target === detailModal) window.closeDetailModal();
 });
@@ -1491,12 +2163,7 @@ detailModal?.addEventListener('click', e => {
 window.openArticleDetail = function(articleId){
   const art = NEWS_ARTICLES.find(a => a.id === articleId);
   if (!art || !detailModal) return;
-
-  const metaText = art.date.toLowerCase().includes(art.category.toLowerCase())
-    ? art.date
-    : `${art.category} · ${art.date}`;
-
-  detailMeta.textContent = metaText;
+  detailMeta.textContent = `${art.category} · ${art.date}`;
   detailTitle.textContent = art.title;
   detailBody.textContent = art.summary;
   detailHighlights.innerHTML = art.content.map(par => `<li>${escapeHtml(par)}</li>`).join('');
@@ -1510,13 +2177,20 @@ function openLegalDoc(docKey){
   detailMeta.textContent = doc.meta;
   detailTitle.textContent = doc.title;
   detailBody.textContent = doc.summary;
-  detailHighlights.innerHTML = doc.points.map(pt => `<li>• ${escapeHtml(pt)}</li>`).join('');
+  detailHighlights.innerHTML = doc.points.map(pt => `<li>${escapeHtml(pt)}</li>`).join('');
   detailActions.innerHTML = `<button type="button" class="btn btn-primary" onclick="closeDetailModal()">Tutup</button>`;
   detailModal.classList.add('show');
 }
 
 document.getElementById('openPrivacyBtn')?.addEventListener('click', () => openLegalDoc('privacy'));
 document.getElementById('openTermsBtn')?.addEventListener('click', () => openLegalDoc('terms'));
+['openDocsNavBtn', 'openDocsHeroBtn', 'openDocsCtaBtn', 'openDocsFootBtn'].forEach(id => {
+  document.getElementById(id)?.addEventListener('click', () => {
+    navLinks?.classList.remove('open');
+    menuToggle?.setAttribute('aria-expanded', 'false');
+    openLegalDoc('docs');
+  });
+});
 
 function renderNews(){
   const grid = document.getElementById('newsGrid');
@@ -1543,9 +2217,8 @@ function renderNews(){
 
 function matchesFilter(product, filter){
   if (filter === 'all') return true;
-  if (filter === 'available') return (product.type === 'apk' && Boolean(product.apk)) || product.type === 'link';
-  if (filter === 'demo') return product.type === 'demo';
-  if (filter === 'soon') return !product.type || product.type === 'soon' || (product.type === 'apk' && !product.apk);
+  if (filter === 'app') return product.type === 'app' || product.type === 'apk' || product.type === 'link';
+  if (filter === 'tool') return product.type === 'tool' || product.type === 'demo';
   return true;
 }
 
@@ -1559,25 +2232,19 @@ function renderProducts(){
     return;
   }
   grid.innerHTML = filtered.map(p => {
-    let badge = 'SEGERA';
-    let action = `<span class="muted" style="font-size:.8rem">Dalam pengembangan</span>`;
-    if (p.type === 'apk' && p.apk) {
-      badge = 'ANDROID APK';
-      action = `<a href="${escapeAttr(p.apk)}" class="card-link" target="_blank" rel="noopener">Unduh APK ↗</a>`;
-    } else if (p.type === 'demo') {
-      badge = 'DEMO AKTIF';
-      action = `<a href="${escapeAttr(p.apk || '#demo')}" class="card-link">Coba Demo ↗</a>`;
-    } else if (p.type === 'link' && p.apk) {
-      badge = 'LAYANAN';
-      action = `<a href="${escapeAttr(p.apk)}" class="card-link">Buka ↗</a>`;
-    }
+    const isApp = p.type === 'app' || p.type === 'apk';
+    const badge = p.type === 'apk' ? 'ANDROID APK' : isApp ? 'APLIKASI AKTIF' : 'UTILITAS AKTIF';
+    const label = p.type === 'apk' ? 'Unduh APK ↗' : isApp ? 'Buka Aplikasi ↗' : 'Jalankan ↗';
+    const targetAttr = p.type === 'apk' ? ' target="_blank" rel="noopener"' : '';
     return `<div class="card scroll-morph">
       <div class="card-top">
-        <h3>${p.icon} ${p.name}</h3>
-        <span class="pill-tag">${badge}</span>
+        <h3>${p.icon} ${escapeHtml(p.name)}</h3>
+        <span class="pill-tag live">${badge}</span>
       </div>
-      <p>${p.desc}</p>
-      <div class="card-actions">${action}</div>
+      <p>${escapeHtml(p.desc)}</p>
+      <div class="card-actions">
+        <a href="${escapeAttr(p.apk || '#demo')}" class="card-link"${targetAttr}>${label}</a>
+      </div>
     </div>`;
   }).join('');
   refreshMorphNodes();
@@ -1600,10 +2267,13 @@ function loadProductsRealtime(){
       const remoteList = snap.val();
       const merged = DEFAULT_PRODUCTS.map(def => {
         const found = remoteList.find(r => r && r.id === def.id);
-        return found ? { ...def, ...found } : def;
-      });
-      remoteList.forEach(r => {
-        if (r && r.id && !merged.some(m => m.id === r.id)) merged.push(r);
+        if (!found) return def;
+        return {
+          ...def,
+          ...found,
+          apk: found.apk || def.apk,
+          type: found.apk ? found.type : def.type
+        };
       });
       productsCache = merged;
       renderProducts();
@@ -1613,25 +2283,77 @@ function loadProductsRealtime(){
   });
 }
 
-const calcToolModal = document.getElementById('calcToolModal');
-const toolsDemoModal = document.getElementById('toolsDemoModal');
-const webDemoModal = document.getElementById('webDemoModal');
-
-function closeAllExtraModals(){
-  calcToolModal?.classList.remove('show');
-  toolsDemoModal?.classList.remove('show');
-  webDemoModal?.classList.remove('show');
+/* =========================================================
+   ROUTING MODAL & OVERLAY CONTROLS
+   ========================================================= */
+function closeAllModals(){
+  document.querySelectorAll('.modal-overlay').forEach(m => m.classList.remove('show'));
 }
+
+function openAppRoute(href){
+  if (href === '#finora-keuangan-app') {
+    renderFkApp();
+    document.getElementById('keuanganAppModal')?.classList.add('show');
+    return true;
+  }
+  if (href === '#shiftku-app') {
+    renderSkApp();
+    document.getElementById('shiftAppModal')?.classList.add('show');
+    return true;
+  }
+  if (href === '#catatan-pro-app') {
+    renderCpApp();
+    document.getElementById('notesAppModal')?.classList.add('show');
+    return true;
+  }
+  if (href === '#kalkulator-modal') {
+    hitungCalcModal();
+    document.getElementById('calcToolModal')?.classList.add('show');
+    return true;
+  }
+  if (href === '#finoratools-demo') {
+    hitungToolsDemo();
+    document.getElementById('toolsDemoModal')?.classList.add('show');
+    return true;
+  }
+  if (href === '#finoraweb-demo') {
+    renderWebDemo();
+    document.getElementById('webDemoModal')?.classList.add('show');
+    return true;
+  }
+  return false;
+}
+
+document.addEventListener('click', e => {
+  const closeBtn = e.target.closest('[data-close-modal]');
+  if (closeBtn) {
+    const id = closeBtn.getAttribute('data-close-modal');
+    document.getElementById(id)?.classList.remove('show');
+    return;
+  }
+  if (e.target.classList?.contains('modal-overlay')) {
+    e.target.classList.remove('show');
+    return;
+  }
+  const link = e.target.closest('a');
+  if (!link) return;
+  const href = link.getAttribute('href');
+  if (href && openAppRoute(href)) {
+    e.preventDefault();
+  }
+});
 
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape') {
-    window.closeDetailModal();
-    closeAllExtraModals();
+    closeAllModals();
     navLinks?.classList.remove('open');
     menuToggle?.setAttribute('aria-expanded', 'false');
   }
 });
 
+/* =========================================================
+   FORM KONTAK & TEMA & MENU
+   ========================================================= */
 const contactForm = document.getElementById('contactForm');
 const contactSubjectInput = document.getElementById('contactSubject');
 const contactSubmitBtn = document.getElementById('contactSubmit');
@@ -1767,24 +2489,43 @@ document.querySelectorAll('.faq-q').forEach(btn => {
   });
 });
 
-const fmt = n => 'Rp ' + Math.round(n).toLocaleString('id-ID');
-function parseDots(val){
-  const digits = String(val || '').replace(/\D/g, '');
-  return digits ? parseInt(digits, 10) : 0;
-}
-function formatDots(num){
-  return num ? num.toLocaleString('id-ID') : '';
-}
+/* =========================================================
+   SIMULASI TABUNGAN & IMBAL HASIL
+   ========================================================= */
 const calcInitialEl = document.getElementById('calcInitial');
 const calcMonthlyEl = document.getElementById('calcMonthly');
 const calcYearsEl = document.getElementById('calcYears');
+const calcRateEl = document.getElementById('calcRate');
 
 function hitungTabungan(){
   const initial = parseDots(calcInitialEl?.value);
   const monthly = parseDots(calcMonthlyEl?.value);
   const years = Math.max(1, parseFloat(calcYearsEl?.value) || 1);
+  const annualRate = Math.max(0, parseFloat(calcRateEl?.value) || 0) / 100;
+  const months = Math.round(years * 12);
+  const monthlyRate = annualRate / 12;
+
+  const principalTotal = initial + monthly * months;
+  let futureTotal = principalTotal;
+  if (monthlyRate > 0) {
+    futureTotal = initial * Math.pow(1 + monthlyRate, months) +
+      monthly * ((Math.pow(1 + monthlyRate, months) - 1) / monthlyRate);
+  }
+  const yieldTotal = Math.max(0, futureTotal - principalTotal);
+  const pPct = futureTotal > 0 ? Math.round((principalTotal / futureTotal) * 100) : 100;
+  const yPct = Math.max(0, 100 - pPct);
+
   const resEl = document.getElementById('calcResult');
-  if (resEl) resEl.textContent = fmt(initial + monthly * 12 * years);
+  const pBar = document.getElementById('calcBarPrincipal');
+  const yBar = document.getElementById('calcBarYield');
+  const pText = document.getElementById('calcPrincipalText');
+  const yText = document.getElementById('calcYieldText');
+
+  if (resEl) resEl.textContent = fmt(futureTotal);
+  if (pBar) pBar.style.width = `${pPct}%`;
+  if (yBar) yBar.style.width = `${yPct}%`;
+  if (pText) pText.textContent = `Pokok disetor: ${fmt(principalTotal)}`;
+  if (yText) yText.textContent = `Imbal hasil: +${fmt(yieldTotal)}`;
 }
 
 [calcInitialEl, calcMonthlyEl].forEach(el => {
@@ -1795,30 +2536,55 @@ function hitungTabungan(){
   });
 });
 calcYearsEl?.addEventListener('input', hitungTabungan);
+calcRateEl?.addEventListener('input', hitungTabungan);
 hitungTabungan();
 
+/* =========================================================
+   FINORAAI DEMO + QUICK PROMPTS
+   ========================================================= */
 const chatBox = document.getElementById('chatBox');
 const chatForm = document.getElementById('chatForm');
 const chatInput = document.getElementById('chatInput');
 const responses = {
-  'hemat':'Untuk mengatur anggaran, pola 50/30/20 bisa jadi titik awal: 50% kebutuhan pokok, 30% gaya hidup, dan 20% tabungan.',
-  'keuangan':'Finora Keuangan membantu memantau saldo, pemasukan, dan pengeluaran rutin harian.',
-  'shift':'ShiftKu membantu mengatur jadwal giliran kerja dan rotasi tim dengan lebih rapi.',
-  'catatan':'Catatan Pro membantu menyimpan poin kerja dan ide harian dalam ruang yang fokus.',
-  'halo':'Halo! Ada topik seputar ekosistem Finora yang ingin Anda cek?',
-  'default':'Silakan jelajahi bagian Produk di atas atau kirim pertanyaan lewat formulir Kontak.'
+  'hemat':'Pola 50/30/20 bisa jadi titik awal: 50% kebutuhan pokok, 30% gaya hidup, dan 20% tabungan. Anda bisa langsung mencatat pos-pos ini di modul Finora Keuangan.',
+  'anggaran':'Pola 50/30/20 bisa jadi titik awal: 50% kebutuhan pokok, 30% gaya hidup, dan 20% tabungan. Anda bisa langsung mencatat pos-pos ini di modul Finora Keuangan.',
+  'keuangan':'Buka modul Finora Keuangan untuk mencatat pemasukan, pengeluaran, memantau saldo bersih, dan mengunduh cadangan JSON.',
+  'shift':'Buka modul ShiftKu untuk menyusun jadwal Pagi/Siang/Malam per anggota tim lalu klik "Salin Jadwal WA" agar siap dibagikan.',
+  'catatan':'Gunakan Catatan Pro untuk menyimpan ringkasan rapat atau target harian, lalu gunakan tombol Pin agar catatan utama selalu berada di atas.',
+  'backup':'Setiap modul (Finora Keuangan, ShiftKu, Catatan Pro) memiliki tombol Ekspor JSON untuk mengunduh cadangan file ke perangkat Anda.',
+  'halo':'Halo! Ada topik seputar Finora Keuangan, ShiftKu, Catatan Pro, atau simulasi tabungan yang ingin Anda cek?',
+  'default':'Silakan klik salah satu modul di bagian Produk di atas untuk langsung mencobanya, atau kirim pertanyaan detail lewat formulir Kontak.'
 };
+
+function sendChatPrompt(text){
+  if (!text) return;
+  addMsg(text, 'user');
+  setTimeout(() => {
+    const key = Object.keys(responses).find(k => text.toLowerCase().includes(k)) || 'default';
+    addMsg(responses[key], 'bot');
+  }, 420);
+}
+
 chatForm?.addEventListener('submit', e => {
   e.preventDefault();
   const text = chatInput.value.trim();
   if (!text) return;
-  addMsg(text, 'user');
   chatInput.value = '';
-  setTimeout(() => {
-    const key = Object.keys(responses).find(k => text.toLowerCase().includes(k)) || 'default';
-    addMsg(responses[key], 'bot');
-  }, 550);
+  sendChatPrompt(text);
 });
+
+document.querySelectorAll('#quickPrompts .qp-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const promptText = btn.getAttribute('data-prompt') || btn.textContent;
+    sendChatPrompt(promptText);
+  });
+});
+
+document.getElementById('clearChatBtn')?.addEventListener('click', () => {
+  if (!chatBox) return;
+  chatBox.innerHTML = `<div class="msg bot">Percakapan dibersihkan. Silakan pilih topik cepat di atas atau ketik pertanyaan Anda.</div>`;
+});
+
 function addMsg(text, type){
   const div = document.createElement('div');
   div.className = 'msg ' + type;
@@ -1827,6 +2593,9 @@ function addMsg(text, type){
   chatBox.scrollTop = chatBox.scrollHeight;
 }
 
+/* =========================================================
+   FINORALEARN QUIZ
+   ========================================================= */
 const LEARN_TRACKS = {
   finance: [
     {
@@ -1864,10 +2633,10 @@ const LEARN_TRACKS = {
       tip: 'Konteks yang jelas membantu hasil keluaran lebih sesuai dengan kebutuhan Anda.'
     },
     {
-      q: 'Setelah membuat draf ringkasan rapat secara otomatis, langkah terbaik berikutnya adalah...',
-      opts: ['Mengirim langsung tanpa pengecekan', 'Meninjau ulang detail penting sebelum dibagikan', 'Menghapus catatan sumber'],
-      ans: 1,
-      tip: 'Pemeriksaan singkat memastikan poin penting dan angka tetap akurat.'
+      q: 'Mengapa ekspor cadangan JSON secara berkala penting untuk aplikasi berbasis browser?',
+      opts: ['Agar data bisa dipulihkan saat ganti perangkat atau hapus cache', 'Agar ukuran layar otomatis membesar', 'Agar koneksi internet tidak dibutuhkan lagi'],
+      ans: 0,
+      tip: 'File JSON menyimpan seluruh salinan data lokal sehingga mudah dipulihkan kapan saja.'
     }
   ]
 };
@@ -1968,7 +2737,9 @@ document.querySelectorAll('#learnTracks .track-btn').forEach(btn => {
   });
 });
 
-/* Modal Kalkulator */
+/* =========================================================
+   MODAL KALKULATOR, FINORATOOLS & FINORAWEB
+   ========================================================= */
 const CT_KEY = 'finora_calc_modal_v1';
 const CT_DEFAULT = { capital: 12450000, pct: 15, roe: 18, per: 11.5, pbv: 1.5, der: 0.45 };
 
@@ -2029,12 +2800,8 @@ document.getElementById('ctResetBtn')?.addEventListener('click', () => {
   hitungCalcModal();
   window.showToast('Kalkulator direset');
 });
-
-document.getElementById('ctCloseBtn')?.addEventListener('click', () => calcToolModal?.classList.remove('show'));
-calcToolModal?.addEventListener('click', e => { if (e.target === calcToolModal) calcToolModal.classList.remove('show'); });
 hitungCalcModal();
 
-/* Modal FinoraTools Demo */
 const fdModeEl = document.getElementById('fdMode');
 const fdAmountEl = document.getElementById('fdAmount');
 const fdExtraEl = document.getElementById('fdExtra');
@@ -2068,11 +2835,8 @@ function hitungToolsDemo(){
   el?.addEventListener('input', hitungToolsDemo);
   el?.addEventListener('change', hitungToolsDemo);
 });
-document.getElementById('fdCloseBtn')?.addEventListener('click', () => toolsDemoModal?.classList.remove('show'));
-toolsDemoModal?.addEventListener('click', e => { if (e.target === toolsDemoModal) toolsDemoModal.classList.remove('show'); });
 hitungToolsDemo();
 
-/* Modal FinoraWeb Demo */
 const fwTemplateEl = document.getElementById('fwTemplate');
 const fwAccentEl = document.getElementById('fwAccent');
 const fwBrandEl = document.getElementById('fwBrand');
@@ -2128,32 +2892,12 @@ document.getElementById('fwOrderBtn')?.addEventListener('click', () => {
   if (contactSubjectInput) {
     contactSubjectInput.value = `Minat FinoraWeb (${d.brand})`;
   }
-  webDemoModal?.classList.remove('show');
+  document.getElementById('webDemoModal')?.classList.remove('show');
 });
-
-document.getElementById('fwCloseBtn')?.addEventListener('click', () => webDemoModal?.classList.remove('show'));
-webDemoModal?.addEventListener('click', e => { if (e.target === webDemoModal) webDemoModal.classList.remove('show'); });
 renderWebDemo();
 
-document.addEventListener('click', e => {
-  const link = e.target.closest('a');
-  if (!link) return;
-  const href = link.getAttribute('href');
-  if (href === '#kalkulator-modal') {
-    e.preventDefault();
-    hitungCalcModal();
-    calcToolModal?.classList.add('show');
-  } else if (href === '#finoratools-demo') {
-    e.preventDefault();
-    hitungToolsDemo();
-    toolsDemoModal?.classList.add('show');
-  } else if (href === '#finoraweb-demo') {
-    e.preventDefault();
-    renderWebDemo();
-    webDemoModal?.classList.add('show');
-  }
-});
-
+/* Inisialisasi awal seluruh modul */
+updateHeroStage('keuangan', false);
 renderLearnQuiz();
 renderNews();
 loadProductsRealtime();
