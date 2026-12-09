@@ -80,26 +80,39 @@
   .muted{color:var(--muted)}
   #progress{position:fixed;top:0;left:0;height:2px;width:0;z-index:200;background:var(--accent);transition:width .12s linear}
 
+  /* Header Transparan & Mengikuti Background saat Scroll */
   header{
-    position:sticky;top:0;z-index:100;
-    background:rgba(5,5,7,.88);
-    backdrop-filter:blur(16px);
-    border-bottom:1px solid var(--line);
+    position:fixed;
+    top:0;
+    left:0;
+    right:0;
+    z-index:100;
+    background:transparent;
+    border-bottom:1px solid transparent;
+    pointer-events:none;
+    transition:color .28s var(--ease-smooth);
   }
-  [data-theme="light"] header{background:rgba(242,242,240,.92)}
-  .nav{display:flex;align-items:center;justify-content:space-between;height:64px;gap:14px;position:relative}
+  header.over-light{
+    color:#111215;
+  }
+  .nav{display:flex;align-items:center;justify-content:space-between;height:68px;gap:14px;position:relative}
   .logo{
+    pointer-events:auto;
     font-family:'Space Grotesk','Inter',sans-serif;
     font-weight:700;
     letter-spacing:.12em;
-    font-size:1.08rem;
+    font-size:1.05rem;
     text-decoration:none;
     color:inherit;
+    background:transparent;
     display:inline-flex;
     align-items:center;
     text-transform:uppercase;
+    transition:opacity .25s;
   }
+  .logo:hover{opacity:.82}
   .nav-links{
+    pointer-events:auto;
     display:none;
     position:absolute;
     top:64px;
@@ -163,23 +176,36 @@
   .btn-ghost{background:transparent;border-color:var(--line);color:var(--text)}
   .btn-ghost:hover{border-color:var(--accent);transform:translateY(-2px)}
   .btn-sm{padding:7px 14px;font-size:.78rem;border-radius:999px}
+
   .menu-toggle{
+    pointer-events:auto;
     display:inline-flex;
     align-items:center;
     justify-content:center;
-    background:var(--surface);
-    border:1px solid var(--line);
+    background:transparent;
+    border:1px solid transparent;
     border-radius:999px;
-    padding:7px 15px;
-    color:var(--text);
+    padding:7px 14px;
+    color:inherit;
     font-size:.78rem;
     font-weight:700;
-    letter-spacing:.06em;
+    letter-spacing:.08em;
     cursor:pointer;
     font-family:inherit;
-    transition:border-color .25s,background .25s;
+    transition:background .25s,border-color .25s,opacity .25s;
   }
-  .menu-toggle:hover{border-color:var(--accent);background:var(--surface-hover)}
+  .menu-toggle:hover,
+  .menu-toggle[aria-expanded="true"]{
+    background:rgba(255,255,255,.08);
+    border-color:rgba(255,255,255,.16);
+  }
+  [data-theme="light"] .menu-toggle:hover,
+  [data-theme="light"] .menu-toggle[aria-expanded="true"],
+  header.over-light .menu-toggle:hover,
+  header.over-light .menu-toggle[aria-expanded="true"]{
+    background:rgba(17,18,21,.07);
+    border-color:rgba(17,18,21,.16);
+  }
 
   .type-wipe{
     clip-path:inset(0 100% 0 0);
@@ -207,7 +233,7 @@
     transform:translate3d(-6px,0,0);
   }
 
-  .hero{padding:36px 0 64px;text-align:center}
+  .hero{padding:96px 0 64px;text-align:center}
   .hero-center{max-width:780px;margin:0 auto}
   .hero h1{
     font-size:clamp(2.35rem,6.4vw,4.35rem);
@@ -522,7 +548,7 @@
     .footer-grid{grid-template-columns:1fr}
     section{padding:64px 0}
     #news,#pricing,#faq,#contact{padding-top:88px}
-    .hero{padding:28px 0 54px}
+    .hero{padding:88px 0 54px}
     .nav-links{left:22px;right:22px}
   }
 </style>
@@ -531,7 +557,7 @@
 
 <div id="progress"></div>
 
-<header>
+<header id="mainHeader">
   <div class="container nav">
     <a href="#" class="logo">FINORATECH</a>
     <button class="menu-toggle" id="menuToggle" aria-label="Buka menu navigasi" aria-expanded="false">MENU</button>
@@ -866,7 +892,7 @@
   </div>
 </div>
 
-<!-- Modal Kalkulator (Terpisah) -->
+<!-- Modal Kalkulator -->
 <div class="modal-overlay" id="calcToolModal" role="dialog" aria-modal="true" aria-labelledby="calcToolTitle">
   <div class="modal tool-modal">
     <div class="detail-meta">FINORATECH · KALKULATOR</div>
@@ -909,7 +935,7 @@
   </div>
 </div>
 
-<!-- Modal FinoraTools Demo (Terpisah) -->
+<!-- Modal FinoraTools Demo -->
 <div class="modal-overlay" id="toolsDemoModal" role="dialog" aria-modal="true" aria-labelledby="toolsDemoTitle">
   <div class="modal tool-modal">
     <div class="detail-meta">FINORATECH · FINORATOOLS DEMO</div>
@@ -942,7 +968,7 @@
   </div>
 </div>
 
-<!-- Modal FinoraWeb Demo (Terpisah) -->
+<!-- Modal FinoraWeb Demo -->
 <div class="modal-overlay" id="webDemoModal" role="dialog" aria-modal="true" aria-labelledby="webDemoTitle">
   <div class="modal tool-modal">
     <div class="detail-meta">FINORATECH · FINORAWEB DEMO</div>
@@ -1025,6 +1051,17 @@ window.showToast = function(msg, isErr=false){
   toastTimer = setTimeout(() => t.classList.remove('show'), 3000);
 };
 
+/* Deteksi background terang (#keunggulan) agar teks header transparan selalu kontras */
+const mainHeader = document.getElementById('mainHeader');
+const lightBandEl = document.getElementById('keunggulan');
+function updateHeaderContrast(){
+  if (!mainHeader || !lightBandEl) return;
+  const headerH = mainHeader.offsetHeight || 68;
+  const rect = lightBandEl.getBoundingClientRect();
+  const isOverLight = rect.top <= headerH * 0.6 && rect.bottom >= headerH * 0.4;
+  mainHeader.classList.toggle('over-light', isOverLight);
+}
+
 let wipeNodes = [];
 function refreshWipeNodes(){
   wipeNodes = Array.from(document.querySelectorAll('.type-wipe'));
@@ -1080,6 +1117,7 @@ let tickingScroll = false;
 window.addEventListener('scroll', () => {
   if (!tickingScroll) {
     requestAnimationFrame(() => {
+      updateHeaderContrast();
       updateWipes();
       updateScrollMorph();
       tickingScroll = false;
@@ -1088,6 +1126,7 @@ window.addEventListener('scroll', () => {
   }
 }, { passive: true });
 window.addEventListener('resize', () => {
+  updateHeaderContrast();
   updateWipes();
   updateScrollMorph();
 }, { passive: true });
@@ -1450,6 +1489,7 @@ function applyThemeUI(theme){
   document.documentElement.setAttribute('data-theme', theme);
   if (themeLabel) themeLabel.textContent = theme === 'dark' ? 'Tema: Gelap' : 'Tema: Terang';
   if (themeIcon) themeIcon.textContent = theme === 'dark' ? '🌙' : '☀️';
+  updateHeaderContrast();
 }
 const savedTheme = localStorage.getItem('finora-theme') || 'dark';
 applyThemeUI(savedTheme);
@@ -1902,6 +1942,7 @@ document.addEventListener('click', e => {
 renderLearnQuiz();
 renderNews();
 loadProductsRealtime();
+updateHeaderContrast();
 refreshWipeNodes();
 refreshMorphNodes();
 </script>
